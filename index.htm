@@ -10,17 +10,129 @@
     <link rel="icon" href="https://dl.dropbox.com/scl/fi/r2a1ld2xtkxkdfc8dlsr5/tool.png?rlkey=schd5t3as8tzf71ld5dj07972&st=p6pfvznp&dl=0" type="image/jpg">
 
     <style>
+        /* Variáveis de Cores para Temas */
+        :root {
+            --bg-color: #f0f0f0;
+            --text-color: #333;
+            --container-bg: transparent;
+            --button-shadow: rgba(0, 0, 0, 0.2);
+            --mode-btn-bg: #333;
+            --mode-btn-color: #fff;
+            --postit-bg: #fff3a3;
+            --postit-text: #333;
+        }
+
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #f0f0f0;
+            --button-shadow: rgba(0, 0, 0, 0.5);
+            --mode-btn-bg: #f0f0f0;
+            --mode-btn-color: #333;
+            --postit-bg: #e6db8e;
+        }
+
         body {
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background-color: #f0f0f0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             font-family: Arial, sans-serif;
             padding: 20px;
             overflow: hidden; 
             user-select: none; 
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Botões Flutuantes Superiores */
+        .top-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 10000;
+        }
+
+        .action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--mode-btn-bg);
+            color: var(--mode-btn-color);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px var(--button-shadow);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Estilos dos Post-its --- */
+        .post-it {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            min-width: 120px;
+            min-height: 120px;
+            background-color: var(--postit-bg);
+            color: #333;
+            padding: 15px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+            cursor: grab;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            border-bottom-right-radius: 20px 5px;
+            user-select: text;
+            
+            /* Habilita o redimensionamento e esconde barra horizontal */
+            overflow: hidden; 
+            resize: both;
+        }
+
+        .post-it:active {
+            cursor: grabbing;
+        }
+
+        .post-it textarea {
+            background: transparent;
+            border: none;
+            resize: none;
+            width: 100%;
+            height: 100%;
+            flex-grow: 1;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+            color: inherit;
+            overflow: hidden; /* Remove barras de rolagem internas */
+            word-wrap: break-word; /* Força quebra de linha */
+            white-space: pre-wrap;
+        }
+
+        .post-it .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #888;
+            padding: 2px 5px;
+            z-index: 10;
+        }
+
+        .post-it .close-btn:hover {
+            color: #cc0000;
         }
 
         .container-botoes {
@@ -52,7 +164,7 @@
             font-size: 14px;
             font-weight: bold;
             text-align: center;
-            color: #333;
+            color: var(--text-color);
         }
 
         .botao-circular {
@@ -63,7 +175,7 @@
             color: white;
             font-size: 28px;
             cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 8px var(--button-shadow);
             transition: transform 0.2s, box-shadow 0.2s;
             display: flex;
             justify-content: center;
@@ -72,10 +184,10 @@
 
         .botao-circular:hover {
             transform: scale(1.1);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 6px 12px var(--button-shadow);
         }
 
-        /* --- Estilos Comuns dos Animais --- */
+        /* --- Estilos Animais --- */
         .critter-container {
             position: absolute;
             pointer-events: auto;
@@ -87,19 +199,16 @@
             transform-origin: center center;
         }
 
-        .critter-container:active {
-            cursor: grabbing;
+        body.dark-mode .spider-body-group path,
+        body.dark-mode .spider-body-group ellipse {
+            fill: #555;
+            stroke: #555;
         }
 
-        /* --- Animações Aranha --- */
         .spider-body-group { animation: bodyAgitation 0.1s infinite alternate ease-in-out; }
         @keyframes bodyAgitation { 0% { transform: translateY(-1px) rotate(-2deg); } 100% { transform: translateY(1px) rotate(2deg); } }
         .leg { transform-origin: 50px 55px; animation: legCycle 0.1s infinite linear; }
-        .leg-1 { animation-delay: 0.0s; } .leg-2 { animation-delay: 0.02s; }
-        .leg-3 { animation-delay: 0.04s; } .leg-4 { animation-delay: 0.06s; }
         @keyframes legCycle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(15deg); } }
-
-        /* --- Animações Lagartixa --- */
         .gecko-body { animation: geckoWiggle 0.1s infinite alternate ease-in-out; transform-origin: center; }
         @keyframes geckoWiggle { 0% { transform: skewX(-8deg); } 100% { transform: skewX(8deg); } }
         .tail { animation: tailWiggle 0.08s infinite alternate ease-in-out; transform-origin: 20px 20px; }
@@ -121,6 +230,17 @@
 </head>
 <body>
 
+    <!-- Controles Superiores -->
+    <div class="top-controls">
+        <button class="action-btn" id="addNoteBtn" title="Adicionar Nota">
+            <i class="fas fa-sticky-note"></i>
+        </button>
+        <button class="action-btn" id="themeToggle" title="Alternar Modo Dia/Noite">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Recipiente da Aranha -->
     <div id="spider-container" class="critter-container">
         <svg width="80" height="80" viewBox="0 0 100 100">
             <g class="spider-body-group">
@@ -138,17 +258,15 @@
         </svg>
     </div>
 
+    <!-- Recipiente da Lagartixa -->
     <div id="gecko-container" class="critter-container">
-        <!-- Aumentei o viewBox para acomodar o rabo maior -->
         <svg width="140" height="40" viewBox="-40 0 140 40">
             <g class="gecko-body">
-                <!-- Pernas ajustadas para ficarem mais próximas ao corpo -->
                 <path d="M35 15 L28 8 M35 25 L28 32 M55 15 L62 8 M55 25 L62 32" stroke="#4a5d23" stroke-width="5" stroke-linecap="round"/>
                 <path d="M20 20 Q45 10 70 20" stroke="#6b8e23" stroke-width="12" stroke-linecap="round" fill="none"/>
                 <ellipse cx="75" cy="20" rx="8" ry="6" fill="#6b8e23" />
                 <circle cx="78" cy="17" r="1.5" fill="black" />
                 <circle cx="78" cy="23" r="1.5" fill="black" />
-                <!-- Rabo dobrado de tamanho: Q10 25 -20 20 (estendido para a esquerda) -->
                 <path class="tail" d="M20 20 Q0 30 -25 20" stroke="#6b8e23" stroke-width="6" stroke-linecap="round" fill="none"/>
             </g>
         </svg>
@@ -225,7 +343,11 @@
     <script>
         const spider = document.getElementById('spider-container');
         const gecko = document.getElementById('gecko-container');
+        const themeToggle = document.getElementById('themeToggle');
+        const addNoteBtn = document.getElementById('addNoteBtn');
+        const body = document.body;
         
+        let isRunning = false; 
         let currentAnim = null;
         let isDragging = false;
         let dragTarget = null;
@@ -233,108 +355,199 @@
         let currentRotation = 0;
         let lastKnownPos = { x: 0, y: 0 };
 
-        function runCritter(startOverride = null) {
-            if (isDragging) return;
+        // --- Lógica de Tema com Persistência ---
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeToggle.querySelector('i').className = 'fas fa-sun';
+            }
+        }
 
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // --- Lógica de Post-its com Persistência ---
+        function saveNotes() {
+            const notes = [];
+            document.querySelectorAll('.post-it').forEach(note => {
+                notes.push({
+                    left: note.style.left,
+                    top: note.style.top,
+                    width: note.style.width,
+                    height: note.style.height,
+                    content: note.querySelector('textarea').value,
+                    id: note.dataset.id
+                });
+            });
+            localStorage.setItem('user-notes', JSON.stringify(notes));
+        }
+
+        function loadNotes() {
+            const savedNotes = JSON.parse(localStorage.getItem('user-notes') || '[]');
+            savedNotes.forEach(noteData => {
+                createPostIt(noteData.left, noteData.top, noteData.content, noteData.id, noteData.width, noteData.height);
+            });
+        }
+
+        addNoteBtn.addEventListener('click', () => {
+            createPostIt();
+            saveNotes();
+        });
+
+        function createPostIt(x, y, content = "", id = Date.now(), width = "150px", height = "150px") {
+            const note = document.createElement('div');
+            note.className = 'post-it';
+            note.dataset.id = id;
+            note.style.left = x || (50 + Math.random() * 100) + 'px';
+            note.style.top = y || (50 + Math.random() * 100) + 'px';
+            note.style.width = width;
+            note.style.height = height;
+            
+            note.innerHTML = `
+                <div class="close-btn"><i class="fas fa-times"></i></div>
+                <textarea placeholder="Escreva algo...">${content}</textarea>
+            `;
+
+            const textarea = note.querySelector('textarea');
+
+            // Salvar ao digitar
+            textarea.addEventListener('input', saveNotes);
+            
+            // Monitorar redimensionamento para salvar
+            const resizeObserver = new ResizeObserver(() => {
+                saveNotes();
+            });
+            resizeObserver.observe(note);
+
+            // Fechar nota
+            note.querySelector('.close-btn').onclick = () => {
+                resizeObserver.disconnect();
+                note.remove();
+                saveNotes();
+            };
+
+            // Lógica de Arrastar
+            let noteDragging = false;
+            let noteOffset = { x: 0, y: 0 };
+
+            const onStart = (e) => {
+                const rect = note.getBoundingClientRect();
+                const clientX = e.clientX || e.touches?.[0].clientX;
+                const clientY = e.clientY || e.touches?.[0].clientY;
+                
+                // Detectar se o clique foi na borda inferior direita (área de resize)
+                // Aumentamos um pouco a margem para 30px para garantir que o clique no resize não inicie o drag
+                const isResizeArea = (clientX > rect.right - 30 && clientY > rect.bottom - 30);
+                
+                if (e.target.tagName === 'TEXTAREA' || e.target.closest('.close-btn') || isResizeArea) return;
+                
+                noteDragging = true;
+                noteOffset.x = clientX - rect.left;
+                noteOffset.y = clientY - rect.top;
+                
+                // Trazer para frente
+                note.style.zIndex = 1000;
+                document.querySelectorAll('.post-it').forEach(p => { if(p !== note) p.style.zIndex = 500; });
+            };
+
+            const onMove = (e) => {
+                if (!noteDragging) return;
+                const clientX = e.clientX || e.touches?.[0].clientX;
+                const clientY = e.clientY || e.touches?.[0].clientY;
+                note.style.left = (clientX - noteOffset.x) + 'px';
+                note.style.top = (clientY - noteOffset.y) + 'px';
+            };
+
+            const onEnd = () => { 
+                if(noteDragging) {
+                    noteDragging = false; 
+                    saveNotes();
+                }
+            };
+
+            note.addEventListener('mousedown', onStart);
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onEnd);
+            
+            note.addEventListener('touchstart', onStart, {passive: false});
+            window.addEventListener('touchmove', (e) => { if(noteDragging) e.preventDefault(); onMove(e); }, {passive: false});
+            window.addEventListener('touchend', onEnd);
+
+            document.body.appendChild(note);
+        }
+
+        // --- Lógica de Animais (Mantida) ---
+        function runCritter(startOverride = null) {
+            if (isDragging || (isRunning && !startOverride)) return;
+            isRunning = true;
             const w = window.innerWidth;
             const h = window.innerHeight;
             const margin = 100;
-
             const activeCritter = startOverride ? dragTarget : (Math.random() > 0.5 ? gecko : spider);
-            
-            if (!startOverride) {
-                spider.style.display = 'none';
-                gecko.style.display = 'none';
-            }
-
+            if (!startOverride) { spider.style.display = 'none'; gecko.style.display = 'none'; }
             const start = startOverride || getRandomEdgePoint(w, h, margin);
             const end = getRandomEdgePoint(w, h, margin);
-
             let angle = Math.atan2(end.y - start.y, end.x - start.x) * (180 / Math.PI);
             currentRotation = (activeCritter === gecko) ? angle : angle + 90;
-
             activeCritter.style.left = `${start.x}px`;
             activeCritter.style.top = `${start.y}px`;
             activeCritter.style.transform = `rotate(${currentRotation}deg)`;
             activeCritter.style.display = 'block';
-
             const midX = start.x + (end.x - start.x) * 0.5 + (Math.random() - 0.5) * 400;
             const midY = start.y + (end.y - start.y) * 0.5 + (Math.random() - 0.5) * 400;
-
             const duration = 1200 + Math.random() * 1000; 
-
-            currentAnim = activeCritter.animate([
-                { left: `${start.x}px`, top: `${start.y}px` },
-                { left: `${midX}px`, top: `${midY}px` },
-                { left: `${end.x}px`, top: `${end.y}px` }
-            ], {
-                duration: duration,
-                easing: 'linear'
-            });
-
-            currentAnim.onfinish = () => {
-                if (!isDragging) {
-                    activeCritter.style.display = 'none';
-                    schedule();
-                }
-            };
+            currentAnim = activeCritter.animate([{ left: `${start.x}px`, top: `${start.y}px` }, { left: `${midX}px`, top: `${midY}px` }, { left: `${end.x}px`, top: `${end.y}px` }], { duration: duration, easing: 'linear' });
+            currentAnim.onfinish = () => { if (!isDragging) { activeCritter.style.display = 'none'; isRunning = false; } };
         }
 
+        document.querySelectorAll('.botao-circular').forEach(btn => {
+            btn.addEventListener('mouseenter', () => { if (Math.random() < 0.1) runCritter(); });
+        });
+
+        function scheduleSpontaneousAppearance() {
+            setTimeout(() => {
+                if (!isRunning && !isDragging && Math.random() < 0.05) runCritter();
+                scheduleSpontaneousAppearance();
+            }, 5000 + Math.random() * 10000);
+        }
+
+        window.onload = () => {
+            loadTheme();
+            loadNotes();
+            scheduleSpontaneousAppearance();
+        };
+
         function startDrag(e, element) {
-            isDragging = true;
-            dragTarget = element;
-            if (currentAnim) currentAnim.cancel();
-
-            const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
-            const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
-
+            isDragging = true; dragTarget = element; if (currentAnim) currentAnim.cancel();
+            const clientX = e.clientX || e.touches?.[0].clientX;
+            const clientY = e.clientY || e.touches?.[0].clientY;
             const rect = element.getBoundingClientRect();
-            offset.x = rect.width / 2;
-            offset.y = rect.height / 2;
-
+            offset.x = rect.width / 2; offset.y = rect.height / 2;
             updatePosition(clientX, clientY);
         }
 
         function updatePosition(clientX, clientY) {
             if (!dragTarget) return;
-            const x = clientX - offset.x;
-            const y = clientY - offset.y;
-
-            dragTarget.style.left = `${x}px`;
-            dragTarget.style.top = `${y}px`;
+            const x = clientX - offset.x; const y = clientY - offset.y;
+            dragTarget.style.left = `${x}px`; dragTarget.style.top = `${y}px`;
             dragTarget.style.transform = `rotate(${currentRotation}deg)`;
-            
             lastKnownPos = { x, y };
         }
 
         [spider, gecko].forEach(critter => {
             critter.addEventListener('mousedown', (e) => startDrag(e, critter));
-            critter.addEventListener('touchstart', (e) => {
-                e.preventDefault();
-                startDrag(e, critter);
-            }, {passive: false});
+            critter.addEventListener('touchstart', (e) => { e.preventDefault(); startDrag(e, critter); }, {passive: false});
         });
 
-        window.addEventListener('mousemove', (e) => {
-            if (isDragging) updatePosition(e.clientX, e.clientY);
-        });
-
-        window.addEventListener('touchmove', (e) => {
-            if (isDragging) {
-                e.preventDefault();
-                updatePosition(e.touches[0].clientX, e.touches[0].clientY);
-            }
-        }, {passive: false});
-
-        function endDrag() {
-            if (isDragging) {
-                isDragging = false;
-                runCritter({ x: lastKnownPos.x, y: lastKnownPos.y });
-            }
-        }
-
-        window.addEventListener('mouseup', endDrag);
-        window.addEventListener('touchend', endDrag);
+        window.addEventListener('mousemove', (e) => { if (isDragging) updatePosition(e.clientX, e.clientY); });
+        window.addEventListener('touchmove', (e) => { if (isDragging) { e.preventDefault(); updatePosition(e.touches[0].clientX, e.touches[0].clientY); } }, {passive: false});
+        window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
+        window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
 
         function getRandomEdgePoint(w, h, m) {
             const side = Math.floor(Math.random() * 4);
@@ -343,16 +556,6 @@
             if (side === 2) return { x: Math.random() * w, y: -m };
             return { x: Math.random() * w, y: h + m };
         }
-
-        function schedule() {
-            if (isDragging) return;
-            const next = 1500 + Math.random() * 2500;
-            setTimeout(runCritter, next);
-        }
-
-        window.onload = () => {
-            setTimeout(runCritter, 1000);
-        };
     </script>
 </body>
 </html>
