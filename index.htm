@@ -215,6 +215,7 @@
         @keyframes tailWiggle { 0% { transform: rotate(-10deg); } 100% { transform: rotate(10deg); } }
 
         /* Cores Botões */
+        .baixar-imagem-btn { background-color: #00a8cc; } /* Cor nova */
         .qr-code-btn { background-color: #007bff; }
         .camera-btn { background-color: #28a745; }
         .relatorio-btn { background-color: #dc3545; }
@@ -225,7 +226,7 @@
         .presenca-btn { background-color: #1e3a8a; }
         .estacionamento-btn { background-color: #b8860b; }
         .entregas-btn { background-color: #e67e22; }
-        .salas-btn { background-color: #4a148c; } /* Cor nova */
+        .salas-btn { background-color: #4a148c; }
 
     </style>
 </head>
@@ -275,6 +276,13 @@
 
     <div class="container-botoes">
         <div class="linha-botoes">
+            <!-- Novo botão: Baixar Imagem -->
+            <div class="item-container">
+                <button class="botao-circular baixar-imagem-btn" onclick="window.open('https://armandodecampos.github.io/Baixar-Imagens/', '_self')">
+                    <i class="fas fa-image"></i>
+                </button>
+                <p>Baixar Imagem</p>
+            </div>
             <div class="item-container">
                 <button class="botao-circular qr-code-btn" onclick="window.open('https://armandodecampos.github.io/Gerador-de-QR-Code/', '_self')">
                     <i class="fas fa-qrcode"></i>
@@ -448,7 +456,6 @@
                 const clientY = e.clientY || e.touches?.[0].clientY;
                 
                 // Detectar se o clique foi na borda inferior direita (área de resize)
-                // Aumentamos um pouco a margem para 30px para garantir que o clique no resize não inicie o drag
                 const isResizeArea = (clientX > rect.right - 30 && clientY > rect.bottom - 30);
                 
                 if (e.target.tagName === 'TEXTAREA' || e.target.closest('.close-btn') || isResizeArea) return;
@@ -556,6 +563,7 @@
         window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
         window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
 
+        // Função auxiliar para pontos fora da tela
         function getRandomEdgePoint(w, h, m) {
             const side = Math.floor(Math.random() * 4);
             if (side === 0) return { x: -m, y: Math.random() * h };
