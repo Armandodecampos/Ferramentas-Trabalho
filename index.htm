@@ -94,8 +94,6 @@
             font-family: 'Comic Sans MS', cursive, sans-serif;
             border-bottom-right-radius: 20px 5px;
             user-select: text;
-            
-            /* Habilita o redimensionamento e esconde barra horizontal */
             overflow: hidden; 
             resize: both;
         }
@@ -115,8 +113,8 @@
             font-size: 16px;
             outline: none;
             color: inherit;
-            overflow: hidden; /* Remove barras de rolagem internas */
-            word-wrap: break-word; /* Força quebra de linha */
+            overflow: hidden;
+            word-wrap: break-word;
             white-space: pre-wrap;
         }
 
@@ -187,7 +185,7 @@
             box-shadow: 0 6px 12px var(--button-shadow);
         }
 
-        /* --- Estilos Animais --- */
+        /* --- Estilos Animais (Outubro) --- */
         .critter-container {
             position: absolute;
             pointer-events: auto;
@@ -214,8 +212,62 @@
         .tail { animation: tailWiggle 0.08s infinite alternate ease-in-out; transform-origin: 20px 20px; }
         @keyframes tailWiggle { 0% { transform: rotate(-10deg); } 100% { transform: rotate(10deg); } }
 
+        /* --- Estilos Papai Noel (Dezembro) --- */
+        .santa-container {
+            position: fixed;
+            z-index: 9999;
+            display: none;
+            pointer-events: none;
+            will-change: transform, left, top;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+        }
+
+        .santa-sleigh-wrapper {
+            animation: sleighBobbing 0.6s infinite alternate ease-in-out;
+        }
+
+        @keyframes sleighBobbing {
+            0% { transform: translateY(-6px) rotate(-2deg); }
+            100% { transform: translateY(6px) rotate(2deg); }
+        }
+
+        .rudolph-nose {
+            animation: noseGlow 0.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes noseGlow {
+            0% { fill: #ff0000; filter: drop-shadow(0 0 2px #ff0000); }
+            100% { fill: #ff6666; filter: drop-shadow(0 0 8px #ff0000); }
+        }
+
+        .magic-sparkle {
+            animation: sparkleFade 0.8s infinite alternate ease-in-out;
+        }
+
+        @keyframes sparkleFade {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- Estilos Flocos de Neve (Dezembro) --- */
+        .snowflake {
+            position: fixed;
+            top: -30px;
+            color: #90caf9;
+            pointer-events: none;
+            z-index: 9998;
+            user-select: none;
+            will-change: transform, top;
+            text-shadow: 0 0 5px rgba(144, 202, 249, 0.5);
+        }
+
+        body.dark-mode .snowflake {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+
         /* Cores Botões */
-        .baixar-imagem-btn { background-color: #00a8cc; } /* Cor nova */
+        .baixar-imagem-btn { background-color: #00a8cc; }
         .qr-code-btn { background-color: #007bff; }
         .camera-btn { background-color: #28a745; }
         .relatorio-btn { background-color: #dc3545; }
@@ -228,7 +280,6 @@
         .entregas-btn { background-color: #e67e22; }
         .salas-btn { background-color: #4a148c; }
         .contagens-acessos-btn { background-color: #34495e; }
-
     </style>
 </head>
 <body>
@@ -243,7 +294,7 @@
         </button>
     </div>
 
-    <!-- Recipiente da Aranha -->
+    <!-- Recipiente da Aranha (Apenas Outubro) -->
     <div id="spider-container" class="critter-container">
         <svg width="80" height="80" viewBox="0 0 100 100">
             <g class="spider-body-group">
@@ -261,7 +312,7 @@
         </svg>
     </div>
 
-    <!-- Recipiente da Lagartixa -->
+    <!-- Recipiente da Lagartixa (Apenas Outubro) -->
     <div id="gecko-container" class="critter-container">
         <svg width="140" height="40" viewBox="-40 0 140 40">
             <g class="gecko-body">
@@ -273,6 +324,86 @@
                 <path class="tail" d="M20 20 Q0 30 -25 20" stroke="#6b8e23" stroke-width="6" stroke-linecap="round" fill="none"/>
             </g>
         </svg>
+    </div>
+
+    <!-- Recipiente do Papai Noel no Trenó (Apenas Dezembro) -->
+    <div id="santa-container" class="santa-container">
+        <div class="santa-sleigh-wrapper">
+            <svg width="260" height="90" viewBox="0 0 260 90">
+                <!-- Poeira Mágica Estrelada atrás do trenó -->
+                <circle class="magic-sparkle" cx="15" cy="60" r="2.5" fill="#ffd700" />
+                <circle class="magic-sparkle" cx="30" cy="52" r="2" fill="#fff" style="animation-delay: 0.2s;" />
+                <circle class="magic-sparkle" cx="25" cy="68" r="3" fill="#ffd700" style="animation-delay: 0.4s;" />
+                <circle class="magic-sparkle" cx="42" cy="62" r="2" fill="#ffeb3b" style="animation-delay: 0.1s;" />
+
+                <!-- Rédeas conectando o trenó às renas -->
+                <path d="M115 48 Q155 58 215 45" stroke="#d4af37" stroke-width="1.5" fill="none" />
+                <path d="M115 52 Q145 60 175 48" stroke="#d4af37" stroke-width="1.5" fill="none" />
+
+                <!-- Saco de Presentes -->
+                <path d="M55 48 Q45 25 65 25 Q82 25 78 48 Z" fill="#8b4513" />
+                <rect x="62" y="23" width="8" height="4" rx="1" fill="#ffd700" />
+                <!-- Caixa de presente saindo do saco -->
+                <rect x="52" y="28" width="10" height="10" fill="#2e7d32" transform="rotate(-15 52 28)" />
+                <line x1="57" y1="28" x2="57" y2="38" stroke="#ffd700" stroke-width="1.5" transform="rotate(-15 52 28)" />
+
+                <!-- Papai Noel -->
+                <!-- Corpo -->
+                <path d="M80 50 C80 35 102 35 102 50 Z" fill="#d32f2f" />
+                <!-- Cabeça -->
+                <circle cx="91" cy="30" r="7" fill="#ffccbc" />
+                <!-- Barba -->
+                <path d="M84 31 Q91 44 98 31 Z" fill="#ffffff" />
+                <!-- Gorro -->
+                <path d="M84 26 Q91 14 98 26 Z" fill="#d32f2f" />
+                <path d="M84 26 Q78 22 75 27" stroke="#d32f2f" stroke-width="4" stroke-linecap="round" fill="none" />
+                <circle cx="75" cy="27" r="2.5" fill="#ffffff" />
+                <rect x="83" y="24" width="16" height="3" rx="1.5" fill="#ffffff" />
+                <!-- Braço acenando/segurando rédeas -->
+                <path d="M97 38 L108 32" stroke="#d32f2f" stroke-width="4" stroke-linecap="round" />
+                <circle cx="109" cy="31" r="2.5" fill="#ffffff" />
+
+                <!-- Trenó -->
+                <!-- Patins / Lâminas douradas -->
+                <path d="M42 68 L112 68 Q124 68 124 58" stroke="#ffd700" stroke-width="3" stroke-linecap="round" fill="none" />
+                <line x1="60" y1="68" x2="60" y2="60" stroke="#ffd700" stroke-width="2.5" />
+                <line x1="98" y1="68" x2="98" y2="60" stroke="#ffd700" stroke-width="2.5" />
+                <!-- Corpo do Trenó -->
+                <path d="M48 42 Q45 60 65 60 L105 60 Q118 60 115 45 L102 45 Q100 50 90 50 L60 50 Q52 50 48 42 Z" fill="#b71c1c" stroke="#ffd700" stroke-width="1.5" />
+
+                <!-- Rena 2 (Traseira) -->
+                <g transform="translate(155, 34)">
+                    <!-- Pernas -->
+                    <path d="M10 18 L5 28 M14 18 L12 28 M24 18 L28 27 M27 18 L33 25" stroke="#6d4c41" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Corpo -->
+                    <rect x="8" y="10" width="22" height="10" rx="5" fill="#8d6e63" />
+                    <!-- Pescoço e Cabeça -->
+                    <path d="M26 13 L32 4" stroke="#8d6e63" stroke-width="5" stroke-linecap="round" />
+                    <ellipse cx="34" cy="4" rx="5" ry="3.5" fill="#8d6e63" />
+                    <!-- Chifres -->
+                    <path d="M32 1 L30 -5 M30 -2 L27 -4 M34 1 L35 -5" stroke="#d7ccc8" stroke-width="1.2" fill="none" />
+                    <!-- Coleira -->
+                    <line x1="25" y1="9" x2="30" y2="12" stroke="#d32f2f" stroke-width="2" />
+                </g>
+
+                <!-- Rena 1 (Rudolph - Dianteira) -->
+                <g transform="translate(198, 30)">
+                    <!-- Pernas -->
+                    <path d="M10 18 L4 28 M14 18 L11 28 M24 18 L29 26 M27 18 L34 24" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Corpo -->
+                    <rect x="8" y="10" width="22" height="10" rx="5" fill="#795548" />
+                    <!-- Pescoço e Cabeça -->
+                    <path d="M26 13 L32 4" stroke="#795548" stroke-width="5" stroke-linecap="round" />
+                    <ellipse cx="34" cy="4" rx="5" ry="3.5" fill="#795548" />
+                    <!-- Chifres -->
+                    <path d="M32 1 L30 -5 M30 -2 L27 -4 M34 1 L35 -5" stroke="#d7ccc8" stroke-width="1.2" fill="none" />
+                    <!-- Nariz Vermelho Brilhante (Rudolph) -->
+                    <circle class="rudolph-nose" cx="39" cy="4" r="2.2" fill="#ff0000" />
+                    <!-- Coleira -->
+                    <line x1="25" y1="9" x2="30" y2="12" stroke="#2e7d32" stroke-width="2" />
+                </g>
+            </svg>
+        </div>
     </div>
 
     <div class="container-botoes">
@@ -365,6 +496,7 @@
     <script>
         const spider = document.getElementById('spider-container');
         const gecko = document.getElementById('gecko-container');
+        const santa = document.getElementById('santa-container');
         const themeToggle = document.getElementById('themeToggle');
         const addNoteBtn = document.getElementById('addNoteBtn');
         const body = document.body;
@@ -376,6 +508,20 @@
         let offset = { x: 0, y: 0 };
         let currentRotation = 0;
         let lastKnownPos = { x: 0, y: 0 };
+
+        // --- Verificação de Mês Sazonal ---
+        // getMonth() retorna 0 para Janeiro, 9 para Outubro, 11 para Dezembro
+        function getCurrentMonth() {
+            return new Date().getMonth();
+        }
+
+        function isOctober() {
+            return getCurrentMonth() === 9;
+        }
+
+        function isDecember() {
+            return getCurrentMonth() === 11;
+        }
 
         // --- Lógica de Tema com Persistência ---
         function loadTheme() {
@@ -462,7 +608,6 @@
                 const clientX = e.clientX || e.touches?.[0].clientX;
                 const clientY = e.clientY || e.touches?.[0].clientY;
                 
-                // Detectar se o clique foi na borda inferior direita (área de resize)
                 const isResizeArea = (clientX > rect.right - 30 && clientY > rect.bottom - 30);
                 
                 if (e.target.tagName === 'TEXTAREA' || e.target.closest('.close-btn') || isResizeArea) return;
@@ -471,7 +616,6 @@
                 noteOffset.x = clientX - rect.left;
                 noteOffset.y = clientY - rect.top;
                 
-                // Trazer para frente
                 note.style.zIndex = 1000;
                 document.querySelectorAll('.post-it').forEach(p => { if(p !== note) p.style.zIndex = 500; });
             };
@@ -502,37 +646,169 @@
             document.body.appendChild(note);
         }
 
-        // --- Lógica de Animais (Mantida) ---
+        // --- Lógica de Animais (Apenas Outubro) ---
         function runCritter(startOverride = null) {
+            if (!isOctober()) return; // Bloqueia se não for outubro
             if (isDragging || (isRunning && !startOverride)) return;
+
             isRunning = true;
             const w = window.innerWidth;
             const h = window.innerHeight;
             const margin = 100;
             const activeCritter = startOverride ? dragTarget : (Math.random() > 0.5 ? gecko : spider);
-            if (!startOverride) { spider.style.display = 'none'; gecko.style.display = 'none'; }
+            
+            if (!startOverride) { 
+                spider.style.display = 'none'; 
+                gecko.style.display = 'none'; 
+            }
+
             const start = startOverride || getRandomEdgePoint(w, h, margin);
             const end = getRandomEdgePoint(w, h, margin);
             let angle = Math.atan2(end.y - start.y, end.x - start.x) * (180 / Math.PI);
             currentRotation = (activeCritter === gecko) ? angle : angle + 90;
+            
             activeCritter.style.left = `${start.x}px`;
             activeCritter.style.top = `${start.y}px`;
             activeCritter.style.transform = `rotate(${currentRotation}deg)`;
             activeCritter.style.display = 'block';
+            
             const midX = start.x + (end.x - start.x) * 0.5 + (Math.random() - 0.5) * 400;
             const midY = start.y + (end.y - start.y) * 0.5 + (Math.random() - 0.5) * 400;
             const duration = 1200 + Math.random() * 1000; 
-            currentAnim = activeCritter.animate([{ left: `${start.x}px`, top: `${start.y}px` }, { left: `${midX}px`, top: `${midY}px` }, { left: `${end.x}px`, top: `${end.y}px` }], { duration: duration, easing: 'linear' });
-            currentAnim.onfinish = () => { if (!isDragging) { activeCritter.style.display = 'none'; isRunning = false; } };
+            
+            currentAnim = activeCritter.animate([
+                { left: `${start.x}px`, top: `${start.y}px` }, 
+                { left: `${midX}px`, top: `${midY}px` }, 
+                { left: `${end.x}px`, top: `${end.y}px` }
+            ], { duration: duration, easing: 'linear' });
+            
+            currentAnim.onfinish = () => { 
+                if (!isDragging) { 
+                    activeCritter.style.display = 'none'; 
+                    isRunning = false; 
+                } 
+            };
         }
 
+        // --- Lógica do Papai Noel Voando (Apenas Dezembro) ---
+        function flySanta() {
+            if (!isDecember() || isRunning) return;
+
+            isRunning = true;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const goingRight = Math.random() > 0.35; // Maior chance de voar da esquerda para a direita
+
+            // Altura de voo na metade superior/média da tela
+            const startY = 40 + Math.random() * (h * 0.45);
+            const endY = 40 + Math.random() * (h * 0.45);
+            const midY = Math.min(startY, endY) - (40 + Math.random() * 60); // Arco suave para cima
+
+            const startX = goingRight ? -280 : w + 280;
+            const endX = goingRight ? w + 280 : -280;
+            const midX = w / 2;
+
+            // Espelha o SVG caso voe da direita para a esquerda
+            const scaleX = goingRight ? 1 : -1;
+            const tiltAngle = goingRight ? -5 : 5;
+
+            santa.style.left = `${startX}px`;
+            santa.style.top = `${startY}px`;
+            santa.style.transform = `scaleX(${scaleX}) rotate(${tiltAngle}deg)`;
+            santa.style.display = 'block';
+
+            const duration = 6500 + Math.random() * 2500; // Voo mágico e fluido
+
+            currentAnim = santa.animate([
+                { left: `${startX}px`, top: `${startY}px`, transform: `scaleX(${scaleX}) rotate(${tiltAngle}deg)` },
+                { left: `${midX}px`, top: `${midY}px`, transform: `scaleX(${scaleX}) rotate(0deg)` },
+                { left: `${endX}px`, top: `${endY}px`, transform: `scaleX(${scaleX}) rotate(${-tiltAngle}deg)` }
+            ], {
+                duration: duration,
+                easing: 'ease-in-out'
+            });
+
+            currentAnim.onfinish = () => {
+                santa.style.display = 'none';
+                isRunning = false;
+            };
+        }
+
+        // --- Lógica de Flocos de Neve (Apenas Dezembro) ---
+        function createSnowflake() {
+            if (!isDecember()) return;
+
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            const symbols = ['❄', '❅', '❆', '•'];
+            flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            const size = 12 + Math.random() * 14;
+            const startX = Math.random() * window.innerWidth;
+            const driftX = (Math.random() - 0.5) * 160;
+            const duration = 5000 + Math.random() * 4000;
+            const endY = window.innerHeight + 30;
+
+            flake.style.left = `${startX}px`;
+            flake.style.fontSize = `${size}px`;
+            flake.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+
+            document.body.appendChild(flake);
+
+            const anim = flake.animate([
+                { transform: 'translate(0px, 0px) rotate(0deg)' },
+                { transform: `translate(${driftX * 0.5}px, ${endY * 0.5}px) rotate(180deg)` },
+                { transform: `translate(${driftX}px, ${endY}px) rotate(360deg)` }
+            ], {
+                duration: duration,
+                easing: 'linear'
+            });
+
+            anim.onfinish = () => flake.remove();
+        }
+
+        function spawnSnowFlurry() {
+            if (!isDecember()) return;
+            const count = 4 + Math.floor(Math.random() * 5); // Solta de 4 a 8 flocos por vez
+            for (let i = 0; i < count; i++) {
+                setTimeout(createSnowflake, i * 450);
+            }
+        }
+
+        function scheduleSnowfall() {
+            if (!isDecember()) return;
+            setTimeout(() => {
+                spawnSnowFlurry();
+                scheduleSnowfall();
+            }, 8000 + Math.random() * 12000); // A cada 8 a 20 segundos
+        }
+
+        // Disparador sazonal unificado
+        function triggerSeasonalEvent() {
+            if (isOctober()) {
+                runCritter();
+            } else if (isDecember()) {
+                flySanta();
+            }
+        }
+
+        // Gatilho ao passar o mouse sobre os botões
         document.querySelectorAll('.botao-circular').forEach(btn => {
-            btn.addEventListener('mouseenter', () => { if (Math.random() < 0.1) runCritter(); });
+            btn.addEventListener('mouseenter', () => { 
+                if (Math.random() < 0.1) triggerSeasonalEvent(); 
+            });
         });
 
+        // Agendamento espontâneo
         function scheduleSpontaneousAppearance() {
             setTimeout(() => {
-                if (!isRunning && !isDragging && Math.random() < 0.05) runCritter();
+                if (!isRunning && !isDragging) {
+                    // Em dezembro o Papai Noel tem uma chance agradável de aparecer
+                    const chance = isDecember() ? 0.15 : 0.05;
+                    if (Math.random() < chance) {
+                        triggerSeasonalEvent();
+                    }
+                }
                 scheduleSpontaneousAppearance();
             }, 5000 + Math.random() * 10000);
         }
@@ -541,21 +817,35 @@
             loadTheme();
             loadNotes();
             scheduleSpontaneousAppearance();
+            
+            // Se estiver em dezembro, faz uma aparição inicial de boas-vindas e inicia a neve suave
+            if (isDecember()) {
+                setTimeout(flySanta, 2000);
+                setTimeout(spawnSnowFlurry, 1000);
+                scheduleSnowfall();
+            }
         };
 
+        // --- Interação de Arrastar os Bichos (Outubro) ---
         function startDrag(e, element) {
-            isDragging = true; dragTarget = element; if (currentAnim) currentAnim.cancel();
+            if (!isOctober()) return;
+            isDragging = true; 
+            dragTarget = element; 
+            if (currentAnim) currentAnim.cancel();
             const clientX = e.clientX || e.touches?.[0].clientX;
             const clientY = e.clientY || e.touches?.[0].clientY;
             const rect = element.getBoundingClientRect();
-            offset.x = rect.width / 2; offset.y = rect.height / 2;
+            offset.x = rect.width / 2; 
+            offset.y = rect.height / 2;
             updatePosition(clientX, clientY);
         }
 
         function updatePosition(clientX, clientY) {
             if (!dragTarget) return;
-            const x = clientX - offset.x; const y = clientY - offset.y;
-            dragTarget.style.left = `${x}px`; dragTarget.style.top = `${y}px`;
+            const x = clientX - offset.x; 
+            const y = clientY - offset.y;
+            dragTarget.style.left = `${x}px`; 
+            dragTarget.style.top = `${y}px`;
             dragTarget.style.transform = `rotate(${currentRotation}deg)`;
             lastKnownPos = { x, y };
         }
