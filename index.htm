@@ -12,11 +12,11 @@
     <style>
         /* Variáveis de Cores para Temas */
         :root {
-            --bg-color: #f0f0f0;
-            --text-color: #333;
+            --bg-color: #d6f0ff; /* Azul celeste bem claro e suave */
+            --text-color: #1e293b;
             --container-bg: transparent;
             --button-shadow: rgba(0, 0, 0, 0.2);
-            --mode-btn-bg: #333;
+            --mode-btn-bg: #1e293b;
             --mode-btn-color: #fff;
             --postit-bg: #fff3a3;
             --postit-text: #333;
@@ -253,17 +253,98 @@
         .snowflake {
             position: fixed;
             top: -30px;
-            color: #90caf9;
+            color: #ffffff;
             pointer-events: none;
             z-index: 9998;
             user-select: none;
             will-change: transform, top;
-            text-shadow: 0 0 5px rgba(144, 202, 249, 0.5);
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
         }
 
         body.dark-mode .snowflake {
             color: #ffffff;
             text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- Estilos Céu Estrelado (Tema Escuro) --- */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            overflow: hidden;
+        }
+
+        body.dark-mode #starfield {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+            animation: twinkle var(--twinkle-duration, 3s) infinite alternate ease-in-out;
+            animation-delay: var(--twinkle-delay, 0s);
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- Estilos Nuvens Discretas (Tema Claro) --- */
+        #cloudfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            overflow: hidden;
+        }
+
+        body.dark-mode #cloudfield {
+            opacity: 0;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.55);
+            border-radius: 100px;
+            filter: blur(2px);
+            animation: driftCloud var(--cloud-duration, 60s) linear infinite;
+            animation-delay: var(--cloud-delay, 0s);
+            will-change: transform;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 50%;
+            height: 150%;
+            top: -65%;
+            left: 16%;
+        }
+
+        .cloud::after {
+            width: 36%;
+            height: 115%;
+            top: -45%;
+            right: 16%;
+        }
+
+        @keyframes driftCloud {
+            0% { transform: translateX(-250px); }
+            100% { transform: translateX(calc(100vw + 250px)); }
         }
 
         /* Cores Botões */
@@ -283,6 +364,12 @@
     </style>
 </head>
 <body>
+
+    <!-- Céu Estrelado (Visível apenas no Tema Escuro) -->
+    <div id="starfield"></div>
+
+    <!-- Nuvens Discretas (Visível apenas no Tema Claro) -->
+    <div id="cloudfield"></div>
 
     <!-- Controles Superiores -->
     <div class="top-controls">
@@ -521,6 +608,58 @@
 
         function isDecember() {
             return getCurrentMonth() === 11;
+        }
+
+        // --- Gerador de Estrelas para o Tema Escuro ---
+        function generateStars() {
+            const starfield = document.getElementById('starfield');
+            if (!starfield) return;
+            starfield.innerHTML = '';
+            const starCount = 75;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = (1 + Math.random() * 2.2).toFixed(1);
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.setProperty('--twinkle-duration', `${2 + Math.random() * 4}s`);
+                star.style.setProperty('--twinkle-delay', `${Math.random() * 4}s`);
+                
+                starfield.appendChild(star);
+            }
+        }
+
+        // --- Gerador de Nuvens Discretas para o Tema Claro ---
+        function generateClouds() {
+            const cloudfield = document.getElementById('cloudfield');
+            if (!cloudfield) return;
+            cloudfield.innerHTML = '';
+            const cloudCount = 6;
+
+            for (let i = 0; i < cloudCount; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud';
+
+                const width = 90 + Math.random() * 80;
+                const height = width * 0.34;
+                const duration = 55 + Math.random() * 45;
+                // Delay negativo espalha as nuvens já pela tela ao carregar
+                const delay = -(Math.random() * duration);
+
+                cloud.style.width = `${width}px`;
+                cloud.style.height = `${height}px`;
+                cloud.style.top = `${8 + (i * 14) + Math.random() * 6}%`;
+                cloud.style.left = `0px`;
+                cloud.style.opacity = (0.35 + Math.random() * 0.3).toFixed(2);
+                cloud.style.setProperty('--cloud-duration', `${duration}s`);
+                cloud.style.setProperty('--cloud-delay', `${delay}s`);
+
+                cloudfield.appendChild(cloud);
+            }
         }
 
         // --- Lógica de Tema com Persistência ---
@@ -814,6 +953,8 @@
         }
 
         window.onload = () => {
+            generateStars();
+            generateClouds();
             loadTheme();
             loadNotes();
             scheduleSpontaneousAppearance();
