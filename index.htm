@@ -312,9 +312,10 @@
 
         .cloud {
             position: absolute;
-            background: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.78);
             border-radius: 100px;
-            filter: blur(2px);
+            filter: blur(1.5px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.45);
             animation: driftCloud var(--cloud-duration, 60s) linear infinite;
             animation-delay: var(--cloud-delay, 0s);
             will-change: transform;
@@ -654,7 +655,7 @@
                 cloud.style.height = `${height}px`;
                 cloud.style.top = `${8 + (i * 14) + Math.random() * 6}%`;
                 cloud.style.left = `0px`;
-                cloud.style.opacity = (0.35 + Math.random() * 0.3).toFixed(2);
+                cloud.style.opacity = (0.55 + Math.random() * 0.3).toFixed(2);
                 cloud.style.setProperty('--cloud-duration', `${duration}s`);
                 cloud.style.setProperty('--cloud-delay', `${delay}s`);
 
