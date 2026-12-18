@@ -1382,6 +1382,7 @@
             });
             const drawer = Array.from(drawerApps.querySelectorAll('.item-container')).map(el => el.dataset.appId);
             localStorage.setItem('app-layout', JSON.stringify({ desktop, drawer, positions }));
+            hasUnsavedChanges = true;
             updateDrawerEmptyState();
         }
 
@@ -1704,6 +1705,7 @@
             const customApps = getCustomApps();
             customApps.push(newApp);
             saveCustomApps(customApps);
+            hasUnsavedChanges = true;
 
             drawerApps.appendChild(createAppElement(newApp));
             saveAppLayout();
@@ -1781,11 +1783,12 @@
             }
         });
 
+        // Aviso nativo do navegador/Windows ao fechar a guia ou recarregar
         window.addEventListener('beforeunload', (e) => {
             if (allowNextExit || !hasUnsavedChanges) return;
             e.preventDefault();
-            e.returnValue = '';
-            return '';
+            e.returnValue = 'Deseja exportar suas preferências antes de sair?';
+            return e.returnValue;
         });
 
         setupDropZone(desktopApps);
@@ -2313,6 +2316,7 @@
             generateClouds();
             loadTheme();
             loadNotes();
+            hasUnsavedChanges = false;
             scheduleSpontaneousAppearance();
             
             // Se estiver em dezembro, faz uma aparição inicial de boas-vindas e inicia a neve suave
