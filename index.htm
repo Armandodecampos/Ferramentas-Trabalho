@@ -1164,7 +1164,7 @@
                 </p>
                 <div class="exit-modal-actions">
                     <button class="btn-modal btn-cancel" id="stayOnPageBtn" type="button">Cancelar</button>
-                    <button class="btn-modal btn-exit-anyway" id="exitAnywayBtn" type="button">Sair mesmo assim</button>
+                    <button class="btn-modal btn-exit-anyway" id="exitAnywayBtn" type="button">Sair sem exportar</button>
                     <button class="btn-modal btn-save" id="exportAndExitBtn" type="button">
                         <i class="fas fa-file-export" style="margin-right: 6px;"></i>Exportar preferências
                     </button>
@@ -1518,28 +1518,6 @@
             });
         }
 
-        function renderApps() {
-            desktopApps.innerHTML = '';
-            drawerApps.innerHTML = '';
-            const layout = getAppLayout();
-            const appMap = new Map(getAllApps().map(app => [app.id, app]));
-
-            layout.desktop.forEach((id, idx) => {
-                const app = appMap.get(id);
-                if (app) {
-                    const pos = layout.positions[id] || getDefaultPosition(idx);
-                    desktopApps.appendChild(createAppElement(app, pos));
-                }
-            });
-
-            layout.drawer.forEach(id => {
-                const app = appMap.get(id);
-                if (app) drawerApps.appendChild(createAppElement(app));
-            });
-
-            updateDrawerEmptyState();
-        }
-
         appsDrawerBtn.addEventListener('click', () => {
             appsDrawer.classList.toggle('open');
         });
@@ -1781,16 +1759,25 @@
 
             e.preventDefault();
             openExitModal(() => {
-                window.location.href = link.href;
+                window.location.href = href;
             });
         });
 
-        // Intercepta atalho de fechar/recarregar quando suportado + fallback nativo do navegador
+        // Intercepta atalho de fechar/recarregar (F5, Ctrl/Cmd+R, Ctrl/Cmd+W) quando suportado + fallback nativo do navegador
         window.addEventListener('keydown', (e) => {
-            const isCloseShortcut = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'w';
-            if (isCloseShortcut && hasUnsavedChanges && !allowNextExit) {
+            const key = e.key.toLowerCase();
+            const isReloadShortcut = e.key === 'F5' || ((e.ctrlKey || e.metaKey) && key === 'r');
+            const isCloseShortcut = (e.ctrlKey || e.metaKey) && key === 'w';
+
+            if ((isReloadShortcut || isCloseShortcut) && hasUnsavedChanges && !allowNextExit) {
                 e.preventDefault();
-                openExitModal();
+                if (isReloadShortcut) {
+                    openExitModal(() => {
+                        window.location.reload();
+                    });
+                } else {
+                    openExitModal();
+                }
             }
         });
 
