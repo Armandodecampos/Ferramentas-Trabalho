@@ -33,17 +33,34 @@
 
         body {
             display: flex;
-            justify-content: center;
-            align-items: center;
+            justify-content: flex-start;
+            align-items: flex-start;
             min-height: 100vh;
             margin: 0;
             background-color: var(--bg-color);
             color: var(--text-color);
             font-family: Arial, sans-serif;
             padding: 20px;
-            overflow: hidden; 
+            overflow-y: auto;
+            overflow-x: hidden;
             user-select: none; 
             transition: background-color 0.3s, color 0.3s;
+            box-sizing: border-box;
+        }
+
+        /* Barra de rolagem vertical discreta na direita */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.45);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.75);
         }
 
         /* Botões Flutuantes Superiores */
@@ -74,6 +91,87 @@
 
         .action-btn:hover {
             transform: scale(1.1);
+        }
+
+        /* Menu de Configurações */
+        .settings-wrapper {
+            position: relative;
+        }
+
+        .settings-menu {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 225px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10005;
+        }
+
+        body.dark-mode .settings-menu {
+            background: rgba(30, 41, 59, 0.96);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .settings-menu.open {
+            display: flex;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-color);
+            font-size: 14px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .settings-item:hover {
+            background: rgba(100, 116, 139, 0.18);
+        }
+
+        .settings-feedback {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+        }
+
+        .settings-feedback.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.18);
+            color: #15803d;
+        }
+
+        body.dark-mode .settings-feedback.success {
+            color: #86efac;
+        }
+
+        .settings-feedback.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.18);
+            color: #b91c1c;
+        }
+
+        body.dark-mode .settings-feedback.error {
+            color: #fca5a5;
         }
 
         /* --- Estilos dos Post-its --- */
@@ -134,19 +232,22 @@
         }
 
         .container-botoes {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
+            position: relative;
             width: 100%;
+            min-height: calc(100vh - 40px);
+            border-radius: 20px;
+            transition: background-color 0.2s, box-shadow 0.2s;
             z-index: 10; 
+            box-sizing: border-box;
         }
 
-        .linha-botoes {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 30px;
+        .container-botoes.drag-over {
+            background-color: rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 0 0 2px dashed rgba(0, 123, 255, 0.6);
+        }
+
+        body.dark-mode .container-botoes.drag-over {
+            background-color: rgba(255, 255, 255, 0.08);
         }
 
         .item-container {
@@ -154,7 +255,27 @@
             flex-direction: column;
             align-items: center;
             gap: 10px;
-            width: 100px;
+            width: 105px;
+            cursor: grab;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        /* Aplicativos na área de trabalho ficam em posição livre */
+        #desktopApps .item-container {
+            position: absolute;
+        }
+
+        .item-container:active {
+            cursor: grabbing;
+        }
+
+        .item-container.dragging {
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+
+        .item-container.drag-target {
+            transform: scale(1.08);
         }
 
         .item-container p {
@@ -163,6 +284,434 @@
             font-weight: bold;
             text-align: center;
             color: var(--text-color);
+            pointer-events: none;
+        }
+
+        .item-container .botao-circular {
+            pointer-events: auto;
+            -webkit-user-drag: none;
+        }
+
+        /* --- Botão e Janela de Aplicativos --- */
+        .apps-drawer-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--mode-btn-bg);
+            color: var(--mode-btn-color);
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px var(--button-shadow);
+            z-index: 10001;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .apps-drawer-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .apps-drawer {
+            position: fixed;
+            bottom: 86px;
+            left: 20px;
+            width: min(380px, calc(100vw - 40px));
+            max-height: 60vh;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        body.dark-mode .apps-drawer {
+            background: rgba(30, 30, 30, 0.92);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .apps-drawer.open {
+            display: flex;
+        }
+
+        .apps-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            font-weight: bold;
+            font-size: 15px;
+            color: var(--text-color);
+        }
+
+        body.dark-mode .apps-drawer-header {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .apps-drawer-close {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .apps-drawer-close:hover {
+            background: rgba(128, 128, 128, 0.2);
+        }
+
+        .apps-drawer-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .apps-drawer-sort {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 15px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .apps-drawer-sort:hover {
+            background: rgba(128, 128, 128, 0.2);
+        }
+
+        /* --- Estilos do Modal de Criar Aplicativo --- */
+        .app-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 20000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .app-modal-overlay.open {
+            display: flex;
+        }
+
+        .app-modal {
+            background: #ffffff;
+            color: #1e293b;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        body.dark-mode .app-modal {
+            background: #1e293b;
+            color: #f1f5f9;
+        }
+
+        .app-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .app-modal-body {
+            padding: 18px 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .app-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .app-form-group label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .app-form-group input[type="text"],
+        .app-form-group input[type="url"] {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: transparent;
+            color: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .app-form-group input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+        }
+
+        .color-picker-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .color-palette-box {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            border-radius: 12px;
+            cursor: crosshair;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            touch-action: none;
+        }
+
+        .color-palette-white {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+        }
+
+        .color-palette-black {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #000, rgba(0, 0, 0, 0));
+        }
+
+        .color-palette-cursor {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .hue-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 14px;
+            border-radius: 999px;
+            background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .hue-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid rgba(0, 0, 0, 0.25);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .color-hex-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-hex-preview {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            flex-shrink: 0;
+        }
+
+        .color-hex-input {
+            width: 110px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: transparent;
+            color: inherit;
+            font-family: monospace;
+            font-size: 14px;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .app-preview-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(148, 163, 184, 0.12);
+        }
+
+        .app-preview-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+            gap: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+
+        .icon-option {
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: rgba(148, 163, 184, 0.12);
+            color: inherit;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            transition: background 0.15s, transform 0.15s, border-color 0.15s;
+        }
+
+        .icon-option:hover {
+            background: rgba(0, 123, 255, 0.18);
+            transform: scale(1.06);
+        }
+
+        .icon-option.selected {
+            background: #007bff;
+            color: #ffffff;
+            border-color: #0056b3;
+        }
+
+        .app-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .btn-modal {
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .btn-modal:hover {
+            opacity: 0.9;
+        }
+
+        .btn-cancel {
+            background: rgba(148, 163, 184, 0.25);
+            color: inherit;
+        }
+
+        .btn-save {
+            background: #007bff;
+            color: #ffffff;
+        }
+
+        .exit-modal-desc {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .exit-modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-exit-anyway {
+            background: rgba(239, 68, 68, 0.16);
+            color: #dc2626;
+        }
+
+        body.dark-mode .btn-exit-anyway {
+            color: #fca5a5;
+        }
+
+        .app-form-error {
+            color: #dc2626;
+            font-size: 12px;
+            display: none;
+        }
+
+        .apps-drawer-body {
+            padding: 18px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 105px);
+            justify-content: space-evenly;
+            align-content: flex-start;
+            gap: 20px 10px;
+            overflow-y: auto;
+            min-height: 130px;
+            transition: background-color 0.2s;
+        }
+
+        .apps-drawer-body.drag-over {
+            background-color: rgba(0, 123, 255, 0.12);
+        }
+
+        .apps-drawer-empty {
+            font-size: 13px;
+            color: #64748b;
+            text-align: center;
+            padding: 20px 10px;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        body.dark-mode .apps-drawer-empty {
+            color: #94a3b8;
         }
 
         .botao-circular {
@@ -286,13 +835,21 @@
             background-color: #ffffff;
             border-radius: 50%;
             box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
-            animation: twinkle var(--twinkle-duration, 3s) infinite alternate ease-in-out;
-            animation-delay: var(--twinkle-delay, 0s);
+            animation: 
+                twinkle var(--twinkle-duration, 3s) infinite alternate ease-in-out,
+                driftStar var(--drift-duration, 90s) linear infinite;
+            animation-delay: var(--twinkle-delay, 0s), var(--drift-delay, 0s);
+            will-change: transform, opacity;
+        }
+
+        @keyframes driftStar {
+            0% { transform: translateX(-5vw); }
+            100% { transform: translateX(105vw); }
         }
 
         @keyframes twinkle {
-            0% { opacity: 0.2; transform: scale(0.8); }
-            100% { opacity: 1; transform: scale(1.2); }
+            0% { opacity: 0.25; }
+            100% { opacity: 1; }
         }
 
         /* --- Estilos Nuvens Discretas (Tema Claro) --- */
@@ -380,6 +937,23 @@
         <button class="action-btn" id="themeToggle" title="Alternar Modo Dia/Noite">
             <i class="fas fa-moon"></i>
         </button>
+        <div class="settings-wrapper">
+            <button class="action-btn" id="settingsBtn" title="Configurações">
+                <i class="fas fa-cog"></i>
+            </button>
+            <div class="settings-menu" id="settingsMenu">
+                <button class="settings-item" id="exportPrefsBtn" type="button">
+                    <i class="fas fa-file-export"></i>
+                    <span>Exportar Preferências</span>
+                </button>
+                <button class="settings-item" id="importPrefsBtn" type="button">
+                    <i class="fas fa-file-import"></i>
+                    <span>Carregar Preferências</span>
+                </button>
+                <div class="settings-feedback" id="settingsFeedback"></div>
+            </div>
+            <input type="file" id="importPrefsInput" accept="application/json,.json" style="display: none;">
+        </div>
     </div>
 
     <!-- Recipiente da Aranha (Apenas Outubro) -->
@@ -494,92 +1068,115 @@
         </div>
     </div>
 
-    <div class="container-botoes">
-        <div class="linha-botoes">
-            <!-- Novo botão: Baixar Imagem -->
-            <div class="item-container">
-                <button class="botao-circular baixar-imagem-btn" onclick="window.open('https://armandodecampos.github.io/Baixar-Imagens/', '_self')">
-                    <i class="fas fa-image"></i>
-                </button>
-                <p>Baixar Imagem</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular qr-code-btn" onclick="window.open('https://armandodecampos.github.io/Gerador-de-QR-Code/', '_self')">
-                    <i class="fas fa-qrcode"></i>
-                </button>
-                <p>QR Code</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular camera-btn" onclick="window.open('https://armandodecampos.github.io/Camera-Trabalho/', '_self')">
-                    <i class="fas fa-camera"></i>
-                </button>
-                <p>Camera</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular relatorio-btn" onclick="window.open('https://armandodecampos.github.io/Relat-rio-de-pessoas-por-departamentos/', '_self')">
-                    <i class="fas fa-file-alt"></i>
-                </button>
-                <p>Relatório</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular pesquisa-btn" onclick="window.open('https://armandodecampos.github.io/pesquisa-de-dados/', '_self')">
-                    <i class="fas fa-search"></i>
-                </button>
-                <p>Pesquisa</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular mais-opcoes-btn" onclick="window.open('https://armandodecampos.github.io/Outras-ferramentas/', '_self')">
+    <div class="container-botoes" id="desktopApps">
+        <!-- Aplicativos carregados via JavaScript para permitir reorganização estilo Windows e arrastar para a janela -->
+    </div>
+
+    <!-- Janela de Aplicativos (Canto Inferior Esquerdo) -->
+    <div class="apps-drawer" id="appsDrawer">
+        <div class="apps-drawer-header">
+            <span><i class="fas fa-th" style="margin-right: 8px;"></i>Aplicativos</span>
+            <div class="apps-drawer-actions">
+                <button class="apps-drawer-sort" id="addCustomAppBtn" title="Adicionar novo aplicativo">
                     <i class="fas fa-plus"></i>
                 </button>
-                <p>Mais opções</p>
+                <button class="apps-drawer-sort" id="sortDrawerBtn" title="Organizar em ordem alfabética">
+                    <i class="fas fa-sort-alpha-down"></i>
+                </button>
+                <button class="apps-drawer-close" id="closeDrawerBtn" title="Fechar janela">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
         </div>
+        <div class="apps-drawer-body" id="drawerApps"></div>
+    </div>
 
-        <div class="linha-botoes">
-            <div class="item-container">
-                <button class="botao-circular acesso-btn" onclick="window.open('https://armandodecampos.github.io/controledecessos/', '_blank')">
-                    <i class="fas fa-door-open"></i>
+    <!-- Modal para Criar Novo Aplicativo Personalizado -->
+    <div class="app-modal-overlay" id="customAppModal">
+        <div class="app-modal">
+            <div class="app-modal-header">
+                <span><i class="fas fa-plus-circle" style="margin-right: 8px;"></i>Novo Aplicativo</span>
+                <button class="apps-drawer-close" id="closeCustomAppModal" title="Fechar">
+                    <i class="fas fa-times"></i>
                 </button>
-                <p>Liberações</p>
             </div>
-            <div class="item-container">
-                <button class="botao-circular achados-perdidos-btn" onclick="window.open('https://armandodecampos.github.io/Achados-e-Perdidos/', '_blank')">
-                    <i class="fas fa-box-open"></i>
-                </button>
-                 <p>Achados e Perdidos</p>
+            <div class="app-modal-body">
+                <div class="app-preview-box">
+                    <div class="app-preview-circle" id="appPreviewCircle" style="background-color: #007bff;">
+                        <i id="appPreviewIcon" class="fas fa-globe"></i>
+                    </div>
+                    <strong id="appPreviewLabel">Meu Aplicativo</strong>
+                </div>
+
+                <div class="app-form-group">
+                    <label for="customAppName">Nome do aplicativo</label>
+                    <input type="text" id="customAppName" placeholder="Ex: Meu Sistema">
+                </div>
+
+                <div class="app-form-group">
+                    <label for="customAppUrl">URL (Link)</label>
+                    <input type="url" id="customAppUrl" placeholder="https://exemplo.com">
+                    <span class="app-form-error" id="customAppError">Preencha o nome e uma URL válida.</span>
+                </div>
+
+                <div class="app-form-group">
+                    <label>Cor do botão</label>
+                    <div class="color-picker-row">
+                        <div class="color-palette-box" id="colorPaletteBox" style="background-color: hsl(211, 100%, 50%);">
+                            <div class="color-palette-white"></div>
+                            <div class="color-palette-black"></div>
+                            <div class="color-palette-cursor" id="colorPaletteCursor" style="left: 100%; top: 0%;"></div>
+                        </div>
+                        <input type="range" id="hueSlider" class="hue-slider" min="0" max="360" value="211">
+                        <div class="color-hex-row">
+                            <div class="color-hex-preview" id="colorHexPreview" style="background-color: #007bff;"></div>
+                            <input type="text" id="customAppColorHex" class="color-hex-input" value="#007BFF" maxlength="7">
+                            <input type="hidden" id="customAppColor" value="#007bff">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="app-form-group">
+                    <label for="iconSearchInput">Escolha o ícone</label>
+                    <input type="text" id="iconSearchInput" placeholder="Buscar ícone... (ex: mail, chart, user)">
+                    <div class="icon-grid" id="iconGrid"></div>
+                </div>
             </div>
-            <div class="item-container">
-                <button class="botao-circular presenca-btn" onclick="window.open('https://armandodecampos.github.io/Controle-de-Presenca-Office/', '_blank')">
-                    <i class="fas fa-users"></i>
-                </button>
-                 <p>Presença Office</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular estacionamento-btn" onclick="window.open('https://armandodecampos.github.io/Estacionamento/', '_blank')">
-                    <i class="fas fa-car"></i>
-                </button>
-                 <p>Estacionamento</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular entregas-btn" onclick="window.open('https://armandodecampos.github.io/Entregas-na-recepcao/', '_blank')">
-                    <i class="fas fa-truck"></i>
-                </button>
-                 <p>Entregas</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular salas-btn" onclick="window.open('https://armandodecampos.github.io/Directorio-de-Salas-BEES-e-Global/', '_blank')">
-                    <i class="fas fa-door-closed"></i>
-                </button>
-                 <p>Salas - BEES e Global</p>
-            </div>
-            <div class="item-container">
-                <button class="botao-circular contagens-acessos-btn" onclick="window.open('https://armandodecampos.github.io/Contagem-de-acessos/', '_blank')">
-                    <i class="fas fa-chart-bar"></i>
-                </button>
-                 <p>Contagens de acessos</p>
+            <div class="app-modal-footer">
+                <button class="btn-modal btn-cancel" id="cancelCustomAppBtn">Cancelar</button>
+                <button class="btn-modal btn-save" id="saveCustomAppBtn">Adicionar</button>
             </div>
         </div>
     </div>
+
+    <!-- Modal de Confirmação ao Sair -->
+    <div class="app-modal-overlay" id="exitConfirmModal">
+        <div class="app-modal" style="max-width: 400px;">
+            <div class="app-modal-header">
+                <span><i class="fas fa-exclamation-triangle" style="margin-right: 8px; color: #f59e0b;"></i>Sair da página</span>
+                <button class="apps-drawer-close" id="closeExitModalBtn" title="Fechar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="app-modal-body">
+                <p class="exit-modal-desc">
+                    Deseja exportar suas preferências antes de sair para manter um backup do tema, notas, layout e aplicativos personalizados?
+                </p>
+                <div class="exit-modal-actions">
+                    <button class="btn-modal btn-cancel" id="stayOnPageBtn" type="button">Cancelar</button>
+                    <button class="btn-modal btn-exit-anyway" id="exitAnywayBtn" type="button">Sair mesmo assim</button>
+                    <button class="btn-modal btn-save" id="exportAndExitBtn" type="button">
+                        <i class="fas fa-file-export" style="margin-right: 6px;"></i>Exportar preferências
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão no Canto Inferior Esquerdo para abrir/fechar a janela de aplicativos -->
+    <button class="apps-drawer-btn" id="appsDrawerBtn" title="Aplicativos">
+        <i class="fas fa-th"></i>
+    </button>
 
     <script>
         const spider = document.getElementById('spider-container');
@@ -587,8 +1184,582 @@
         const santa = document.getElementById('santa-container');
         const themeToggle = document.getElementById('themeToggle');
         const addNoteBtn = document.getElementById('addNoteBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsMenu = document.getElementById('settingsMenu');
+        const exportPrefsBtn = document.getElementById('exportPrefsBtn');
+        const importPrefsBtn = document.getElementById('importPrefsBtn');
+        const importPrefsInput = document.getElementById('importPrefsInput');
+        const settingsFeedback = document.getElementById('settingsFeedback');
         const body = document.body;
-        
+        const desktopApps = document.getElementById('desktopApps');
+        const drawerApps = document.getElementById('drawerApps');
+        const appsDrawer = document.getElementById('appsDrawer');
+        const appsDrawerBtn = document.getElementById('appsDrawerBtn');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const sortDrawerBtn = document.getElementById('sortDrawerBtn');
+        const addCustomAppBtn = document.getElementById('addCustomAppBtn');
+        const customAppModal = document.getElementById('customAppModal');
+        const closeCustomAppModal = document.getElementById('closeCustomAppModal');
+        const cancelCustomAppBtn = document.getElementById('cancelCustomAppBtn');
+        const saveCustomAppBtn = document.getElementById('saveCustomAppBtn');
+        const customAppName = document.getElementById('customAppName');
+        const customAppUrl = document.getElementById('customAppUrl');
+        const customAppColor = document.getElementById('customAppColor');
+        const customAppColorHex = document.getElementById('customAppColorHex');
+        const colorHexPreview = document.getElementById('colorHexPreview');
+        const colorPaletteBox = document.getElementById('colorPaletteBox');
+        const colorPaletteCursor = document.getElementById('colorPaletteCursor');
+        const hueSlider = document.getElementById('hueSlider');
+        const customAppError = document.getElementById('customAppError');
+        const iconSearchInput = document.getElementById('iconSearchInput');
+        const iconGrid = document.getElementById('iconGrid');
+        const appPreviewCircle = document.getElementById('appPreviewCircle');
+        const appPreviewIcon = document.getElementById('appPreviewIcon');
+        const appPreviewLabel = document.getElementById('appPreviewLabel');
+        const exitConfirmModal = document.getElementById('exitConfirmModal');
+        const closeExitModalBtn = document.getElementById('closeExitModalBtn');
+        const stayOnPageBtn = document.getElementById('stayOnPageBtn');
+        const exitAnywayBtn = document.getElementById('exitAnywayBtn');
+        const exportAndExitBtn = document.getElementById('exportAndExitBtn');
+
+        let hasUnsavedChanges = false;
+        let allowNextExit = false;
+        let pendingExitAction = null;
+
+        // Ampla lista de ícones Font Awesome para aplicativos personalizados
+        const AVAILABLE_ICONS = [
+            'fas fa-globe', 'fas fa-link', 'fas fa-home', 'fas fa-star', 'fas fa-heart', 'fas fa-bolt',
+            'fas fa-envelope', 'fas fa-envelope-open', 'fas fa-inbox', 'fas fa-comments', 'fas fa-comment-dots', 'fas fa-phone',
+            'fas fa-phone-alt', 'fas fa-video', 'fas fa-calendar-alt', 'fas fa-calendar-check', 'fas fa-clock', 'fas fa-stopwatch',
+            'fas fa-user', 'fas fa-users', 'fas fa-user-plus', 'fas fa-user-tie', 'fas fa-user-check', 'fas fa-user-shield',
+            'fas fa-id-badge', 'fas fa-id-card', 'fas fa-address-book', 'fas fa-building', 'fas fa-industry', 'fas fa-briefcase',
+            'fas fa-chart-bar', 'fas fa-chart-line', 'fas fa-chart-pie', 'fas fa-chart-area', 'fas fa-analytics', 'fas fa-poll',
+            'fas fa-table', 'fas fa-database', 'fas fa-server', 'fas fa-hdd', 'fas fa-microchip', 'fas fa-memory',
+            'fas fa-folder', 'fas fa-folder-open', 'fas fa-file', 'fas fa-file-alt', 'fas fa-file-pdf', 'fas fa-file-excel',
+            'fas fa-file-word', 'fas fa-file-powerpoint', 'fas fa-file-csv', 'fas fa-file-code', 'fas fa-file-archive', 'fas fa-file-image',
+            'fas fa-cloud', 'fas fa-cloud-upload-alt', 'fas fa-cloud-download-alt', 'fas fa-download', 'fas fa-upload', 'fas fa-sync',
+            'fas fa-cog', 'fas fa-cogs', 'fas fa-wrench', 'fas fa-tools', 'fas fa-sliders-h', 'fas fa-hammer',
+            'fas fa-shield-alt', 'fas fa-lock', 'fas fa-unlock', 'fas fa-key', 'fas fa-fingerprint', 'fas fa-eye',
+            'fas fa-eye-slash', 'fas fa-bell', 'fas fa-bell-slash', 'fas fa-volume-up', 'fas fa-microphone', 'fas fa-broadcast-tower',
+            'fas fa-search', 'fas fa-search-plus', 'fas fa-filter', 'fas fa-sort', 'fas fa-bookmark', 'fas fa-tag',
+            'fas fa-tags', 'fas fa-flag', 'fas fa-thumbtack', 'fas fa-paperclip', 'fas fa-pen', 'fas fa-pencil-alt',
+            'fas fa-edit', 'fas fa-highlighter', 'fas fa-eraser', 'fas fa-paint-brush', 'fas fa-palette', 'fas fa-fill-drip',
+            'fas fa-check-circle', 'fas fa-check-double', 'fas fa-times-circle', 'fas fa-exclamation-triangle', 'fas fa-info-circle', 'fas fa-question-circle',
+            'fas fa-lightbulb', 'fas fa-rocket', 'fas fa-fire', 'fas fa-magic', 'fas fa-gem', 'fas fa-crown',
+            'fas fa-trophy', 'fas fa-medal', 'fas fa-award', 'fas fa-gift', 'fas fa-ticket-alt', 'fas fa-certificate',
+            'fas fa-laptop', 'fas fa-laptop-code', 'fas fa-desktop', 'fas fa-mobile-alt', 'fas fa-tablet-alt', 'fas fa-keyboard',
+            'fas fa-mouse', 'fas fa-code', 'fas fa-terminal', 'fas fa-bug', 'fas fa-plug', 'fas fa-battery-full',
+            'fas fa-wifi', 'fas fa-network-wired', 'fas fa-ethernet', 'fas fa-satellite-dish', 'fas fa-qrcode', 'fas fa-barcode',
+            'fas fa-camera', 'fas fa-camera-retro', 'fas fa-image', 'fas fa-images', 'fas fa-film', 'fas fa-photo-video',
+            'fas fa-music', 'fas fa-headphones', 'fas fa-play-circle', 'fas fa-pause-circle', 'fas fa-radio', 'fas fa-podcast',
+            'fas fa-shopping-cart', 'fas fa-shopping-bag', 'fas fa-store', 'fas fa-store-alt', 'fas fa-cash-register', 'fas fa-credit-card',
+            'fas fa-money-bill-wave', 'fas fa-coins', 'fas fa-wallet', 'fas fa-piggy-bank', 'fas fa-receipt', 'fas fa-file-invoice-dollar',
+            'fas fa-car', 'fas fa-car-side', 'fas fa-taxi', 'fas fa-bus', 'fas fa-train', 'fas fa-subway',
+            'fas fa-bicycle', 'fas fa-motorcycle', 'fas fa-truck', 'fas fa-truck-loading', 'fas fa-shipping-fast', 'fas fa-plane',
+            'fas fa-ship', 'fas fa-box', 'fas fa-box-open', 'fas fa-boxes', 'fas fa-dolly', 'fas fa-warehouse',
+            'fas fa-map', 'fas fa-map-marked-alt', 'fas fa-map-marker-alt', 'fas fa-compass', 'fas fa-route', 'fas fa-directions',
+            'fas fa-door-open', 'fas fa-door-closed', 'fas fa-key', 'fas fa-clipboard', 'fas fa-clipboard-list', 'fas fa-clipboard-check',
+            'fas fa-tasks', 'fas fa-list-ul', 'fas fa-list-ol', 'fas fa-th-large', 'fas fa-columns', 'fas fa-layer-group',
+            'fas fa-book', 'fas fa-book-open', 'fas fa-bookmark', 'fas fa-atlas', 'fas fa-graduation-cap', 'fas fa-chalkboard-teacher',
+            'fas fa-university', 'fas fa-newspaper', 'fas fa-bullhorn', 'fas fa-headset', 'fas fa-life-ring', 'fas fa-hands-helping',
+            'fas fa-handshake', 'fas fa-heartbeat', 'fas fa-medkit', 'fas fa-first-aid', 'fas fa-hospital', 'fas fa-pills',
+            'fas fa-stethoscope', 'fas fa-coffee', 'fas fa-utensils', 'fas fa-glass-cheers', 'fas fa-pizza-slice', 'fas fa-apple-alt',
+            'fas fa-sun', 'fas fa-moon', 'fas fa-cloud-sun', 'fas fa-umbrella', 'fas fa-snowflake', 'fas fa-leaf',
+            'fas fa-tree', 'fas fa-seedling', 'fas fa-globe-americas', 'fas fa-recycle', 'fas fa-tint', 'fas fa-wind',
+            'fas fa-smile', 'fas fa-laugh', 'fas fa-thumbs-up', 'fas fa-comment-alt', 'fas fa-sticky-note', 'fas fa-rss',
+            'fas fa-print', 'fas fa-fax', 'fas fa-paper-plane', 'fas fa-share-alt', 'fas fa-external-link-alt', 'fas fa-copy',
+            'fas fa-paste', 'fas fa-cut', 'fas fa-trash', 'fas fa-trash-restore', 'fas fa-archive', 'fas fa-calculator',
+            'fas fa-balance-scale', 'fas fa-gavel', 'fas fa-landmark', 'fas fa-passport', 'fas fa-suitcase', 'fas fa-hourglass-half'
+        ];
+
+        let selectedIcon = 'fas fa-globe';
+
+        function getCustomApps() {
+            try {
+                return JSON.parse(localStorage.getItem('custom-apps') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomApps(apps) {
+            localStorage.setItem('custom-apps', JSON.stringify(apps));
+        }
+
+        function getAllApps() {
+            return [...DEFAULT_APPS, ...getCustomApps()];
+        }
+
+        // --- Lista de Aplicativos e Estado Persistente ---
+        const DEFAULT_APPS = [
+            { id: 'baixar-imagem', label: 'Baixar Imagem', icon: 'fas fa-image', className: 'baixar-imagem-btn', url: 'https://armandodecampos.github.io/Baixar-Imagens/', target: '_self' },
+            { id: 'qr-code', label: 'QR Code', icon: 'fas fa-qrcode', className: 'qr-code-btn', url: 'https://armandodecampos.github.io/Gerador-de-QR-Code/', target: '_self' },
+            { id: 'camera', label: 'Camera', icon: 'fas fa-camera', className: 'camera-btn', url: 'https://armandodecampos.github.io/Camera-Trabalho/', target: '_self' },
+            { id: 'relatorio', label: 'Relatório', icon: 'fas fa-file-alt', className: 'relatorio-btn', url: 'https://armandodecampos.github.io/Relat-rio-de-pessoas-por-departamentos/', target: '_self' },
+            { id: 'pesquisa', label: 'Pesquisa', icon: 'fas fa-search', className: 'pesquisa-btn', url: 'https://armandodecampos.github.io/pesquisa-de-dados/', target: '_self' },
+            { id: 'mais-opcoes', label: 'Mais opções', icon: 'fas fa-plus', className: 'mais-opcoes-btn', url: 'https://armandodecampos.github.io/Outras-ferramentas/', target: '_self' },
+            { id: 'liberacoes', label: 'Liberações', icon: 'fas fa-door-open', className: 'acesso-btn', url: 'https://armandodecampos.github.io/controledecessos/', target: '_blank' },
+            { id: 'achados-perdidos', label: 'Achados e Perdidos', icon: 'fas fa-box-open', className: 'achados-perdidos-btn', url: 'https://armandodecampos.github.io/Achados-e-Perdidos/', target: '_blank' },
+            { id: 'presenca', label: 'Presença Office', icon: 'fas fa-users', className: 'presenca-btn', url: 'https://armandodecampos.github.io/Controle-de-Presenca-Office/', target: '_blank' },
+            { id: 'estacionamento', label: 'Estacionamento', icon: 'fas fa-car', className: 'estacionamento-btn', url: 'https://armandodecampos.github.io/Estacionamento/', target: '_blank' },
+            { id: 'entregas', label: 'Entregas', icon: 'fas fa-truck', className: 'entregas-btn', url: 'https://armandodecampos.github.io/Entregas-na-recepcao/', target: '_blank' },
+            { id: 'salas', label: 'Salas - BEES e Global', icon: 'fas fa-door-closed', className: 'salas-btn', url: 'https://armandodecampos.github.io/Directorio-de-Salas-BEES-e-Global/', target: '_blank' },
+            { id: 'contagens-acessos', label: 'Contagens de acessos', icon: 'fas fa-chart-bar', className: 'contagens-acessos-btn', url: 'https://armandodecampos.github.io/Contagem-de-acessos/', target: '_blank' }
+        ];
+
+        let draggedAppId = null;
+        let dragOffset = { x: 0, y: 0 };
+
+        function getDefaultPosition(index) {
+            const colWidth = 135;
+            const rowHeight = 140;
+            const maxRows = Math.max(1, Math.floor((window.innerHeight - 100) / rowHeight));
+            const col = Math.floor(index / maxRows);
+            const row = index % maxRows;
+            return {
+                x: 20 + col * colWidth,
+                y: 20 + row * rowHeight
+            };
+        }
+
+        function getAppLayout() {
+            const saved = localStorage.getItem('app-layout');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed.desktop) && Array.isArray(parsed.drawer)) {
+                        const positions = parsed.positions || {};
+                        const knownIds = new Set([...parsed.desktop, ...parsed.drawer]);
+                        getAllApps().forEach((app) => {
+                            if (!knownIds.has(app.id)) {
+                                parsed.drawer.push(app.id);
+                            }
+                        });
+                        return { desktop: parsed.desktop, drawer: parsed.drawer, positions };
+                    }
+                } catch (e) {}
+            }
+            return {
+                desktop: [],
+                drawer: getAllApps().map(app => app.id),
+                positions: {}
+            };
+        }
+
+        function saveAppLayout() {
+            const desktop = [];
+            const positions = {};
+            desktopApps.querySelectorAll('.item-container').forEach(el => {
+                const id = el.dataset.appId;
+                desktop.push(id);
+                positions[id] = {
+                    x: parseFloat(el.style.left) || 0,
+                    y: parseFloat(el.style.top) || 0
+                };
+            });
+            const drawer = Array.from(drawerApps.querySelectorAll('.item-container')).map(el => el.dataset.appId);
+            localStorage.setItem('app-layout', JSON.stringify({ desktop, drawer, positions }));
+            updateDrawerEmptyState();
+        }
+
+        function updateDrawerEmptyState() {
+            const existingMsg = drawerApps.querySelector('.apps-drawer-empty');
+            const hasApps = drawerApps.querySelectorAll('.item-container').length > 0;
+            if (!hasApps && !existingMsg) {
+                const msg = document.createElement('div');
+                msg.className = 'apps-drawer-empty';
+                msg.textContent = 'Arraste aplicativos para cá para guardá-los nesta janela.';
+                drawerApps.appendChild(msg);
+            } else if (hasApps && existingMsg) {
+                existingMsg.remove();
+            }
+        }
+
+        function createAppElement(app, pos = null) {
+            const item = document.createElement('div');
+            item.className = 'item-container';
+            item.draggable = true;
+            item.dataset.appId = app.id;
+
+            if (pos) {
+                item.style.left = `${pos.x}px`;
+                item.style.top = `${pos.y}px`;
+            }
+
+            const btn = document.createElement('button');
+            btn.className = `botao-circular ${app.className || ''}`;
+            if (app.color) {
+                btn.style.backgroundColor = app.color;
+            }
+            btn.innerHTML = `<i class="${app.icon}"></i>`;
+            btn.draggable = false;
+            btn.addEventListener('click', (e) => {
+                if (draggedAppId) {
+                    e.preventDefault();
+                    return;
+                }
+                window.open(app.url, app.target);
+            });
+            btn.addEventListener('mouseenter', () => {
+                if (Math.random() < 0.1) triggerSeasonalEvent();
+            });
+
+            const label = document.createElement('p');
+            label.textContent = app.label;
+
+            item.appendChild(btn);
+            item.appendChild(label);
+
+            // Eventos de Drag and Drop
+            item.addEventListener('dragstart', (e) => {
+                draggedAppId = app.id;
+                const rect = item.getBoundingClientRect();
+                dragOffset.x = e.clientX - rect.left;
+                dragOffset.y = e.clientY - rect.top;
+                item.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', app.id);
+            });
+
+            item.addEventListener('dragend', () => {
+                item.classList.remove('dragging');
+                setTimeout(() => { draggedAppId = null; }, 50);
+                document.querySelectorAll('.drag-target, .drag-over').forEach(el => {
+                    el.classList.remove('drag-target', 'drag-over');
+                });
+                saveAppLayout();
+            });
+
+            return item;
+        }
+
+        function setupDropZone(zone) {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('drag-over');
+            });
+
+            zone.addEventListener('dragleave', (e) => {
+                if (!zone.contains(e.relatedTarget)) {
+                    zone.classList.remove('drag-over');
+                }
+            });
+
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                const draggedEl = document.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
+                if (!draggedEl) return;
+
+                if (zone === desktopApps) {
+                    const zoneRect = desktopApps.getBoundingClientRect();
+                    const x = Math.max(0, e.clientX - zoneRect.left - dragOffset.x);
+                    const y = Math.max(0, e.clientY - zoneRect.top - dragOffset.y);
+                    draggedEl.style.left = `${x}px`;
+                    draggedEl.style.top = `${y}px`;
+                    desktopApps.appendChild(draggedEl);
+                } else {
+                    draggedEl.style.left = '';
+                    draggedEl.style.top = '';
+                    drawerApps.appendChild(draggedEl);
+                }
+                saveAppLayout();
+            });
+        }
+
+        function renderApps() {
+            desktopApps.innerHTML = '';
+            drawerApps.innerHTML = '';
+            const layout = getAppLayout();
+            const appMap = new Map(getAllApps().map(app => [app.id, app]));
+
+            layout.desktop.forEach((id, idx) => {
+                const app = appMap.get(id);
+                if (app) {
+                    const pos = layout.positions[id] || getDefaultPosition(idx);
+                    desktopApps.appendChild(createAppElement(app, pos));
+                }
+            });
+
+            layout.drawer.forEach(id => {
+                const app = appMap.get(id);
+                if (app) drawerApps.appendChild(createAppElement(app));
+            });
+
+            updateDrawerEmptyState();
+        }
+
+        appsDrawerBtn.addEventListener('click', () => {
+            appsDrawer.classList.toggle('open');
+        });
+
+        closeDrawerBtn.addEventListener('click', () => {
+            appsDrawer.classList.remove('open');
+        });
+
+        sortDrawerBtn.addEventListener('click', () => {
+            const items = Array.from(drawerApps.querySelectorAll('.item-container'));
+            items.sort((a, b) => {
+                const labelA = a.querySelector('p').textContent.trim();
+                const labelB = b.querySelector('p').textContent.trim();
+                return labelA.localeCompare(labelB, 'pt-BR', { sensitivity: 'base' });
+            });
+            items.forEach(item => drawerApps.appendChild(item));
+            saveAppLayout();
+        });
+
+        // --- Lógica do Modal de Novo Aplicativo Personalizado ---
+        function renderIconGrid(filter = '') {
+            iconGrid.innerHTML = '';
+            const term = filter.trim().toLowerCase();
+            const filtered = AVAILABLE_ICONS.filter(icon => icon.toLowerCase().includes(term));
+
+            filtered.forEach(iconClass => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'icon-option' + (iconClass === selectedIcon ? ' selected' : '');
+                btn.innerHTML = `<i class="${iconClass}"></i>`;
+                btn.title = iconClass.replace('fas fa-', '');
+                btn.addEventListener('click', () => {
+                    selectedIcon = iconClass;
+                    appPreviewIcon.className = selectedIcon;
+                    iconGrid.querySelectorAll('.icon-option').forEach(el => el.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+                iconGrid.appendChild(btn);
+            });
+        }
+
+        function openCustomAppModal() {
+            customAppName.value = '';
+            customAppUrl.value = '';
+            setColorFromHSV(211, 1, 1);
+            selectedIcon = 'fas fa-globe';
+            iconSearchInput.value = '';
+            customAppError.style.display = 'none';
+            appPreviewIcon.className = selectedIcon;
+            appPreviewLabel.textContent = 'Meu Aplicativo';
+            renderIconGrid();
+            customAppModal.classList.add('open');
+        }
+
+        function closeCustomModal() {
+            customAppModal.classList.remove('open');
+        }
+
+        addCustomAppBtn.addEventListener('click', openCustomAppModal);
+        closeCustomAppModal.addEventListener('click', closeCustomModal);
+        cancelCustomAppBtn.addEventListener('click', closeCustomModal);
+
+        customAppModal.addEventListener('click', (e) => {
+            if (e.target === customAppModal) closeCustomModal();
+        });
+
+        customAppName.addEventListener('input', () => {
+            appPreviewLabel.textContent = customAppName.value.trim() || 'Meu Aplicativo';
+        });
+
+        // --- Paleta de Cores Interativa (HSV -> HEX) ---
+        let currentHue = 211;
+        let currentSat = 1;
+        let currentVal = 1;
+        let isPickingColor = false;
+
+        function hsvToHex(h, s, v) {
+            const c = v * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = v - c;
+            let r = 0, g = 0, b = 0;
+
+            if (h < 60) { r = c; g = x; b = 0; }
+            else if (h < 120) { r = x; g = c; b = 0; }
+            else if (h < 180) { r = 0; g = c; b = x; }
+            else if (h < 240) { r = 0; g = x; b = c; }
+            else if (h < 300) { r = x; g = 0; b = c; }
+            else { r = c; g = 0; b = x; }
+
+            const toHex = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
+            return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+        }
+
+        function setColorFromHSV(h, s, v) {
+            currentHue = h;
+            currentSat = Math.max(0, Math.min(1, s));
+            currentVal = Math.max(0, Math.min(1, v));
+
+            hueSlider.value = currentHue;
+            colorPaletteBox.style.backgroundColor = `hsl(${currentHue}, 100%, 50%)`;
+            colorPaletteCursor.style.left = `${currentSat * 100}%`;
+            colorPaletteCursor.style.top = `${(1 - currentVal) * 100}%`;
+
+            const hex = hsvToHex(currentHue, currentSat, currentVal);
+            customAppColor.value = hex;
+            customAppColorHex.value = hex.toUpperCase();
+            colorHexPreview.style.backgroundColor = hex;
+            appPreviewCircle.style.backgroundColor = hex;
+        }
+
+        function pickColorAtEvent(e) {
+            const rect = colorPaletteBox.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const s = (clientX - rect.left) / rect.width;
+            const v = 1 - (clientY - rect.top) / rect.height;
+            setColorFromHSV(currentHue, s, v);
+        }
+
+        colorPaletteBox.addEventListener('mousedown', (e) => {
+            isPickingColor = true;
+            pickColorAtEvent(e);
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (isPickingColor) pickColorAtEvent(e);
+        });
+        window.addEventListener('mouseup', () => {
+            isPickingColor = false;
+        });
+
+        colorPaletteBox.addEventListener('touchstart', (e) => {
+            isPickingColor = true;
+            pickColorAtEvent(e);
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+            if (isPickingColor) pickColorAtEvent(e);
+        }, { passive: true });
+        window.addEventListener('touchend', () => {
+            isPickingColor = false;
+        });
+
+        hueSlider.addEventListener('input', () => {
+            setColorFromHSV(Number(hueSlider.value), currentSat, currentVal);
+        });
+
+        customAppColorHex.addEventListener('input', () => {
+            const val = customAppColorHex.value.trim();
+            if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+                customAppColor.value = val;
+                colorHexPreview.style.backgroundColor = val;
+                appPreviewCircle.style.backgroundColor = val;
+            }
+        });
+
+        iconSearchInput.addEventListener('input', () => {
+            renderIconGrid(iconSearchInput.value);
+        });
+
+        saveCustomAppBtn.addEventListener('click', () => {
+            const label = customAppName.value.trim();
+            let url = customAppUrl.value.trim();
+
+            if (!label || !url) {
+                customAppError.style.display = 'block';
+                return;
+            }
+
+            if (!/^https?:\/\//i.test(url)) {
+                url = 'https://' + url;
+            }
+
+            customAppError.style.display = 'none';
+
+            const newApp = {
+                id: 'custom-' + Date.now(),
+                label,
+                icon: selectedIcon,
+                color: customAppColor.value,
+                className: '',
+                url,
+                target: '_blank'
+            };
+
+            const customApps = getCustomApps();
+            customApps.push(newApp);
+            saveCustomApps(customApps);
+
+            drawerApps.appendChild(createAppElement(newApp));
+            saveAppLayout();
+            closeCustomModal();
+        });
+
+        // --- Modal de Saída com Opção de Exportar Preferências ---
+        function openExitModal(onConfirmExit = null) {
+            pendingExitAction = onConfirmExit;
+            exitConfirmModal.classList.add('open');
+        }
+
+        function closeExitModal() {
+            exitConfirmModal.classList.remove('open');
+            pendingExitAction = null;
+        }
+
+        function proceedExit() {
+            allowNextExit = true;
+            hasUnsavedChanges = false;
+            const action = pendingExitAction;
+            closeExitModal();
+            if (typeof action === 'function') {
+                action();
+            } else {
+                window.close();
+            }
+        }
+
+        closeExitModalBtn.addEventListener('click', closeExitModal);
+        stayOnPageBtn.addEventListener('click', closeExitModal);
+
+        exitConfirmModal.addEventListener('click', (e) => {
+            if (e.target === exitConfirmModal) closeExitModal();
+        });
+
+        exitAnywayBtn.addEventListener('click', proceedExit);
+
+        exportAndExitBtn.addEventListener('click', () => {
+            const exported = exportPreferencesFile();
+            if (exported) {
+                setTimeout(proceedExit, 350);
+            }
+        });
+
+        // Intercepta cliques em links internos/âncoras que navegam para fora da página
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.target === '_blank') return;
+            if (!hasUnsavedChanges || allowNextExit) return;
+
+            e.preventDefault();
+            openExitModal(() => {
+                window.location.href = link.href;
+            });
+        });
+
+        // Intercepta atalho de fechar/recarregar quando suportado + fallback nativo do navegador
+        window.addEventListener('keydown', (e) => {
+            const isCloseShortcut = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'w';
+            if (isCloseShortcut && hasUnsavedChanges && !allowNextExit) {
+                e.preventDefault();
+                openExitModal();
+            }
+        });
+
+        window.addEventListener('beforeunload', (e) => {
+            if (allowNextExit || !hasUnsavedChanges) return;
+            e.preventDefault();
+            e.returnValue = '';
+            return '';
+        });
+
+        setupDropZone(desktopApps);
+        setupDropZone(drawerApps);
+
+        // Atualiza a área de trabalho automaticamente ao redimensionar a tela
+        window.addEventListener('resize', () => {
+            if (desktopApps) {
+                desktopApps.style.minHeight = `calc(${window.innerHeight}px - 40px)`;
+            }
+        });
+
         let isRunning = false; 
         let currentAnim = null;
         let isDragging = false;
@@ -616,19 +1787,25 @@
             const starfield = document.getElementById('starfield');
             if (!starfield) return;
             starfield.innerHTML = '';
-            const starCount = 75;
+
+            const starCount = 120;
 
             for (let i = 0; i < starCount; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 
                 const size = (1 + Math.random() * 2.2).toFixed(1);
+                const driftDuration = 60 + Math.random() * 80; // Movimento horizontal bem lento e variado
+                const driftDelay = -(Math.random() * driftDuration); // Espalha as estrelas já por toda a largura
+
                 star.style.width = `${size}px`;
                 star.style.height = `${size}px`;
-                star.style.left = `${Math.random() * 100}%`;
-                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `0`;
+                star.style.top = `${Math.random() * 100}%`; // Distribui por toda a altura da tela
                 star.style.setProperty('--twinkle-duration', `${2 + Math.random() * 4}s`);
                 star.style.setProperty('--twinkle-delay', `${Math.random() * 4}s`);
+                star.style.setProperty('--drift-duration', `${driftDuration}s`);
+                star.style.setProperty('--drift-delay', `${driftDelay}s`);
                 
                 starfield.appendChild(star);
             }
@@ -639,23 +1816,22 @@
             const cloudfield = document.getElementById('cloudfield');
             if (!cloudfield) return;
             cloudfield.innerHTML = '';
-            const cloudCount = 6;
 
+            const cloudCount = 6;
             for (let i = 0; i < cloudCount; i++) {
                 const cloud = document.createElement('div');
                 cloud.className = 'cloud';
 
-                const width = 90 + Math.random() * 80;
-                const height = width * 0.34;
-                const duration = 55 + Math.random() * 45;
-                // Delay negativo espalha as nuvens já pela tela ao carregar
+                const width = 100 + Math.random() * 140;
+                const height = width * 0.35;
+                const top = 5 + Math.random() * 75;
+                const duration = 55 + Math.random() * 55;
                 const delay = -(Math.random() * duration);
 
                 cloud.style.width = `${width}px`;
                 cloud.style.height = `${height}px`;
-                cloud.style.top = `${8 + (i * 14) + Math.random() * 6}%`;
-                cloud.style.left = `0px`;
-                cloud.style.opacity = (0.55 + Math.random() * 0.3).toFixed(2);
+                cloud.style.top = `${top}%`;
+                cloud.style.left = `0`;
                 cloud.style.setProperty('--cloud-duration', `${duration}s`);
                 cloud.style.setProperty('--cloud-delay', `${delay}s`);
 
@@ -677,6 +1853,114 @@
             const isDark = body.classList.contains('dark-mode');
             themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            hasUnsavedChanges = true;
+        });
+
+        // --- Preferências: Exportar / Carregar ---
+        function showSettingsFeedback(message, type = 'success') {
+            settingsFeedback.textContent = message;
+            settingsFeedback.className = `settings-feedback ${type}`;
+            setTimeout(() => {
+                settingsFeedback.className = 'settings-feedback';
+                settingsFeedback.textContent = '';
+            }, 3000);
+        }
+
+        function exportPreferencesFile() {
+            try {
+                saveAppLayout();
+                saveNotes();
+
+                const preferences = {
+                    version: 1,
+                    exportedAt: new Date().toISOString(),
+                    theme: localStorage.getItem('theme') || (body.classList.contains('dark-mode') ? 'dark' : 'light'),
+                    customApps: getCustomApps(),
+                    appLayout: JSON.parse(localStorage.getItem('app-layout') || 'null'),
+                    notes: JSON.parse(localStorage.getItem('user-notes') || '[]')
+                };
+
+                const blob = new Blob([JSON.stringify(preferences, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                const dateStamp = new Date().toISOString().slice(0, 10);
+                link.href = url;
+                link.download = `ferramentas-trabalho-preferencias-${dateStamp}.json`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+
+                hasUnsavedChanges = false;
+                showSettingsFeedback('Preferências exportadas!', 'success');
+                return true;
+            } catch (err) {
+                showSettingsFeedback('Erro ao exportar.', 'error');
+                return false;
+            }
+        }
+
+        settingsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            settingsMenu.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!settingsMenu.contains(e.target) && !settingsBtn.contains(e.target)) {
+                settingsMenu.classList.remove('open');
+            }
+        });
+
+        exportPrefsBtn.addEventListener('click', () => {
+            exportPreferencesFile();
+        });
+
+        importPrefsBtn.addEventListener('click', () => {
+            importPrefsInput.value = '';
+            importPrefsInput.click();
+        });
+
+        importPrefsInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(String(reader.result || '{}'));
+                    if (typeof data !== 'object' || data === null) {
+                        throw new Error('Arquivo inválido');
+                    }
+
+                    if (data.theme === 'dark' || data.theme === 'light') {
+                        localStorage.setItem('theme', data.theme);
+                        const isDark = data.theme === 'dark';
+                        body.classList.toggle('dark-mode', isDark);
+                        themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+                    }
+
+                    if (Array.isArray(data.customApps)) {
+                        saveCustomApps(data.customApps);
+                    }
+
+                    if (data.appLayout && typeof data.appLayout === 'object') {
+                        localStorage.setItem('app-layout', JSON.stringify(data.appLayout));
+                    }
+
+                    if (Array.isArray(data.notes)) {
+                        localStorage.setItem('user-notes', JSON.stringify(data.notes));
+                        document.querySelectorAll('.post-it').forEach(note => note.remove());
+                        loadNotes();
+                    }
+
+                    renderApps();
+                    hasUnsavedChanges = false;
+                    showSettingsFeedback('Preferências carregadas!', 'success');
+                } catch (err) {
+                    showSettingsFeedback('Arquivo JSON inválido.', 'error');
+                }
+            };
+            reader.readAsText(file);
         });
 
         // --- Lógica de Post-its com Persistência ---
@@ -693,6 +1977,7 @@
                 });
             });
             localStorage.setItem('user-notes', JSON.stringify(notes));
+            hasUnsavedChanges = true;
         }
 
         function loadNotes() {
@@ -711,6 +1996,28 @@
             const note = document.createElement('div');
             note.className = 'post-it';
             note.dataset.id = id;
+
+            const clampNoteBounds = () => {
+                const rect = note.getBoundingClientRect();
+                const noteW = rect.width || parseFloat(note.style.width) || 150;
+                const noteH = rect.height || parseFloat(note.style.height) || 150;
+                const maxW = Math.max(120, window.innerWidth - 20);
+                const maxH = Math.max(120, window.innerHeight - 20);
+
+                const clampedW = Math.min(noteW, maxW);
+                const clampedH = Math.min(noteH, maxH);
+                if (clampedW !== noteW) note.style.width = `${clampedW}px`;
+                if (clampedH !== noteH) note.style.height = `${clampedH}px`;
+
+                const maxLeft = Math.max(0, window.innerWidth - clampedW);
+                const maxTop = Math.max(0, window.innerHeight - clampedH);
+                const currentLeft = parseFloat(note.style.left) || 0;
+                const currentTop = parseFloat(note.style.top) || 0;
+
+                note.style.left = `${Math.max(0, Math.min(currentLeft, maxLeft))}px`;
+                note.style.top = `${Math.max(0, Math.min(currentTop, maxTop))}px`;
+            };
+
             note.style.left = x || (50 + Math.random() * 100) + 'px';
             note.style.top = y || (50 + Math.random() * 100) + 'px';
             note.style.width = width;
@@ -726,8 +2033,9 @@
             // Salvar ao digitar
             textarea.addEventListener('input', saveNotes);
             
-            // Monitorar redimensionamento para salvar
+            // Monitorar redimensionamento para limitar e salvar
             const resizeObserver = new ResizeObserver(() => {
+                clampNoteBounds();
                 saveNotes();
             });
             resizeObserver.observe(note);
@@ -764,13 +2072,20 @@
                 if (!noteDragging) return;
                 const clientX = e.clientX || e.touches?.[0].clientX;
                 const clientY = e.clientY || e.touches?.[0].clientY;
-                note.style.left = (clientX - noteOffset.x) + 'px';
-                note.style.top = (clientY - noteOffset.y) + 'px';
+                const rect = note.getBoundingClientRect();
+                const maxLeft = Math.max(0, window.innerWidth - rect.width);
+                const maxTop = Math.max(0, window.innerHeight - rect.height);
+                const nextLeft = Math.max(0, Math.min(clientX - noteOffset.x, maxLeft));
+                const nextTop = Math.max(0, Math.min(clientY - noteOffset.y, maxTop));
+
+                note.style.left = `${nextLeft}px`;
+                note.style.top = `${nextTop}px`;
             };
 
             const onEnd = () => { 
                 if(noteDragging) {
                     noteDragging = false; 
+                    clampNoteBounds();
                     saveNotes();
                 }
             };
@@ -783,7 +2098,13 @@
             window.addEventListener('touchmove', (e) => { if(noteDragging) e.preventDefault(); onMove(e); }, {passive: false});
             window.addEventListener('touchend', onEnd);
 
+            window.addEventListener('resize', () => {
+                clampNoteBounds();
+                saveNotes();
+            });
+
             document.body.appendChild(note);
+            clampNoteBounds();
         }
 
         // --- Lógica de Animais (Apenas Outubro) ---
@@ -932,13 +2253,6 @@
             }
         }
 
-        // Gatilho ao passar o mouse sobre os botões
-        document.querySelectorAll('.botao-circular').forEach(btn => {
-            btn.addEventListener('mouseenter', () => { 
-                if (Math.random() < 0.1) triggerSeasonalEvent(); 
-            });
-        });
-
         // Agendamento espontâneo
         function scheduleSpontaneousAppearance() {
             setTimeout(() => {
@@ -954,6 +2268,7 @@
         }
 
         window.onload = () => {
+            renderApps();
             generateStars();
             generateClouds();
             loadTheme();
