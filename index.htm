@@ -12,7 +12,7 @@
     <style>
         /* Variáveis de Cores para Temas */
         :root {
-            --bg-color: #d6f0ff; /* Azul celeste bem claro e suave */
+            --bg-color: #d6f0ff;
             --text-color: #1e293b;
             --container-bg: transparent;
             --button-shadow: rgba(0, 0, 0, 0.2);
@@ -43,27 +43,16 @@
             padding: 20px;
             overflow-y: auto;
             overflow-x: hidden;
-            user-select: none; 
+            user-select: none;
             transition: background-color 0.3s, color 0.3s;
             box-sizing: border-box;
         }
 
-        /* Barra de rolagem vertical discreta na direita */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(100, 116, 139, 0.45);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.75);
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.75); }
 
-        /* Botões Flutuantes Superiores */
         .top-controls {
             position: fixed;
             top: 20px;
@@ -89,14 +78,9 @@
             transition: transform 0.2s, background-color 0.3s;
         }
 
-        .action-btn:hover {
-            transform: scale(1.1);
-        }
+        .action-btn:hover { transform: scale(1.1); }
 
-        /* Menu de Configurações */
-        .settings-wrapper {
-            position: relative;
-        }
+        .settings-wrapper { position: relative; }
 
         .settings-menu {
             position: absolute;
@@ -121,9 +105,7 @@
             border-color: rgba(255, 255, 255, 0.14);
         }
 
-        .settings-menu.open {
-            display: flex;
-        }
+        .settings-menu.open { display: flex; }
 
         .settings-item {
             display: flex;
@@ -142,9 +124,7 @@
             transition: background-color 0.15s;
         }
 
-        .settings-item:hover {
-            background: rgba(100, 116, 139, 0.18);
-        }
+        .settings-item:hover { background: rgba(100, 116, 139, 0.18); }
 
         .settings-feedback {
             font-size: 12px;
@@ -160,9 +140,7 @@
             color: #15803d;
         }
 
-        body.dark-mode .settings-feedback.success {
-            color: #86efac;
-        }
+        body.dark-mode .settings-feedback.success { color: #86efac; }
 
         .settings-feedback.error {
             display: block;
@@ -170,11 +148,8 @@
             color: #b91c1c;
         }
 
-        body.dark-mode .settings-feedback.error {
-            color: #fca5a5;
-        }
+        body.dark-mode .settings-feedback.error { color: #fca5a5; }
 
-        /* --- Estilos dos Post-its --- */
         .post-it {
             position: absolute;
             width: 150px;
@@ -192,13 +167,11 @@
             font-family: 'Comic Sans MS', cursive, sans-serif;
             border-bottom-right-radius: 20px 5px;
             user-select: text;
-            overflow: hidden; 
+            overflow: hidden;
             resize: both;
         }
 
-        .post-it:active {
-            cursor: grabbing;
-        }
+        .post-it:active { cursor: grabbing; }
 
         .post-it textarea {
             background: transparent;
@@ -227,9 +200,7 @@
             z-index: 10;
         }
 
-        .post-it .close-btn:hover {
-            color: #cc0000;
-        }
+        .post-it .close-btn:hover { color: #cc0000; }
 
         .container-botoes {
             position: relative;
@@ -237,7 +208,7 @@
             min-height: calc(100vh - 40px);
             border-radius: 20px;
             transition: background-color 0.2s, box-shadow 0.2s;
-            z-index: 10; 
+            z-index: 10;
             box-sizing: border-box;
         }
 
@@ -246,9 +217,7 @@
             box-shadow: inset 0 0 0 2px dashed rgba(0, 123, 255, 0.6);
         }
 
-        body.dark-mode .container-botoes.drag-over {
-            background-color: rgba(255, 255, 255, 0.08);
-        }
+        body.dark-mode .container-botoes.drag-over { background-color: rgba(255, 255, 255, 0.08); }
 
         .item-container {
             display: flex;
@@ -260,23 +229,10 @@
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
-        /* Aplicativos na área de trabalho ficam em posição livre */
-        #desktopApps .item-container {
-            position: absolute;
-        }
-
-        .item-container:active {
-            cursor: grabbing;
-        }
-
-        .item-container.dragging {
-            opacity: 0.4;
-            transform: scale(0.95);
-        }
-
-        .item-container.drag-target {
-            transform: scale(1.08);
-        }
+        #desktopApps .item-container { position: absolute; }
+        .item-container:active { cursor: grabbing; }
+        .item-container.dragging { opacity: 0.4; transform: scale(0.95); }
+        .item-container.drag-target { transform: scale(1.08); }
 
         .item-container p {
             margin: 0;
@@ -292,7 +248,6 @@
             -webkit-user-drag: none;
         }
 
-        /* --- Botão e Janela de Aplicativos --- */
         .apps-drawer-btn {
             position: fixed;
             bottom: 20px;
@@ -313,9 +268,7 @@
             transition: transform 0.2s, background-color 0.3s;
         }
 
-        .apps-drawer-btn:hover {
-            transform: scale(1.1);
-        }
+        .apps-drawer-btn:hover { transform: scale(1.1); }
 
         .apps-drawer {
             position: fixed;
@@ -341,9 +294,7 @@
             border-color: rgba(255, 255, 255, 0.12);
         }
 
-        .apps-drawer.open {
-            display: flex;
-        }
+        .apps-drawer.open { display: flex; }
 
         .apps-drawer-header {
             display: flex;
@@ -356,45 +307,22 @@
             color: var(--text-color);
         }
 
-        body.dark-mode .apps-drawer-header {
-            border-bottom-color: rgba(255, 255, 255, 0.1);
-        }
+        body.dark-mode .apps-drawer-header { border-bottom-color: rgba(255, 255, 255, 0.1); }
 
-        .apps-drawer-close {
+        .apps-drawer-close, .apps-drawer-sort {
             background: transparent;
             border: none;
             color: var(--text-color);
-            font-size: 18px;
+            font-size: 16px;
             cursor: pointer;
             padding: 4px 8px;
             border-radius: 8px;
         }
 
-        .apps-drawer-close:hover {
-            background: rgba(128, 128, 128, 0.2);
-        }
+        .apps-drawer-close:hover, .apps-drawer-sort:hover { background: rgba(128, 128, 128, 0.2); }
 
-        .apps-drawer-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .apps-drawer-actions { display: flex; align-items: center; gap: 6px; }
 
-        .apps-drawer-sort {
-            background: transparent;
-            border: none;
-            color: var(--text-color);
-            font-size: 15px;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 8px;
-        }
-
-        .apps-drawer-sort:hover {
-            background: rgba(128, 128, 128, 0.2);
-        }
-
-        /* --- Estilos do Modal de Criar Aplicativo --- */
         .app-modal-overlay {
             position: fixed;
             inset: 0;
@@ -408,9 +336,7 @@
             padding: 16px;
         }
 
-        .app-modal-overlay.open {
-            display: flex;
-        }
+        .app-modal-overlay.open { display: flex; }
 
         .app-modal {
             background: #ffffff;
@@ -425,10 +351,7 @@
             max-height: 90vh;
         }
 
-        body.dark-mode .app-modal {
-            background: #1e293b;
-            color: #f1f5f9;
-        }
+        body.dark-mode .app-modal { background: #1e293b; color: #f1f5f9; }
 
         .app-modal-header {
             display: flex;
@@ -448,16 +371,8 @@
             gap: 14px;
         }
 
-        .app-form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .app-form-group label {
-            font-size: 13px;
-            font-weight: bold;
-        }
+        .app-form-group { display: flex; flex-direction: column; gap: 6px; }
+        .app-form-group label { font-size: 13px; font-weight: bold; }
 
         .app-form-group input[type="text"],
         .app-form-group input[type="url"] {
@@ -475,11 +390,7 @@
             box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
         }
 
-        .color-picker-row {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .color-picker-row { display: flex; flex-direction: column; gap: 10px; }
 
         .color-palette-box {
             position: relative;
@@ -492,17 +403,8 @@
             touch-action: none;
         }
 
-        .color-palette-white {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
-        }
-
-        .color-palette-black {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, #000, rgba(0, 0, 0, 0));
-        }
+        .color-palette-white { position: absolute; inset: 0; background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0)); }
+        .color-palette-black { position: absolute; inset: 0; background: linear-gradient(to top, #000, rgba(0, 0, 0, 0)); }
 
         .color-palette-cursor {
             position: absolute;
@@ -538,11 +440,7 @@
             cursor: pointer;
         }
 
-        .color-hex-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .color-hex-row { display: flex; align-items: center; gap: 10px; }
 
         .color-hex-preview {
             width: 36px;
@@ -612,16 +510,8 @@
             transition: background 0.15s, transform 0.15s, border-color 0.15s;
         }
 
-        .icon-option:hover {
-            background: rgba(0, 123, 255, 0.18);
-            transform: scale(1.06);
-        }
-
-        .icon-option.selected {
-            background: #007bff;
-            color: #ffffff;
-            border-color: #0056b3;
-        }
+        .icon-option:hover { background: rgba(0, 123, 255, 0.18); transform: scale(1.06); }
+        .icon-option.selected { background: #007bff; color: #ffffff; border-color: #0056b3; }
 
         .app-modal-footer {
             display: flex;
@@ -641,49 +531,15 @@
             transition: opacity 0.2s, transform 0.15s;
         }
 
-        .btn-modal:hover {
-            opacity: 0.9;
-        }
+        .btn-modal:hover { opacity: 0.9; }
+        .btn-cancel { background: rgba(148, 163, 184, 0.25); color: inherit; }
+        .btn-save { background: #007bff; color: #ffffff; }
 
-        .btn-cancel {
-            background: rgba(148, 163, 184, 0.25);
-            color: inherit;
-        }
-
-        .btn-save {
-            background: #007bff;
-            color: #ffffff;
-        }
-
-        .exit-modal-desc {
-            margin: 0;
-            font-size: 14px;
-            line-height: 1.5;
-            opacity: 0.9;
-        }
-
-        .exit-modal-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 6px;
-        }
-
-        .btn-exit-anyway {
-            background: rgba(239, 68, 68, 0.16);
-            color: #dc2626;
-        }
-
-        body.dark-mode .btn-exit-anyway {
-            color: #fca5a5;
-        }
-
-        .app-form-error {
-            color: #dc2626;
-            font-size: 12px;
-            display: none;
-        }
+        .exit-modal-desc { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.9; }
+        .exit-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+        .btn-exit-anyway { background: rgba(239, 68, 68, 0.16); color: #dc2626; }
+        body.dark-mode .btn-exit-anyway { color: #fca5a5; }
+        .app-form-error { color: #dc2626; font-size: 12px; display: none; }
 
         .apps-drawer-body {
             padding: 14px;
@@ -697,9 +553,7 @@
             transition: background-color 0.2s;
         }
 
-        .apps-drawer-body.drag-over {
-            background-color: rgba(0, 123, 255, 0.12);
-        }
+        .apps-drawer-body.drag-over { background-color: rgba(0, 123, 255, 0.12); }
 
         .apps-drawer-empty {
             font-size: 13px;
@@ -710,9 +564,7 @@
             pointer-events: none;
         }
 
-        body.dark-mode .apps-drawer-empty {
-            color: #94a3b8;
-        }
+        body.dark-mode .apps-drawer-empty { color: #94a3b8; }
 
         .botao-circular {
             width: 60px;
@@ -734,23 +586,19 @@
             box-shadow: 0 6px 12px var(--button-shadow);
         }
 
-        /* --- Estilos Animais (Outubro) --- */
         .critter-container {
             position: absolute;
             pointer-events: auto;
             z-index: 9999;
-            display: none; 
+            display: none;
             cursor: pointer;
             will-change: transform, left, top;
-            padding: 30px; 
+            padding: 30px;
             transform-origin: center center;
         }
 
         body.dark-mode .spider-body-group path,
-        body.dark-mode .spider-body-group ellipse {
-            fill: #555;
-            stroke: #555;
-        }
+        body.dark-mode .spider-body-group ellipse { fill: #555; stroke: #555; }
 
         .spider-body-group { animation: bodyAgitation 0.1s infinite alternate ease-in-out; }
         @keyframes bodyAgitation { 0% { transform: translateY(-1px) rotate(-2deg); } 100% { transform: translateY(1px) rotate(2deg); } }
@@ -761,7 +609,6 @@
         .tail { animation: tailWiggle 0.08s infinite alternate ease-in-out; transform-origin: 20px 20px; }
         @keyframes tailWiggle { 0% { transform: rotate(-10deg); } 100% { transform: rotate(10deg); } }
 
-        /* --- Estilos Papai Noel (Dezembro) --- */
         .santa-container {
             position: fixed;
             z-index: 9999;
@@ -771,34 +618,28 @@
             filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
         }
 
-        .santa-sleigh-wrapper {
-            animation: sleighBobbing 0.6s infinite alternate ease-in-out;
+        .santa-sleigh-wrapper { animation: sleighBobbing 0.6s infinite alternate ease-in-out; }
+        @keyframes sleighBobbing { 0% { transform: translateY(-6px) rotate(-2deg); } 100% { transform: translateY(6px) rotate(2deg); } }
+        .rudolph-nose { animation: noseGlow 0.5s infinite alternate ease-in-out; }
+        @keyframes noseGlow { 0% { fill: #ff0000; filter: drop-shadow(0 0 2px #ff0000); } 100% { fill: #ff6666; filter: drop-shadow(0 0 8px #ff0000); } }
+        .magic-sparkle { animation: sparkleFade 0.8s infinite alternate ease-in-out; }
+        @keyframes sparkleFade { 0% { opacity: 0.2; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.2); } }
+
+        /* --- Estilos Disco Voador (Raro) --- */
+        .ufo-container {
+            position: fixed;
+            z-index: 9999;
+            display: none;
+            pointer-events: none;
+            will-change: transform, left, top;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
         }
 
-        @keyframes sleighBobbing {
-            0% { transform: translateY(-6px) rotate(-2deg); }
-            100% { transform: translateY(6px) rotate(2deg); }
-        }
+        .ufo-hover-wrapper { animation: ufoBobbing 0.8s infinite alternate ease-in-out; }
+        @keyframes ufoBobbing { 0% { transform: translateY(-4px) rotate(-3deg); } 100% { transform: translateY(4px) rotate(3deg); } }
+        .ufo-light { animation: ufoLightBlink 0.7s infinite alternate ease-in-out; }
+        @keyframes ufoLightBlink { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
-        .rudolph-nose {
-            animation: noseGlow 0.5s infinite alternate ease-in-out;
-        }
-
-        @keyframes noseGlow {
-            0% { fill: #ff0000; filter: drop-shadow(0 0 2px #ff0000); }
-            100% { fill: #ff6666; filter: drop-shadow(0 0 8px #ff0000); }
-        }
-
-        .magic-sparkle {
-            animation: sparkleFade 0.8s infinite alternate ease-in-out;
-        }
-
-        @keyframes sparkleFade {
-            0% { opacity: 0.2; transform: scale(0.8); }
-            100% { opacity: 1; transform: scale(1.2); }
-        }
-
-        /* --- Estilos Flocos de Neve (Dezembro) --- */
         .snowflake {
             position: fixed;
             top: -30px;
@@ -810,12 +651,6 @@
             text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
         }
 
-        body.dark-mode .snowflake {
-            color: #ffffff;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-        }
-
-        /* --- Estilos Céu Estrelado (Tema Escuro) --- */
         #starfield {
             position: fixed;
             inset: 0;
@@ -826,18 +661,16 @@
             overflow: hidden;
         }
 
-        body.dark-mode #starfield {
-            opacity: 1;
-        }
+        body.dark-mode #starfield { opacity: 1; }
 
         .star {
             position: absolute;
             background-color: #ffffff;
             border-radius: 50%;
             box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
-            animation: 
+            animation:
                 twinkle var(--twinkle-duration, 3s) infinite alternate ease-in-out,
-                driftStar var(--drift-duration, 90s) linear infinite;
+                driftStar var(--drift-duration, 360s) linear infinite;
             animation-delay: var(--twinkle-delay, 0s), var(--drift-delay, 0s);
             will-change: transform, opacity;
         }
@@ -852,7 +685,6 @@
             100% { opacity: 1; }
         }
 
-        /* --- Estilos Nuvens Discretas (Tema Claro) --- */
         #cloudfield {
             position: fixed;
             inset: 0;
@@ -863,9 +695,7 @@
             overflow: hidden;
         }
 
-        body.dark-mode #cloudfield {
-            opacity: 0;
-        }
+        body.dark-mode #cloudfield { opacity: 0; }
 
         .cloud {
             position: absolute;
@@ -878,34 +708,21 @@
             will-change: transform;
         }
 
-        .cloud::before,
-        .cloud::after {
+        .cloud::before, .cloud::after {
             content: '';
             position: absolute;
             background: inherit;
             border-radius: 50%;
         }
 
-        .cloud::before {
-            width: 50%;
-            height: 150%;
-            top: -65%;
-            left: 16%;
-        }
-
-        .cloud::after {
-            width: 36%;
-            height: 115%;
-            top: -45%;
-            right: 16%;
-        }
+        .cloud::before { width: 50%; height: 150%; top: -65%; left: 16%; }
+        .cloud::after { width: 36%; height: 115%; top: -45%; right: 16%; }
 
         @keyframes driftCloud {
             0% { transform: translateX(-250px); }
             100% { transform: translateX(calc(100vw + 250px)); }
         }
 
-        /* Cores Botões */
         .baixar-imagem-btn { background-color: #00a8cc; }
         .qr-code-btn { background-color: #007bff; }
         .camera-btn { background-color: #28a745; }
@@ -923,32 +740,20 @@
 </head>
 <body>
 
-    <!-- Céu Estrelado (Visível apenas no Tema Escuro) -->
     <div id="starfield"></div>
-
-    <!-- Nuvens Discretas (Visível apenas no Tema Claro) -->
     <div id="cloudfield"></div>
 
-    <!-- Controles Superiores -->
     <div class="top-controls">
-        <button class="action-btn" id="addNoteBtn" title="Adicionar Nota">
-            <i class="fas fa-sticky-note"></i>
-        </button>
-        <button class="action-btn" id="themeToggle" title="Alternar Modo Dia/Noite">
-            <i class="fas fa-moon"></i>
-        </button>
+        <button class="action-btn" id="addNoteBtn" title="Adicionar Nota"><i class="fas fa-sticky-note"></i></button>
+        <button class="action-btn" id="themeToggle" title="Alternar Modo Dia/Noite"><i class="fas fa-moon"></i></button>
         <div class="settings-wrapper">
-            <button class="action-btn" id="settingsBtn" title="Configurações">
-                <i class="fas fa-cog"></i>
-            </button>
+            <button class="action-btn" id="settingsBtn" title="Configurações"><i class="fas fa-cog"></i></button>
             <div class="settings-menu" id="settingsMenu">
                 <button class="settings-item" id="exportPrefsBtn" type="button">
-                    <i class="fas fa-file-export"></i>
-                    <span>Exportar Preferências</span>
+                    <i class="fas fa-file-export"></i><span>Exportar Preferências</span>
                 </button>
                 <button class="settings-item" id="importPrefsBtn" type="button">
-                    <i class="fas fa-file-import"></i>
-                    <span>Carregar Preferências</span>
+                    <i class="fas fa-file-import"></i><span>Carregar Preferências</span>
                 </button>
                 <div class="settings-feedback" id="settingsFeedback"></div>
             </div>
@@ -956,7 +761,6 @@
         </div>
     </div>
 
-    <!-- Recipiente da Aranha (Apenas Outubro) -->
     <div id="spider-container" class="critter-container">
         <svg width="80" height="80" viewBox="0 0 100 100">
             <g class="spider-body-group">
@@ -974,7 +778,6 @@
         </svg>
     </div>
 
-    <!-- Recipiente da Lagartixa (Apenas Outubro) -->
     <div id="gecko-container" class="critter-container">
         <svg width="140" height="40" viewBox="-40 0 140 40">
             <g class="gecko-body">
@@ -988,117 +791,82 @@
         </svg>
     </div>
 
-    <!-- Recipiente do Papai Noel no Trenó (Apenas Dezembro) -->
     <div id="santa-container" class="santa-container">
         <div class="santa-sleigh-wrapper">
             <svg width="260" height="90" viewBox="0 0 260 90">
-                <!-- Poeira Mágica Estrelada atrás do trenó -->
                 <circle class="magic-sparkle" cx="15" cy="60" r="2.5" fill="#ffd700" />
                 <circle class="magic-sparkle" cx="30" cy="52" r="2" fill="#fff" style="animation-delay: 0.2s;" />
                 <circle class="magic-sparkle" cx="25" cy="68" r="3" fill="#ffd700" style="animation-delay: 0.4s;" />
                 <circle class="magic-sparkle" cx="42" cy="62" r="2" fill="#ffeb3b" style="animation-delay: 0.1s;" />
-
-                <!-- Rédeas conectando o trenó às renas -->
                 <path d="M115 48 Q155 58 215 45" stroke="#d4af37" stroke-width="1.5" fill="none" />
                 <path d="M115 52 Q145 60 175 48" stroke="#d4af37" stroke-width="1.5" fill="none" />
-
-                <!-- Saco de Presentes -->
                 <path d="M55 48 Q45 25 65 25 Q82 25 78 48 Z" fill="#8b4513" />
                 <rect x="62" y="23" width="8" height="4" rx="1" fill="#ffd700" />
-                <!-- Caixa de presente saindo do saco -->
                 <rect x="52" y="28" width="10" height="10" fill="#2e7d32" transform="rotate(-15 52 28)" />
                 <line x1="57" y1="28" x2="57" y2="38" stroke="#ffd700" stroke-width="1.5" transform="rotate(-15 52 28)" />
-
-                <!-- Papai Noel -->
-                <!-- Corpo -->
                 <path d="M80 50 C80 35 102 35 102 50 Z" fill="#d32f2f" />
-                <!-- Cabeça -->
                 <circle cx="91" cy="30" r="7" fill="#ffccbc" />
-                <!-- Barba -->
                 <path d="M84 31 Q91 44 98 31 Z" fill="#ffffff" />
-                <!-- Gorro -->
                 <path d="M84 26 Q91 14 98 26 Z" fill="#d32f2f" />
                 <path d="M84 26 Q78 22 75 27" stroke="#d32f2f" stroke-width="4" stroke-linecap="round" fill="none" />
                 <circle cx="75" cy="27" r="2.5" fill="#ffffff" />
                 <rect x="83" y="24" width="16" height="3" rx="1.5" fill="#ffffff" />
-                <!-- Braço acenando/segurando rédeas -->
                 <path d="M97 38 L108 32" stroke="#d32f2f" stroke-width="4" stroke-linecap="round" />
                 <circle cx="109" cy="31" r="2.5" fill="#ffffff" />
-
-                <!-- Trenó -->
-                <!-- Patins / Lâminas douradas -->
                 <path d="M42 68 L112 68 Q124 68 124 58" stroke="#ffd700" stroke-width="3" stroke-linecap="round" fill="none" />
                 <line x1="60" y1="68" x2="60" y2="60" stroke="#ffd700" stroke-width="2.5" />
                 <line x1="98" y1="68" x2="98" y2="60" stroke="#ffd700" stroke-width="2.5" />
-                <!-- Corpo do Trenó -->
                 <path d="M48 42 Q45 60 65 60 L105 60 Q118 60 115 45 L102 45 Q100 50 90 50 L60 50 Q52 50 48 42 Z" fill="#b71c1c" stroke="#ffd700" stroke-width="1.5" />
-
-                <!-- Rena 2 (Traseira) -->
                 <g transform="translate(155, 34)">
-                    <!-- Pernas -->
                     <path d="M10 18 L5 28 M14 18 L12 28 M24 18 L28 27 M27 18 L33 25" stroke="#6d4c41" stroke-width="2.5" stroke-linecap="round" />
-                    <!-- Corpo -->
                     <rect x="8" y="10" width="22" height="10" rx="5" fill="#8d6e63" />
-                    <!-- Pescoço e Cabeça -->
                     <path d="M26 13 L32 4" stroke="#8d6e63" stroke-width="5" stroke-linecap="round" />
                     <ellipse cx="34" cy="4" rx="5" ry="3.5" fill="#8d6e63" />
-                    <!-- Chifres -->
                     <path d="M32 1 L30 -5 M30 -2 L27 -4 M34 1 L35 -5" stroke="#d7ccc8" stroke-width="1.2" fill="none" />
-                    <!-- Coleira -->
                     <line x1="25" y1="9" x2="30" y2="12" stroke="#d32f2f" stroke-width="2" />
                 </g>
-
-                <!-- Rena 1 (Rudolph - Dianteira) -->
                 <g transform="translate(198, 30)">
-                    <!-- Pernas -->
                     <path d="M10 18 L4 28 M14 18 L11 28 M24 18 L29 26 M27 18 L34 24" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round" />
-                    <!-- Corpo -->
                     <rect x="8" y="10" width="22" height="10" rx="5" fill="#795548" />
-                    <!-- Pescoço e Cabeça -->
                     <path d="M26 13 L32 4" stroke="#795548" stroke-width="5" stroke-linecap="round" />
                     <ellipse cx="34" cy="4" rx="5" ry="3.5" fill="#795548" />
-                    <!-- Chifres -->
                     <path d="M32 1 L30 -5 M30 -2 L27 -4 M34 1 L35 -5" stroke="#d7ccc8" stroke-width="1.2" fill="none" />
-                    <!-- Nariz Vermelho Brilhante (Rudolph) -->
                     <circle class="rudolph-nose" cx="39" cy="4" r="2.2" fill="#ff0000" />
-                    <!-- Coleira -->
                     <line x1="25" y1="9" x2="30" y2="12" stroke="#2e7d32" stroke-width="2" />
                 </g>
             </svg>
         </div>
     </div>
 
-    <div class="container-botoes" id="desktopApps">
-        <!-- Aplicativos carregados via JavaScript para permitir reorganização estilo Windows e arrastar para a janela -->
+    <div id="ufo-container" class="ufo-container">
+        <div class="ufo-hover-wrapper">
+            <svg width="86" height="40" viewBox="0 0 130 60">
+                <path d="M40 28 C44 10, 86 10, 90 28 Z" fill="rgba(165, 243, 252, 0.78)" stroke="#e0f2fe" stroke-width="1.5" />
+                <ellipse cx="65" cy="30" rx="48" ry="11" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5" />
+                <ellipse cx="65" cy="32" rx="34" ry="5" fill="#334155" />
+            </svg>
+        </div>
     </div>
 
-    <!-- Janela de Aplicativos (Canto Inferior Esquerdo) -->
+    <div class="container-botoes" id="desktopApps"></div>
+
     <div class="apps-drawer" id="appsDrawer">
         <div class="apps-drawer-header">
             <span><i class="fas fa-th" style="margin-right: 8px;"></i>Aplicativos</span>
             <div class="apps-drawer-actions">
-                <button class="apps-drawer-sort" id="addCustomAppBtn" title="Adicionar novo aplicativo">
-                    <i class="fas fa-plus"></i>
-                </button>
-                <button class="apps-drawer-sort" id="sortDrawerBtn" title="Organizar em ordem alfabética">
-                    <i class="fas fa-sort-alpha-down"></i>
-                </button>
-                <button class="apps-drawer-close" id="closeDrawerBtn" title="Fechar janela">
-                    <i class="fas fa-times"></i>
-                </button>
+                <button class="apps-drawer-sort" id="addCustomAppBtn" title="Adicionar novo aplicativo"><i class="fas fa-plus"></i></button>
+                <button class="apps-drawer-sort" id="sortDrawerBtn" title="Organizar em ordem alfabética"><i class="fas fa-sort-alpha-down"></i></button>
+                <button class="apps-drawer-close" id="closeDrawerBtn" title="Fechar janela"><i class="fas fa-times"></i></button>
             </div>
         </div>
         <div class="apps-drawer-body" id="drawerApps"></div>
     </div>
 
-    <!-- Modal para Criar Novo Aplicativo Personalizado -->
     <div class="app-modal-overlay" id="customAppModal">
         <div class="app-modal">
             <div class="app-modal-header">
                 <span><i class="fas fa-plus-circle" style="margin-right: 8px;"></i>Novo Aplicativo</span>
-                <button class="apps-drawer-close" id="closeCustomAppModal" title="Fechar">
-                    <i class="fas fa-times"></i>
-                </button>
+                <button class="apps-drawer-close" id="closeCustomAppModal" title="Fechar"><i class="fas fa-times"></i></button>
             </div>
             <div class="app-modal-body">
                 <div class="app-preview-box">
@@ -1107,18 +875,15 @@
                     </div>
                     <strong id="appPreviewLabel">Meu Aplicativo</strong>
                 </div>
-
                 <div class="app-form-group">
                     <label for="customAppName">Nome do aplicativo</label>
                     <input type="text" id="customAppName" placeholder="Ex: Meu Sistema">
                 </div>
-
                 <div class="app-form-group">
                     <label for="customAppUrl">URL (Link)</label>
                     <input type="url" id="customAppUrl" placeholder="https://exemplo.com">
                     <span class="app-form-error" id="customAppError">Preencha o nome e uma URL válida.</span>
                 </div>
-
                 <div class="app-form-group">
                     <label>Cor do botão</label>
                     <div class="color-picker-row">
@@ -1135,7 +900,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="app-form-group">
                     <label for="iconSearchInput">Escolha o ícone</label>
                     <input type="text" id="iconSearchInput" placeholder="Buscar ícone... (ex: mail, chart, user)">
@@ -1149,14 +913,11 @@
         </div>
     </div>
 
-    <!-- Modal de Confirmação ao Sair -->
     <div class="app-modal-overlay" id="exitConfirmModal">
         <div class="app-modal" style="max-width: 400px;">
             <div class="app-modal-header">
                 <span><i class="fas fa-exclamation-triangle" style="margin-right: 8px; color: #f59e0b;"></i>Sair da página</span>
-                <button class="apps-drawer-close" id="closeExitModalBtn" title="Fechar">
-                    <i class="fas fa-times"></i>
-                </button>
+                <button class="apps-drawer-close" id="closeExitModalBtn" title="Fechar"><i class="fas fa-times"></i></button>
             </div>
             <div class="app-modal-body">
                 <p class="exit-modal-desc">
@@ -1173,15 +934,13 @@
         </div>
     </div>
 
-    <!-- Botão no Canto Inferior Esquerdo para abrir/fechar a janela de aplicativos -->
-    <button class="apps-drawer-btn" id="appsDrawerBtn" title="Aplicativos">
-        <i class="fas fa-th"></i>
-    </button>
+    <button class="apps-drawer-btn" id="appsDrawerBtn" title="Aplicativos"><i class="fas fa-th"></i></button>
 
     <script>
         const spider = document.getElementById('spider-container');
         const gecko = document.getElementById('gecko-container');
         const santa = document.getElementById('santa-container');
+        const ufo = document.getElementById('ufo-container');
         const themeToggle = document.getElementById('themeToggle');
         const addNoteBtn = document.getElementById('addNoteBtn');
         const settingsBtn = document.getElementById('settingsBtn');
@@ -1226,25 +985,24 @@
         let allowNextExit = false;
         let pendingExitAction = null;
 
-        // Ampla lista de ícones Font Awesome para aplicativos personalizados
         const AVAILABLE_ICONS = [
             'fas fa-globe', 'fas fa-link', 'fas fa-home', 'fas fa-star', 'fas fa-heart', 'fas fa-bolt',
             'fas fa-envelope', 'fas fa-envelope-open', 'fas fa-inbox', 'fas fa-comments', 'fas fa-comment-dots', 'fas fa-phone',
             'fas fa-phone-alt', 'fas fa-video', 'fas fa-calendar-alt', 'fas fa-calendar-check', 'fas fa-clock', 'fas fa-stopwatch',
             'fas fa-user', 'fas fa-users', 'fas fa-user-plus', 'fas fa-user-tie', 'fas fa-user-check', 'fas fa-user-shield',
             'fas fa-id-badge', 'fas fa-id-card', 'fas fa-address-book', 'fas fa-building', 'fas fa-industry', 'fas fa-briefcase',
-            'fas fa-chart-bar', 'fas fa-chart-line', 'fas fa-chart-pie', 'fas fa-chart-area', 'fas fa-analytics', 'fas fa-poll',
-            'fas fa-table', 'fas fa-database', 'fas fa-server', 'fas fa-hdd', 'fas fa-microchip', 'fas fa-memory',
-            'fas fa-folder', 'fas fa-folder-open', 'fas fa-file', 'fas fa-file-alt', 'fas fa-file-pdf', 'fas fa-file-excel',
-            'fas fa-file-word', 'fas fa-file-powerpoint', 'fas fa-file-csv', 'fas fa-file-code', 'fas fa-file-archive', 'fas fa-file-image',
-            'fas fa-cloud', 'fas fa-cloud-upload-alt', 'fas fa-cloud-download-alt', 'fas fa-download', 'fas fa-upload', 'fas fa-sync',
-            'fas fa-cog', 'fas fa-cogs', 'fas fa-wrench', 'fas fa-tools', 'fas fa-sliders-h', 'fas fa-hammer',
-            'fas fa-shield-alt', 'fas fa-lock', 'fas fa-unlock', 'fas fa-key', 'fas fa-fingerprint', 'fas fa-eye',
-            'fas fa-eye-slash', 'fas fa-bell', 'fas fa-bell-slash', 'fas fa-volume-up', 'fas fa-microphone', 'fas fa-broadcast-tower',
-            'fas fa-search', 'fas fa-search-plus', 'fas fa-filter', 'fas fa-sort', 'fas fa-bookmark', 'fas fa-tag',
-            'fas fa-tags', 'fas fa-flag', 'fas fa-thumbtack', 'fas fa-paperclip', 'fas fa-pen', 'fas fa-pencil-alt',
-            'fas fa-edit', 'fas fa-highlighter', 'fas fa-eraser', 'fas fa-paint-brush', 'fas fa-palette', 'fas fa-fill-drip',
-            'fas fa-check-circle', 'fas fa-check-double', 'fas fa-times-circle', 'fas fa-exclamation-triangle', 'fas fa-info-circle', 'fas fa-question-circle',
+            'fas fa-chart-bar', 'fas fa-chart-line', 'fas fa-chart-pie', 'fas fa-chart-area', 'fas fa-poll', 'fas fa-table',
+            'fas fa-database', 'fas fa-server', 'fas fa-hdd', 'fas fa-microchip', 'fas fa-memory', 'fas fa-folder',
+            'fas fa-folder-open', 'fas fa-file', 'fas fa-file-alt', 'fas fa-file-pdf', 'fas fa-file-excel', 'fas fa-file-word',
+            'fas fa-file-powerpoint', 'fas fa-file-csv', 'fas fa-file-code', 'fas fa-file-archive', 'fas fa-file-image', 'fas fa-cloud',
+            'fas fa-cloud-upload-alt', 'fas fa-cloud-download-alt', 'fas fa-download', 'fas fa-upload', 'fas fa-sync', 'fas fa-cog',
+            'fas fa-cogs', 'fas fa-wrench', 'fas fa-tools', 'fas fa-sliders-h', 'fas fa-hammer', 'fas fa-shield-alt',
+            'fas fa-lock', 'fas fa-unlock', 'fas fa-key', 'fas fa-fingerprint', 'fas fa-eye', 'fas fa-eye-slash',
+            'fas fa-bell', 'fas fa-bell-slash', 'fas fa-volume-up', 'fas fa-microphone', 'fas fa-broadcast-tower', 'fas fa-search',
+            'fas fa-search-plus', 'fas fa-filter', 'fas fa-sort', 'fas fa-bookmark', 'fas fa-tag', 'fas fa-tags',
+            'fas fa-flag', 'fas fa-thumbtack', 'fas fa-paperclip', 'fas fa-pen', 'fas fa-pencil-alt', 'fas fa-edit',
+            'fas fa-highlighter', 'fas fa-eraser', 'fas fa-paint-brush', 'fas fa-palette', 'fas fa-fill-drip', 'fas fa-check-circle',
+            'fas fa-check-double', 'fas fa-times-circle', 'fas fa-exclamation-triangle', 'fas fa-info-circle', 'fas fa-question-circle',
             'fas fa-lightbulb', 'fas fa-rocket', 'fas fa-fire', 'fas fa-magic', 'fas fa-gem', 'fas fa-crown',
             'fas fa-trophy', 'fas fa-medal', 'fas fa-award', 'fas fa-gift', 'fas fa-ticket-alt', 'fas fa-certificate',
             'fas fa-laptop', 'fas fa-laptop-code', 'fas fa-desktop', 'fas fa-mobile-alt', 'fas fa-tablet-alt', 'fas fa-keyboard',
@@ -1258,9 +1016,9 @@
             'fas fa-bicycle', 'fas fa-motorcycle', 'fas fa-truck', 'fas fa-truck-loading', 'fas fa-shipping-fast', 'fas fa-plane',
             'fas fa-ship', 'fas fa-box', 'fas fa-box-open', 'fas fa-boxes', 'fas fa-dolly', 'fas fa-warehouse',
             'fas fa-map', 'fas fa-map-marked-alt', 'fas fa-map-marker-alt', 'fas fa-compass', 'fas fa-route', 'fas fa-directions',
-            'fas fa-door-open', 'fas fa-door-closed', 'fas fa-key', 'fas fa-clipboard', 'fas fa-clipboard-list', 'fas fa-clipboard-check',
+            'fas fa-door-open', 'fas fa-door-closed', 'fas fa-clipboard', 'fas fa-clipboard-list', 'fas fa-clipboard-check',
             'fas fa-tasks', 'fas fa-list-ul', 'fas fa-list-ol', 'fas fa-th-large', 'fas fa-columns', 'fas fa-layer-group',
-            'fas fa-book', 'fas fa-book-open', 'fas fa-bookmark', 'fas fa-atlas', 'fas fa-graduation-cap', 'fas fa-chalkboard-teacher',
+            'fas fa-book', 'fas fa-book-open', 'fas fa-atlas', 'fas fa-graduation-cap', 'fas fa-chalkboard-teacher',
             'fas fa-university', 'fas fa-newspaper', 'fas fa-bullhorn', 'fas fa-headset', 'fas fa-life-ring', 'fas fa-hands-helping',
             'fas fa-handshake', 'fas fa-heartbeat', 'fas fa-medkit', 'fas fa-first-aid', 'fas fa-hospital', 'fas fa-pills',
             'fas fa-stethoscope', 'fas fa-coffee', 'fas fa-utensils', 'fas fa-glass-cheers', 'fas fa-pizza-slice', 'fas fa-apple-alt',
@@ -1275,22 +1033,11 @@
         let selectedIcon = 'fas fa-globe';
 
         function getCustomApps() {
-            try {
-                return JSON.parse(localStorage.getItem('custom-apps') || '[]');
-            } catch (e) {
-                return [];
-            }
+            try { return JSON.parse(localStorage.getItem('custom-apps') || '[]'); } catch (e) { return []; }
         }
+        function saveCustomApps(apps) { localStorage.setItem('custom-apps', JSON.stringify(apps)); }
+        function getAllApps() { return [...DEFAULT_APPS, ...getCustomApps()]; }
 
-        function saveCustomApps(apps) {
-            localStorage.setItem('custom-apps', JSON.stringify(apps));
-        }
-
-        function getAllApps() {
-            return [...DEFAULT_APPS, ...getCustomApps()];
-        }
-
-        // --- Lista de Aplicativos e Estado Persistente ---
         const DEFAULT_APPS = [
             { id: 'baixar-imagem', label: 'Baixar Imagem', icon: 'fas fa-image', className: 'baixar-imagem-btn', url: 'https://armandodecampos.github.io/Baixar-Imagens/', target: '_self' },
             { id: 'qr-code', label: 'QR Code', icon: 'fas fa-qrcode', className: 'qr-code-btn', url: 'https://armandodecampos.github.io/Gerador-de-QR-Code/', target: '_self' },
@@ -1325,21 +1072,15 @@
             const containerH = Math.max(0, (zoneRect.height || window.innerHeight) - 40);
             const appW = el ? (el.offsetWidth || 84) : 84;
             const appH = el ? (el.offsetHeight || 96) : 96;
-
-            const maxX = Math.max(0, containerW - appW);
-            const maxY = Math.max(0, containerH - appH);
-
             return {
-                x: Math.max(0, Math.min(Number(x) || 0, maxX)),
-                y: Math.max(0, Math.min(Number(y) || 0, maxY))
+                x: Math.max(0, Math.min(Number(x) || 0, Math.max(0, containerW - appW))),
+                y: Math.max(0, Math.min(Number(y) || 0, Math.max(0, containerH - appH)))
             };
         }
 
         function clampAllDesktopApps() {
             desktopApps.querySelectorAll('.item-container').forEach(el => {
-                const currentX = parseFloat(el.style.left) || 0;
-                const currentY = parseFloat(el.style.top) || 0;
-                const clamped = clampAppBounds(currentX, currentY, el);
+                const clamped = clampAppBounds(parseFloat(el.style.left) || 0, parseFloat(el.style.top) || 0, el);
                 el.style.left = `${clamped.x}px`;
                 el.style.top = `${clamped.y}px`;
             });
@@ -1353,20 +1094,12 @@
                     if (Array.isArray(parsed.desktop) && Array.isArray(parsed.drawer)) {
                         const positions = parsed.positions || {};
                         const knownIds = new Set([...parsed.desktop, ...parsed.drawer]);
-                        getAllApps().forEach((app) => {
-                            if (!knownIds.has(app.id)) {
-                                parsed.drawer.push(app.id);
-                            }
-                        });
+                        getAllApps().forEach((app) => { if (!knownIds.has(app.id)) parsed.drawer.push(app.id); });
                         return { desktop: parsed.desktop, drawer: parsed.drawer, positions };
                     }
                 } catch (e) {}
             }
-            return {
-                desktop: [],
-                drawer: getAllApps().map(app => app.id),
-                positions: {}
-            };
+            return { desktop: [], drawer: getAllApps().map(app => app.id), positions: {} };
         }
 
         function saveAppLayout() {
@@ -1375,10 +1108,7 @@
             desktopApps.querySelectorAll('.item-container').forEach(el => {
                 const id = el.dataset.appId;
                 desktop.push(id);
-                positions[id] = {
-                    x: parseFloat(el.style.left) || 0,
-                    y: parseFloat(el.style.top) || 0
-                };
+                positions[id] = { x: parseFloat(el.style.left) || 0, y: parseFloat(el.style.top) || 0 };
             });
             const drawer = Array.from(drawerApps.querySelectorAll('.item-container')).map(el => el.dataset.appId);
             localStorage.setItem('app-layout', JSON.stringify({ desktop, drawer, positions }));
@@ -1404,28 +1134,20 @@
             item.className = 'item-container';
             item.draggable = true;
             item.dataset.appId = app.id;
-
-            if (pos) {
-                item.style.left = `${pos.x}px`;
-                item.style.top = `${pos.y}px`;
-            }
+            if (pos) { item.style.left = `${pos.x}px`; item.style.top = `${pos.y}px`; }
 
             const btn = document.createElement('button');
             btn.className = `botao-circular ${app.className || ''}`;
-            if (app.color) {
-                btn.style.backgroundColor = app.color;
-            }
+            if (app.color) btn.style.backgroundColor = app.color;
             btn.innerHTML = `<i class="${app.icon}"></i>`;
             btn.draggable = false;
             btn.addEventListener('click', (e) => {
-                if (draggedAppId) {
-                    e.preventDefault();
-                    return;
-                }
+                if (draggedAppId) { e.preventDefault(); return; }
                 window.open(app.url, app.target);
             });
             btn.addEventListener('mouseenter', () => {
                 if (Math.random() < 0.1) triggerSeasonalEvent();
+                registerUfoButtonHover();
             });
 
             const label = document.createElement('p');
@@ -1434,7 +1156,6 @@
             item.appendChild(btn);
             item.appendChild(label);
 
-            // Eventos de Drag and Drop
             item.addEventListener('dragstart', (e) => {
                 draggedAppId = app.id;
                 const rect = item.getBoundingClientRect();
@@ -1448,9 +1169,7 @@
             item.addEventListener('dragend', () => {
                 item.classList.remove('dragging');
                 setTimeout(() => { draggedAppId = null; }, 50);
-                document.querySelectorAll('.drag-target, .drag-over').forEach(el => {
-                    el.classList.remove('drag-target', 'drag-over');
-                });
+                document.querySelectorAll('.drag-target, .drag-over').forEach(el => el.classList.remove('drag-target', 'drag-over'));
                 saveAppLayout();
             });
 
@@ -1458,28 +1177,16 @@
         }
 
         function setupDropZone(zone) {
-            zone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                zone.classList.add('drag-over');
-            });
-
-            zone.addEventListener('dragleave', (e) => {
-                if (!zone.contains(e.relatedTarget)) {
-                    zone.classList.remove('drag-over');
-                }
-            });
-
+            zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+            zone.addEventListener('dragleave', (e) => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('drag-over'); });
             zone.addEventListener('drop', (e) => {
                 e.preventDefault();
                 zone.classList.remove('drag-over');
                 const draggedEl = document.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
                 if (!draggedEl) return;
-
                 if (zone === desktopApps) {
                     const zoneRect = desktopApps.getBoundingClientRect();
-                    const rawX = e.clientX - zoneRect.left - dragOffset.x;
-                    const rawY = e.clientY - zoneRect.top - dragOffset.y;
-                    const clamped = clampAppBounds(rawX, rawY, draggedEl);
+                    const clamped = clampAppBounds(e.clientX - zoneRect.left - dragOffset.x, e.clientY - zoneRect.top - dragOffset.y, draggedEl);
                     draggedEl.style.left = `${clamped.x}px`;
                     draggedEl.style.top = `${clamped.y}px`;
                     desktopApps.appendChild(draggedEl);
@@ -1497,54 +1204,31 @@
             drawerApps.innerHTML = '';
             const layout = getAppLayout();
             const appMap = new Map(getAllApps().map(app => [app.id, app]));
-
             layout.desktop.forEach((id, idx) => {
                 const app = appMap.get(id);
-                if (app) {
-                    const rawPos = layout.positions[id] || getDefaultPosition(idx);
-                    const pos = clampAppBounds(rawPos.x, rawPos.y);
-                    desktopApps.appendChild(createAppElement(app, pos));
-                }
+                if (app) desktopApps.appendChild(createAppElement(app, clampAppBounds((layout.positions[id] || getDefaultPosition(idx)).x, (layout.positions[id] || getDefaultPosition(idx)).y)));
             });
-
             layout.drawer.forEach(id => {
                 const app = appMap.get(id);
                 if (app) drawerApps.appendChild(createAppElement(app));
             });
-
             updateDrawerEmptyState();
-            requestAnimationFrame(() => {
-                clampAllDesktopApps();
-                saveAppLayout();
-            });
+            requestAnimationFrame(() => { clampAllDesktopApps(); saveAppLayout(); });
         }
 
-        appsDrawerBtn.addEventListener('click', () => {
-            appsDrawer.classList.toggle('open');
-        });
-
-        closeDrawerBtn.addEventListener('click', () => {
-            appsDrawer.classList.remove('open');
-        });
-
+        appsDrawerBtn.addEventListener('click', () => appsDrawer.classList.toggle('open'));
+        closeDrawerBtn.addEventListener('click', () => appsDrawer.classList.remove('open'));
         sortDrawerBtn.addEventListener('click', () => {
             const items = Array.from(drawerApps.querySelectorAll('.item-container'));
-            items.sort((a, b) => {
-                const labelA = a.querySelector('p').textContent.trim();
-                const labelB = b.querySelector('p').textContent.trim();
-                return labelA.localeCompare(labelB, 'pt-BR', { sensitivity: 'base' });
-            });
+            items.sort((a, b) => a.querySelector('p').textContent.trim().localeCompare(b.querySelector('p').textContent.trim(), 'pt-BR', { sensitivity: 'base' }));
             items.forEach(item => drawerApps.appendChild(item));
             saveAppLayout();
         });
 
-        // --- Lógica do Modal de Novo Aplicativo Personalizado ---
         function renderIconGrid(filter = '') {
             iconGrid.innerHTML = '';
             const term = filter.trim().toLowerCase();
-            const filtered = AVAILABLE_ICONS.filter(icon => icon.toLowerCase().includes(term));
-
-            filtered.forEach(iconClass => {
+            AVAILABLE_ICONS.filter(icon => icon.toLowerCase().includes(term)).forEach(iconClass => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'icon-option' + (iconClass === selectedIcon ? ' selected' : '');
@@ -1573,217 +1257,98 @@
             customAppModal.classList.add('open');
         }
 
-        function closeCustomModal() {
-            customAppModal.classList.remove('open');
-        }
-
+        function closeCustomModal() { customAppModal.classList.remove('open'); }
         addCustomAppBtn.addEventListener('click', openCustomAppModal);
         closeCustomAppModal.addEventListener('click', closeCustomModal);
         cancelCustomAppBtn.addEventListener('click', closeCustomModal);
+        customAppModal.addEventListener('click', (e) => { if (e.target === customAppModal) closeCustomModal(); });
+        customAppName.addEventListener('input', () => { appPreviewLabel.textContent = customAppName.value.trim() || 'Meu Aplicativo'; });
 
-        customAppModal.addEventListener('click', (e) => {
-            if (e.target === customAppModal) closeCustomModal();
-        });
-
-        customAppName.addEventListener('input', () => {
-            appPreviewLabel.textContent = customAppName.value.trim() || 'Meu Aplicativo';
-        });
-
-        // --- Paleta de Cores Interativa (HSV -> HEX) ---
-        let currentHue = 211;
-        let currentSat = 1;
-        let currentVal = 1;
-        let isPickingColor = false;
-
+        let currentHue = 211, currentSat = 1, currentVal = 1, isPickingColor = false;
         function hsvToHex(h, s, v) {
-            const c = v * s;
-            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-            const m = v - c;
+            const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
             let r = 0, g = 0, b = 0;
-
-            if (h < 60) { r = c; g = x; b = 0; }
-            else if (h < 120) { r = x; g = c; b = 0; }
-            else if (h < 180) { r = 0; g = c; b = x; }
-            else if (h < 240) { r = 0; g = x; b = c; }
-            else if (h < 300) { r = x; g = 0; b = c; }
-            else { r = c; g = 0; b = x; }
-
+            if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
             const toHex = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
             return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
         }
-
         function setColorFromHSV(h, s, v) {
-            currentHue = h;
-            currentSat = Math.max(0, Math.min(1, s));
-            currentVal = Math.max(0, Math.min(1, v));
-
+            currentHue = h; currentSat = Math.max(0, Math.min(1, s)); currentVal = Math.max(0, Math.min(1, v));
             hueSlider.value = currentHue;
             colorPaletteBox.style.backgroundColor = `hsl(${currentHue}, 100%, 50%)`;
             colorPaletteCursor.style.left = `${currentSat * 100}%`;
             colorPaletteCursor.style.top = `${(1 - currentVal) * 100}%`;
-
             const hex = hsvToHex(currentHue, currentSat, currentVal);
-            customAppColor.value = hex;
-            customAppColorHex.value = hex.toUpperCase();
-            colorHexPreview.style.backgroundColor = hex;
-            appPreviewCircle.style.backgroundColor = hex;
+            customAppColor.value = hex; customAppColorHex.value = hex.toUpperCase();
+            colorHexPreview.style.backgroundColor = hex; appPreviewCircle.style.backgroundColor = hex;
         }
-
         function pickColorAtEvent(e) {
             const rect = colorPaletteBox.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            const s = (clientX - rect.left) / rect.width;
-            const v = 1 - (clientY - rect.top) / rect.height;
-            setColorFromHSV(currentHue, s, v);
+            setColorFromHSV(currentHue, (clientX - rect.left) / rect.width, 1 - (clientY - rect.top) / rect.height);
         }
-
-        colorPaletteBox.addEventListener('mousedown', (e) => {
-            isPickingColor = true;
-            pickColorAtEvent(e);
-        });
-        window.addEventListener('mousemove', (e) => {
-            if (isPickingColor) pickColorAtEvent(e);
-        });
-        window.addEventListener('mouseup', () => {
-            isPickingColor = false;
-        });
-
-        colorPaletteBox.addEventListener('touchstart', (e) => {
-            isPickingColor = true;
-            pickColorAtEvent(e);
-        }, { passive: true });
-        window.addEventListener('touchmove', (e) => {
-            if (isPickingColor) pickColorAtEvent(e);
-        }, { passive: true });
-        window.addEventListener('touchend', () => {
-            isPickingColor = false;
-        });
-
-        hueSlider.addEventListener('input', () => {
-            setColorFromHSV(Number(hueSlider.value), currentSat, currentVal);
-        });
-
+        colorPaletteBox.addEventListener('mousedown', (e) => { isPickingColor = true; pickColorAtEvent(e); });
+        window.addEventListener('mousemove', (e) => { if (isPickingColor) pickColorAtEvent(e); });
+        window.addEventListener('mouseup', () => { isPickingColor = false; });
+        colorPaletteBox.addEventListener('touchstart', (e) => { isPickingColor = true; pickColorAtEvent(e); }, { passive: true });
+        window.addEventListener('touchmove', (e) => { if (isPickingColor) pickColorAtEvent(e); }, { passive: true });
+        window.addEventListener('touchend', () => { isPickingColor = false; });
+        hueSlider.addEventListener('input', () => setColorFromHSV(Number(hueSlider.value), currentSat, currentVal));
         customAppColorHex.addEventListener('input', () => {
             const val = customAppColorHex.value.trim();
-            if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-                customAppColor.value = val;
-                colorHexPreview.style.backgroundColor = val;
-                appPreviewCircle.style.backgroundColor = val;
-            }
+            if (/^#[0-9a-fA-F]{6}$/.test(val)) { customAppColor.value = val; colorHexPreview.style.backgroundColor = val; appPreviewCircle.style.backgroundColor = val; }
         });
-
-        iconSearchInput.addEventListener('input', () => {
-            renderIconGrid(iconSearchInput.value);
-        });
+        iconSearchInput.addEventListener('input', () => renderIconGrid(iconSearchInput.value));
 
         saveCustomAppBtn.addEventListener('click', () => {
             const label = customAppName.value.trim();
             let url = customAppUrl.value.trim();
-
-            if (!label || !url) {
-                customAppError.style.display = 'block';
-                return;
-            }
-
-            if (!/^https?:\/\//i.test(url)) {
-                url = 'https://' + url;
-            }
-
+            if (!label || !url) { customAppError.style.display = 'block'; return; }
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             customAppError.style.display = 'none';
-
-            const newApp = {
-                id: 'custom-' + Date.now(),
-                label,
-                icon: selectedIcon,
-                color: customAppColor.value,
-                className: '',
-                url,
-                target: '_blank'
-            };
-
-            const customApps = getCustomApps();
-            customApps.push(newApp);
-            saveCustomApps(customApps);
+            const newApp = { id: 'custom-' + Date.now(), label, icon: selectedIcon, color: customAppColor.value, className: '', url, target: '_blank' };
+            const customApps = getCustomApps(); customApps.push(newApp); saveCustomApps(customApps);
             hasUnsavedChanges = true;
-
             drawerApps.appendChild(createAppElement(newApp));
             saveAppLayout();
             closeCustomModal();
         });
 
-        // --- Modal de Saída com Opção de Exportar Preferências ---
-        function openExitModal(onConfirmExit = null) {
-            pendingExitAction = onConfirmExit;
-            exitConfirmModal.classList.add('open');
-        }
-
-        function closeExitModal() {
-            exitConfirmModal.classList.remove('open');
-            pendingExitAction = null;
-        }
-
+        function openExitModal(onConfirmExit = null) { pendingExitAction = onConfirmExit; exitConfirmModal.classList.add('open'); }
+        function closeExitModal() { exitConfirmModal.classList.remove('open'); pendingExitAction = null; }
         function proceedExit() {
-            allowNextExit = true;
-            hasUnsavedChanges = false;
-            const action = pendingExitAction;
-            closeExitModal();
-            if (typeof action === 'function') {
-                action();
-            } else {
-                window.close();
-            }
+            allowNextExit = true; hasUnsavedChanges = false;
+            const action = pendingExitAction; closeExitModal();
+            if (typeof action === 'function') action(); else window.close();
         }
-
         closeExitModalBtn.addEventListener('click', closeExitModal);
         stayOnPageBtn.addEventListener('click', closeExitModal);
-
-        exitConfirmModal.addEventListener('click', (e) => {
-            if (e.target === exitConfirmModal) closeExitModal();
-        });
-
+        exitConfirmModal.addEventListener('click', (e) => { if (e.target === exitConfirmModal) closeExitModal(); });
         exitAnywayBtn.addEventListener('click', proceedExit);
+        exportAndExitBtn.addEventListener('click', () => { if (exportPreferencesFile()) setTimeout(proceedExit, 350); });
 
-        exportAndExitBtn.addEventListener('click', () => {
-            const exported = exportPreferencesFile();
-            if (exported) {
-                setTimeout(proceedExit, 350);
-            }
-        });
-
-        // Intercepta cliques em links internos/âncoras que navegam para fora da página
         document.addEventListener('click', (e) => {
             const link = e.target.closest('a[href]');
             if (!link) return;
             const href = link.getAttribute('href');
             if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.target === '_blank') return;
             if (!hasUnsavedChanges || allowNextExit) return;
-
             e.preventDefault();
-            openExitModal(() => {
-                window.location.href = href;
-            });
+            openExitModal(() => { window.location.href = href; });
         });
 
-        // Intercepta atalho de fechar/recarregar (F5, Ctrl/Cmd+R, Ctrl/Cmd+W) quando suportado + fallback nativo do navegador
         window.addEventListener('keydown', (e) => {
             const key = e.key.toLowerCase();
             const isReloadShortcut = e.key === 'F5' || ((e.ctrlKey || e.metaKey) && key === 'r');
             const isCloseShortcut = (e.ctrlKey || e.metaKey) && key === 'w';
-
             if ((isReloadShortcut || isCloseShortcut) && hasUnsavedChanges && !allowNextExit) {
                 e.preventDefault();
-                if (isReloadShortcut) {
-                    openExitModal(() => {
-                        window.location.reload();
-                    });
-                } else {
-                    openExitModal();
-                }
+                openExitModal(isReloadShortcut ? () => window.location.reload() : null);
             }
         });
 
-        // Aviso nativo do navegador/Windows ao fechar a guia ou recarregar
         window.addEventListener('beforeunload', (e) => {
             if (allowNextExit || !hasUnsavedChanges) return;
             e.preventDefault();
@@ -1794,7 +1359,6 @@
         setupDropZone(desktopApps);
         setupDropZone(drawerApps);
 
-        // Atualiza a área de trabalho automaticamente ao redimensionar a tela
         window.addEventListener('resize', () => {
             if (desktopApps) {
                 desktopApps.style.minHeight = `calc(${window.innerHeight}px - 40px)`;
@@ -1803,89 +1367,58 @@
             }
         });
 
-        let isRunning = false; 
-        let currentAnim = null;
-        let isDragging = false;
-        let dragTarget = null;
-        let offset = { x: 0, y: 0 };
-        let currentRotation = 0;
-        let lastKnownPos = { x: 0, y: 0 };
+        let isRunning = false, currentAnim = null;
+        let isUfoRunning = false, currentUfoAnim = null, ufoHoverBoost = 0;
+        let isDragging = false, dragTarget = null, offset = { x: 0, y: 0 }, currentRotation = 0, lastKnownPos = { x: 0, y: 0 };
 
-        // --- Verificação de Mês Sazonal ---
-        // getMonth() retorna 0 para Janeiro, 9 para Outubro, 11 para Dezembro
-        function getCurrentMonth() {
-            return new Date().getMonth();
+        function getCurrentMonth() { return new Date().getMonth(); }
+        function isOctober() { return getCurrentMonth() === 9; }
+        function isDecember() { return getCurrentMonth() === 11; }
+        function isNightTime() {
+            // Considera noite quando o modo escuro está ativo ou entre 18h e 5h59
+            const hour = new Date().getHours();
+            return body.classList.contains('dark-mode') || hour >= 18 || hour < 6;
         }
 
-        function isOctober() {
-            return getCurrentMonth() === 9;
-        }
-
-        function isDecember() {
-            return getCurrentMonth() === 11;
-        }
-
-        // --- Gerador de Estrelas para o Tema Escuro ---
         function generateStars() {
             const starfield = document.getElementById('starfield');
             if (!starfield) return;
             starfield.innerHTML = '';
-
-            const starCount = 120;
-
-            for (let i = 0; i < starCount; i++) {
+            for (let i = 0; i < 120; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
-                
                 const size = (1 + Math.random() * 2.2).toFixed(1);
-                const driftDuration = 60 + Math.random() * 80; // Movimento horizontal bem lento e variado
-                const driftDelay = -(Math.random() * driftDuration); // Espalha as estrelas já por toda a largura
-
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.left = `0`;
-                star.style.top = `${Math.random() * 100}%`; // Distribui por toda a altura da tela
+                const driftDuration = 360 + Math.random() * 360;
+                const driftDelay = -(Math.random() * driftDuration);
+                star.style.width = `${size}px`; star.style.height = `${size}px`;
+                star.style.left = '0'; star.style.top = `${Math.random() * 100}%`;
                 star.style.setProperty('--twinkle-duration', `${2 + Math.random() * 4}s`);
                 star.style.setProperty('--twinkle-delay', `${Math.random() * 4}s`);
                 star.style.setProperty('--drift-duration', `${driftDuration}s`);
                 star.style.setProperty('--drift-delay', `${driftDelay}s`);
-                
                 starfield.appendChild(star);
             }
         }
 
-        // --- Gerador de Nuvens Discretas para o Tema Claro ---
         function generateClouds() {
             const cloudfield = document.getElementById('cloudfield');
             if (!cloudfield) return;
             cloudfield.innerHTML = '';
-
-            const cloudCount = 6;
-            for (let i = 0; i < cloudCount; i++) {
+            for (let i = 0; i < 6; i++) {
                 const cloud = document.createElement('div');
                 cloud.className = 'cloud';
-
                 const width = 100 + Math.random() * 140;
-                const height = width * 0.35;
-                const top = 5 + Math.random() * 75;
                 const duration = 55 + Math.random() * 55;
-                const delay = -(Math.random() * duration);
-
-                cloud.style.width = `${width}px`;
-                cloud.style.height = `${height}px`;
-                cloud.style.top = `${top}%`;
-                cloud.style.left = `0`;
+                cloud.style.width = `${width}px`; cloud.style.height = `${width * 0.35}px`;
+                cloud.style.top = `${5 + Math.random() * 75}%`; cloud.style.left = '0';
                 cloud.style.setProperty('--cloud-duration', `${duration}s`);
-                cloud.style.setProperty('--cloud-delay', `${delay}s`);
-
+                cloud.style.setProperty('--cloud-delay', `${-(Math.random() * duration)}s`);
                 cloudfield.appendChild(cloud);
             }
         }
 
-        // --- Lógica de Tema com Persistência ---
         function loadTheme() {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
+            if (localStorage.getItem('theme') === 'dark') {
                 body.classList.add('dark-mode');
                 themeToggle.querySelector('i').className = 'fas fa-sun';
             }
@@ -1899,41 +1432,28 @@
             hasUnsavedChanges = true;
         });
 
-        // --- Preferências: Exportar / Carregar ---
         function showSettingsFeedback(message, type = 'success') {
             settingsFeedback.textContent = message;
             settingsFeedback.className = `settings-feedback ${type}`;
-            setTimeout(() => {
-                settingsFeedback.className = 'settings-feedback';
-                settingsFeedback.textContent = '';
-            }, 3000);
+            setTimeout(() => { settingsFeedback.className = 'settings-feedback'; settingsFeedback.textContent = ''; }, 3000);
         }
 
         function exportPreferencesFile() {
             try {
-                saveAppLayout();
-                saveNotes();
-
+                saveAppLayout(); saveNotes();
                 const preferences = {
-                    version: 1,
-                    exportedAt: new Date().toISOString(),
+                    version: 1, exportedAt: new Date().toISOString(),
                     theme: localStorage.getItem('theme') || (body.classList.contains('dark-mode') ? 'dark' : 'light'),
                     customApps: getCustomApps(),
                     appLayout: JSON.parse(localStorage.getItem('app-layout') || 'null'),
                     notes: JSON.parse(localStorage.getItem('user-notes') || '[]')
                 };
-
                 const blob = new Blob([JSON.stringify(preferences, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
-                const dateStamp = new Date().toISOString().slice(0, 10);
                 link.href = url;
-                link.download = `ferramentas-trabalho-preferencias-${dateStamp}.json`;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                URL.revokeObjectURL(url);
-
+                link.download = `ferramentas-trabalho-preferencias-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
                 hasUnsavedChanges = false;
                 showSettingsFeedback('Preferências exportadas!', 'success');
                 return true;
@@ -1943,59 +1463,31 @@
             }
         }
 
-        settingsBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            settingsMenu.classList.toggle('open');
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!settingsMenu.contains(e.target) && !settingsBtn.contains(e.target)) {
-                settingsMenu.classList.remove('open');
-            }
-        });
-
-        exportPrefsBtn.addEventListener('click', () => {
-            exportPreferencesFile();
-        });
-
-        importPrefsBtn.addEventListener('click', () => {
-            importPrefsInput.value = '';
-            importPrefsInput.click();
-        });
-
+        settingsBtn.addEventListener('click', (e) => { e.stopPropagation(); settingsMenu.classList.toggle('open'); });
+        document.addEventListener('click', (e) => { if (!settingsMenu.contains(e.target) && !settingsBtn.contains(e.target)) settingsMenu.classList.remove('open'); });
+        exportPrefsBtn.addEventListener('click', exportPreferencesFile);
+        importPrefsBtn.addEventListener('click', () => { importPrefsInput.value = ''; importPrefsInput.click(); });
         importPrefsInput.addEventListener('change', (e) => {
             const file = e.target.files?.[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = () => {
                 try {
                     const data = JSON.parse(String(reader.result || '{}'));
-                    if (typeof data !== 'object' || data === null) {
-                        throw new Error('Arquivo inválido');
-                    }
-
+                    if (typeof data !== 'object' || data === null) throw new Error('Arquivo inválido');
                     if (data.theme === 'dark' || data.theme === 'light') {
                         localStorage.setItem('theme', data.theme);
                         const isDark = data.theme === 'dark';
                         body.classList.toggle('dark-mode', isDark);
                         themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
                     }
-
-                    if (Array.isArray(data.customApps)) {
-                        saveCustomApps(data.customApps);
-                    }
-
-                    if (data.appLayout && typeof data.appLayout === 'object') {
-                        localStorage.setItem('app-layout', JSON.stringify(data.appLayout));
-                    }
-
+                    if (Array.isArray(data.customApps)) saveCustomApps(data.customApps);
+                    if (data.appLayout && typeof data.appLayout === 'object') localStorage.setItem('app-layout', JSON.stringify(data.appLayout));
                     if (Array.isArray(data.notes)) {
                         localStorage.setItem('user-notes', JSON.stringify(data.notes));
                         document.querySelectorAll('.post-it').forEach(note => note.remove());
                         loadNotes();
                     }
-
                     renderApps();
                     hasUnsavedChanges = false;
                     showSettingsFeedback('Preferências carregadas!', 'success');
@@ -2006,320 +1498,181 @@
             reader.readAsText(file);
         });
 
-        // --- Lógica de Post-its com Persistência ---
         function saveNotes() {
-            const notes = [];
-            document.querySelectorAll('.post-it').forEach(note => {
-                notes.push({
-                    left: note.style.left,
-                    top: note.style.top,
-                    width: note.style.width,
-                    height: note.style.height,
-                    content: note.querySelector('textarea').value,
-                    id: note.dataset.id
-                });
-            });
+            const notes = Array.from(document.querySelectorAll('.post-it')).map(note => ({
+                left: note.style.left, top: note.style.top, width: note.style.width, height: note.style.height,
+                content: note.querySelector('textarea').value, id: note.dataset.id
+            }));
             localStorage.setItem('user-notes', JSON.stringify(notes));
             hasUnsavedChanges = true;
         }
 
         function loadNotes() {
-            const savedNotes = JSON.parse(localStorage.getItem('user-notes') || '[]');
-            savedNotes.forEach(noteData => {
-                createPostIt(noteData.left, noteData.top, noteData.content, noteData.id, noteData.width, noteData.height);
-            });
+            JSON.parse(localStorage.getItem('user-notes') || '[]').forEach(n => createPostIt(n.left, n.top, n.content, n.id, n.width, n.height));
         }
 
-        addNoteBtn.addEventListener('click', () => {
-            createPostIt();
-            saveNotes();
-        });
+        addNoteBtn.addEventListener('click', () => { createPostIt(); saveNotes(); });
 
         function createPostIt(x, y, content = "", id = Date.now(), width = "150px", height = "150px") {
             const note = document.createElement('div');
             note.className = 'post-it';
             note.dataset.id = id;
-
             const clampNoteBounds = () => {
                 const rect = note.getBoundingClientRect();
                 const noteW = rect.width || parseFloat(note.style.width) || 150;
                 const noteH = rect.height || parseFloat(note.style.height) || 150;
-                const maxW = Math.max(120, window.innerWidth - 20);
-                const maxH = Math.max(120, window.innerHeight - 20);
-
-                const clampedW = Math.min(noteW, maxW);
-                const clampedH = Math.min(noteH, maxH);
+                const clampedW = Math.min(noteW, Math.max(120, window.innerWidth - 20));
+                const clampedH = Math.min(noteH, Math.max(120, window.innerHeight - 20));
                 if (clampedW !== noteW) note.style.width = `${clampedW}px`;
                 if (clampedH !== noteH) note.style.height = `${clampedH}px`;
-
-                const maxLeft = Math.max(0, window.innerWidth - clampedW);
-                const maxTop = Math.max(0, window.innerHeight - clampedH);
-                const currentLeft = parseFloat(note.style.left) || 0;
-                const currentTop = parseFloat(note.style.top) || 0;
-
-                note.style.left = `${Math.max(0, Math.min(currentLeft, maxLeft))}px`;
-                note.style.top = `${Math.max(0, Math.min(currentTop, maxTop))}px`;
+                note.style.left = `${Math.max(0, Math.min(parseFloat(note.style.left) || 0, Math.max(0, window.innerWidth - clampedW)))}px`;
+                note.style.top = `${Math.max(0, Math.min(parseFloat(note.style.top) || 0, Math.max(0, window.innerHeight - clampedH)))}px`;
             };
-
             note.style.left = x || (50 + Math.random() * 100) + 'px';
             note.style.top = y || (50 + Math.random() * 100) + 'px';
-            note.style.width = width;
-            note.style.height = height;
-            
-            note.innerHTML = `
-                <div class="close-btn"><i class="fas fa-times"></i></div>
-                <textarea placeholder="Escreva algo...">${content}</textarea>
-            `;
-
-            const textarea = note.querySelector('textarea');
-
-            // Salvar ao digitar
-            textarea.addEventListener('input', saveNotes);
-            
-            // Monitorar redimensionamento para limitar e salvar
-            const resizeObserver = new ResizeObserver(() => {
-                clampNoteBounds();
-                saveNotes();
-            });
+            note.style.width = width; note.style.height = height;
+            note.innerHTML = `<div class="close-btn"><i class="fas fa-times"></i></div><textarea placeholder="Escreva algo...">${content}</textarea>`;
+            note.querySelector('textarea').addEventListener('input', saveNotes);
+            const resizeObserver = new ResizeObserver(() => { clampNoteBounds(); saveNotes(); });
             resizeObserver.observe(note);
+            note.querySelector('.close-btn').onclick = () => { resizeObserver.disconnect(); note.remove(); saveNotes(); };
 
-            // Fechar nota
-            note.querySelector('.close-btn').onclick = () => {
-                resizeObserver.disconnect();
-                note.remove();
-                saveNotes();
-            };
-
-            // Lógica de Arrastar
-            let noteDragging = false;
-            let noteOffset = { x: 0, y: 0 };
-
+            let noteDragging = false, noteOffset = { x: 0, y: 0 };
             const onStart = (e) => {
                 const rect = note.getBoundingClientRect();
                 const clientX = e.clientX || e.touches?.[0].clientX;
                 const clientY = e.clientY || e.touches?.[0].clientY;
-                
-                const isResizeArea = (clientX > rect.right - 30 && clientY > rect.bottom - 30);
-                
-                if (e.target.tagName === 'TEXTAREA' || e.target.closest('.close-btn') || isResizeArea) return;
-                
-                noteDragging = true;
-                noteOffset.x = clientX - rect.left;
-                noteOffset.y = clientY - rect.top;
-                
+                if (e.target.tagName === 'TEXTAREA' || e.target.closest('.close-btn') || (clientX > rect.right - 30 && clientY > rect.bottom - 30)) return;
+                noteDragging = true; noteOffset = { x: clientX - rect.left, y: clientY - rect.top };
                 note.style.zIndex = 1000;
-                document.querySelectorAll('.post-it').forEach(p => { if(p !== note) p.style.zIndex = 500; });
+                document.querySelectorAll('.post-it').forEach(p => { if (p !== note) p.style.zIndex = 500; });
             };
-
             const onMove = (e) => {
                 if (!noteDragging) return;
                 const clientX = e.clientX || e.touches?.[0].clientX;
                 const clientY = e.clientY || e.touches?.[0].clientY;
                 const rect = note.getBoundingClientRect();
-                const maxLeft = Math.max(0, window.innerWidth - rect.width);
-                const maxTop = Math.max(0, window.innerHeight - rect.height);
-                const nextLeft = Math.max(0, Math.min(clientX - noteOffset.x, maxLeft));
-                const nextTop = Math.max(0, Math.min(clientY - noteOffset.y, maxTop));
-
-                note.style.left = `${nextLeft}px`;
-                note.style.top = `${nextTop}px`;
+                note.style.left = `${Math.max(0, Math.min(clientX - noteOffset.x, Math.max(0, window.innerWidth - rect.width)))}px`;
+                note.style.top = `${Math.max(0, Math.min(clientY - noteOffset.y, Math.max(0, window.innerHeight - rect.height)))}px`;
             };
-
-            const onEnd = () => { 
-                if(noteDragging) {
-                    noteDragging = false; 
-                    clampNoteBounds();
-                    saveNotes();
-                }
-            };
-
-            note.addEventListener('mousedown', onStart);
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('mouseup', onEnd);
-            
-            note.addEventListener('touchstart', onStart, {passive: false});
-            window.addEventListener('touchmove', (e) => { if(noteDragging) e.preventDefault(); onMove(e); }, {passive: false});
+            const onEnd = () => { if (noteDragging) { noteDragging = false; clampNoteBounds(); saveNotes(); } };
+            note.addEventListener('mousedown', onStart); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onEnd);
+            note.addEventListener('touchstart', onStart, { passive: false });
+            window.addEventListener('touchmove', (e) => { if (noteDragging) e.preventDefault(); onMove(e); }, { passive: false });
             window.addEventListener('touchend', onEnd);
-
-            window.addEventListener('resize', () => {
-                clampNoteBounds();
-                saveNotes();
-            });
-
-            document.body.appendChild(note);
-            clampNoteBounds();
+            window.addEventListener('resize', () => { clampNoteBounds(); saveNotes(); });
+            document.body.appendChild(note); clampNoteBounds();
         }
 
-        // --- Lógica de Animais (Apenas Outubro) ---
         function runCritter(startOverride = null) {
-            if (!isOctober()) return; // Bloqueia se não for outubro
-            if (isDragging || (isRunning && !startOverride)) return;
-
+            if (!isOctober() || isDragging || (isRunning && !startOverride)) return;
             isRunning = true;
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            const margin = 100;
+            const w = window.innerWidth, h = window.innerHeight, margin = 100;
             const activeCritter = startOverride ? dragTarget : (Math.random() > 0.5 ? gecko : spider);
-            
-            if (!startOverride) { 
-                spider.style.display = 'none'; 
-                gecko.style.display = 'none'; 
-            }
-
+            if (!startOverride) { spider.style.display = 'none'; gecko.style.display = 'none'; }
             const start = startOverride || getRandomEdgePoint(w, h, margin);
             const end = getRandomEdgePoint(w, h, margin);
-            let angle = Math.atan2(end.y - start.y, end.x - start.x) * (180 / Math.PI);
+            const angle = Math.atan2(end.y - start.y, end.x - start.x) * (180 / Math.PI);
             currentRotation = (activeCritter === gecko) ? angle : angle + 90;
-            
-            activeCritter.style.left = `${start.x}px`;
-            activeCritter.style.top = `${start.y}px`;
-            activeCritter.style.transform = `rotate(${currentRotation}deg)`;
-            activeCritter.style.display = 'block';
-            
+            activeCritter.style.left = `${start.x}px`; activeCritter.style.top = `${start.y}px`;
+            activeCritter.style.transform = `rotate(${currentRotation}deg)`; activeCritter.style.display = 'block';
             const midX = start.x + (end.x - start.x) * 0.5 + (Math.random() - 0.5) * 400;
             const midY = start.y + (end.y - start.y) * 0.5 + (Math.random() - 0.5) * 400;
-            const duration = 1200 + Math.random() * 1000; 
-            
             currentAnim = activeCritter.animate([
-                { left: `${start.x}px`, top: `${start.y}px` }, 
-                { left: `${midX}px`, top: `${midY}px` }, 
+                { left: `${start.x}px`, top: `${start.y}px` },
+                { left: `${midX}px`, top: `${midY}px` },
                 { left: `${end.x}px`, top: `${end.y}px` }
-            ], { duration: duration, easing: 'linear' });
-            
-            currentAnim.onfinish = () => { 
-                if (!isDragging) { 
-                    activeCritter.style.display = 'none'; 
-                    isRunning = false; 
-                } 
-            };
+            ], { duration: 1200 + Math.random() * 1000, easing: 'linear' });
+            currentAnim.onfinish = () => { if (!isDragging) { activeCritter.style.display = 'none'; isRunning = false; } };
         }
 
-        // --- Lógica do Papai Noel Voando (Apenas Dezembro) ---
         function flySanta() {
             if (!isDecember() || isRunning) return;
-
             isRunning = true;
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            const goingRight = Math.random() > 0.35; // Maior chance de voar da esquerda para a direita
-
-            // Altura de voo na metade superior/média da tela
-            const startY = 40 + Math.random() * (h * 0.45);
-            const endY = 40 + Math.random() * (h * 0.45);
-            const midY = Math.min(startY, endY) - (40 + Math.random() * 60); // Arco suave para cima
-
-            const startX = goingRight ? -280 : w + 280;
-            const endX = goingRight ? w + 280 : -280;
-            const midX = w / 2;
-
-            // Espelha o SVG caso voe da direita para a esquerda
-            const scaleX = goingRight ? 1 : -1;
-            const tiltAngle = goingRight ? -5 : 5;
-
-            santa.style.left = `${startX}px`;
-            santa.style.top = `${startY}px`;
-            santa.style.transform = `scaleX(${scaleX}) rotate(${tiltAngle}deg)`;
-            santa.style.display = 'block';
-
-            const duration = 6500 + Math.random() * 2500; // Voo mágico e fluido
-
+            const w = window.innerWidth, h = window.innerHeight, goingRight = Math.random() > 0.35;
+            const startY = 40 + Math.random() * (h * 0.45), endY = 40 + Math.random() * (h * 0.45);
+            const midY = Math.min(startY, endY) - (40 + Math.random() * 60);
+            const startX = goingRight ? -280 : w + 280, endX = goingRight ? w + 280 : -280;
+            const scaleX = goingRight ? 1 : -1, tiltAngle = goingRight ? -5 : 5;
+            santa.style.left = `${startX}px`; santa.style.top = `${startY}px`;
+            santa.style.transform = `scaleX(${scaleX}) rotate(${tiltAngle}deg)`; santa.style.display = 'block';
             currentAnim = santa.animate([
                 { left: `${startX}px`, top: `${startY}px`, transform: `scaleX(${scaleX}) rotate(${tiltAngle}deg)` },
-                { left: `${midX}px`, top: `${midY}px`, transform: `scaleX(${scaleX}) rotate(0deg)` },
+                { left: `${w / 2}px`, top: `${midY}px`, transform: `scaleX(${scaleX}) rotate(0deg)` },
                 { left: `${endX}px`, top: `${endY}px`, transform: `scaleX(${scaleX}) rotate(${-tiltAngle}deg)` }
-            ], {
-                duration: duration,
-                easing: 'ease-in-out'
-            });
-
-            currentAnim.onfinish = () => {
-                santa.style.display = 'none';
-                isRunning = false;
-            };
+            ], { duration: 6500 + Math.random() * 2500, easing: 'ease-in-out' });
+            currentAnim.onfinish = () => { santa.style.display = 'none'; isRunning = false; };
         }
 
-        // --- Lógica de Flocos de Neve (Apenas Dezembro) ---
+        function registerUfoButtonHover() {
+            if (!ufo || isUfoRunning || !isNightTime()) return;
+            // Bônus bem sutil ao passar o mouse nos botões para manter a aparição rara à noite
+            ufoHoverBoost = Math.min(0.04, ufoHoverBoost + 0.005);
+            if (Math.random() < 0.001 + ufoHoverBoost) flyUfo();
+        }
+
+        function flyUfo() {
+            if (!ufo || isUfoRunning || !isNightTime()) return;
+            isUfoRunning = true; ufoHoverBoost = 0;
+            const w = window.innerWidth, h = window.innerHeight, goingRight = Math.random() > 0.5;
+            const startY = 50 + Math.random() * Math.max(80, h * 0.55), endY = 50 + Math.random() * Math.max(80, h * 0.55);
+            const midY = Math.max(24, Math.min(startY, endY) - (35 + Math.random() * 55));
+            const startX = goingRight ? -160 : w + 160, endX = goingRight ? w + 160 : -160;
+            ufo.style.left = `${startX}px`; ufo.style.top = `${startY}px`; ufo.style.display = 'block';
+            currentUfoAnim = ufo.animate([
+                { left: `${startX}px`, top: `${startY}px`, transform: 'scale(0.92)' },
+                { left: `${w * (0.35 + Math.random() * 0.3)}px`, top: `${midY}px`, transform: 'scale(1.06)' },
+                { left: `${endX}px`, top: `${endY}px`, transform: 'scale(0.94)' }
+            ], { duration: 5200 + Math.random() * 2400, easing: 'ease-in-out' });
+            currentUfoAnim.onfinish = () => { ufo.style.display = 'none'; isUfoRunning = false; };
+        }
+
         function createSnowflake() {
             if (!isDecember()) return;
-
             const flake = document.createElement('div');
             flake.className = 'snowflake';
-            const symbols = ['❄', '❅', '❆', '•'];
-            flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
-            const size = 12 + Math.random() * 14;
-            const startX = Math.random() * window.innerWidth;
-            const driftX = (Math.random() - 0.5) * 160;
-            const duration = 5000 + Math.random() * 4000;
-            const endY = window.innerHeight + 30;
-
-            flake.style.left = `${startX}px`;
-            flake.style.fontSize = `${size}px`;
-            flake.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
-
+            flake.textContent = ['❄', '❅', '❆', '•'][Math.floor(Math.random() * 4)];
+            const size = 12 + Math.random() * 14, startX = Math.random() * window.innerWidth;
+            const driftX = (Math.random() - 0.5) * 160, endY = window.innerHeight + 30;
+            flake.style.left = `${startX}px`; flake.style.fontSize = `${size}px`; flake.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
             document.body.appendChild(flake);
-
             const anim = flake.animate([
                 { transform: 'translate(0px, 0px) rotate(0deg)' },
                 { transform: `translate(${driftX * 0.5}px, ${endY * 0.5}px) rotate(180deg)` },
                 { transform: `translate(${driftX}px, ${endY}px) rotate(360deg)` }
-            ], {
-                duration: duration,
-                easing: 'linear'
-            });
-
+            ], { duration: 5000 + Math.random() * 4000, easing: 'linear' });
             anim.onfinish = () => flake.remove();
         }
 
         function spawnSnowFlurry() {
             if (!isDecember()) return;
-            const count = 4 + Math.floor(Math.random() * 5); // Solta de 4 a 8 flocos por vez
-            for (let i = 0; i < count; i++) {
-                setTimeout(createSnowflake, i * 450);
-            }
+            const count = 4 + Math.floor(Math.random() * 5);
+            for (let i = 0; i < count; i++) setTimeout(createSnowflake, i * 450);
         }
 
         function scheduleSnowfall() {
             if (!isDecember()) return;
-            setTimeout(() => {
-                spawnSnowFlurry();
-                scheduleSnowfall();
-            }, 8000 + Math.random() * 12000); // A cada 8 a 20 segundos
+            setTimeout(() => { spawnSnowFlurry(); scheduleSnowfall(); }, 8000 + Math.random() * 12000);
         }
 
-        // Disparador sazonal unificado
         function triggerSeasonalEvent() {
-            if (isOctober()) {
-                runCritter();
-            } else if (isDecember()) {
-                flySanta();
-            }
+            if (isOctober()) runCritter();
+            else if (isDecember()) flySanta();
         }
 
-        // Agendamento espontâneo
         function scheduleSpontaneousAppearance() {
             setTimeout(() => {
-                if (!isRunning && !isDragging) {
-                    // Em dezembro o Papai Noel tem uma chance agradável de aparecer
-                    const chance = isDecember() ? 0.15 : 0.05;
-                    if (Math.random() < chance) {
-                        triggerSeasonalEvent();
-                    }
-                }
+                if (!isRunning && !isDragging && Math.random() < (isDecember() ? 0.15 : 0.05)) triggerSeasonalEvent();
+                if (!isUfoRunning && isNightTime() && Math.random() < Math.min(0.05, 0.0015 + ufoHoverBoost)) flyUfo();
                 scheduleSpontaneousAppearance();
             }, 5000 + Math.random() * 10000);
         }
 
         window.onload = () => {
-            renderApps();
-            generateStars();
-            generateClouds();
-            loadTheme();
-            loadNotes();
+            renderApps(); generateStars(); generateClouds(); loadTheme(); loadNotes();
             hasUnsavedChanges = false;
             scheduleSpontaneousAppearance();
-            
-            // Se estiver em dezembro, faz uma aparição inicial de boas-vindas e inicia a neve suave
+            document.querySelectorAll('.action-btn, .apps-drawer-btn').forEach(btn => btn.addEventListener('mouseenter', registerUfoButtonHover));
             if (isDecember()) {
                 setTimeout(flySanta, 2000);
                 setTimeout(spawnSnowFlurry, 1000);
@@ -2327,41 +1680,33 @@
             }
         };
 
-        // --- Interação de Arrastar os Bichos (Outubro) ---
         function startDrag(e, element) {
             if (!isOctober()) return;
-            isDragging = true; 
-            dragTarget = element; 
+            isDragging = true; dragTarget = element;
             if (currentAnim) currentAnim.cancel();
-            const clientX = e.clientX || e.touches?.[0].clientX;
-            const clientY = e.clientY || e.touches?.[0].clientY;
             const rect = element.getBoundingClientRect();
-            offset.x = rect.width / 2; 
-            offset.y = rect.height / 2;
-            updatePosition(clientX, clientY);
+            offset = { x: rect.width / 2, y: rect.height / 2 };
+            updatePosition(e.clientX || e.touches?.[0].clientX, e.clientY || e.touches?.[0].clientY);
         }
 
         function updatePosition(clientX, clientY) {
             if (!dragTarget) return;
-            const x = clientX - offset.x; 
-            const y = clientY - offset.y;
-            dragTarget.style.left = `${x}px`; 
-            dragTarget.style.top = `${y}px`;
+            const x = clientX - offset.x, y = clientY - offset.y;
+            dragTarget.style.left = `${x}px`; dragTarget.style.top = `${y}px`;
             dragTarget.style.transform = `rotate(${currentRotation}deg)`;
             lastKnownPos = { x, y };
         }
 
         [spider, gecko].forEach(critter => {
             critter.addEventListener('mousedown', (e) => startDrag(e, critter));
-            critter.addEventListener('touchstart', (e) => { e.preventDefault(); startDrag(e, critter); }, {passive: false});
+            critter.addEventListener('touchstart', (e) => { e.preventDefault(); startDrag(e, critter); }, { passive: false });
         });
 
         window.addEventListener('mousemove', (e) => { if (isDragging) updatePosition(e.clientX, e.clientY); });
-        window.addEventListener('touchmove', (e) => { if (isDragging) { e.preventDefault(); updatePosition(e.touches[0].clientX, e.touches[0].clientY); } }, {passive: false});
+        window.addEventListener('touchmove', (e) => { if (isDragging) { e.preventDefault(); updatePosition(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
         window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
         window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
 
-        // Função auxiliar para pontos fora da tela
         function getRandomEdgePoint(w, h, m) {
             const side = Math.floor(Math.random() * 4);
             if (side === 0) return { x: -m, y: Math.random() * h };
