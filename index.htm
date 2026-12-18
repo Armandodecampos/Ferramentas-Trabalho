@@ -1316,10 +1316,33 @@
             const maxRows = Math.max(1, Math.floor((window.innerHeight - 100) / rowHeight));
             const col = Math.floor(index / maxRows);
             const row = index % maxRows;
+            return clampAppBounds(20 + col * colWidth, 20 + row * rowHeight);
+        }
+
+        function clampAppBounds(x, y, el = null) {
+            const zoneRect = desktopApps.getBoundingClientRect();
+            const containerW = Math.max(0, (zoneRect.width || window.innerWidth) - 40);
+            const containerH = Math.max(0, (zoneRect.height || window.innerHeight) - 40);
+            const appW = el ? (el.offsetWidth || 84) : 84;
+            const appH = el ? (el.offsetHeight || 96) : 96;
+
+            const maxX = Math.max(0, containerW - appW);
+            const maxY = Math.max(0, containerH - appH);
+
             return {
-                x: 20 + col * colWidth,
-                y: 20 + row * rowHeight
+                x: Math.max(0, Math.min(Number(x) || 0, maxX)),
+                y: Math.max(0, Math.min(Number(y) || 0, maxY))
             };
+        }
+
+        function clampAllDesktopApps() {
+            desktopApps.querySelectorAll('.item-container').forEach(el => {
+                const currentX = parseFloat(el.style.left) || 0;
+                const currentY = parseFloat(el.style.top) || 0;
+                const clamped = clampAppBounds(currentX, currentY, el);
+                el.style.left = `${clamped.x}px`;
+                el.style.top = `${clamped.y}px`;
+            });
         }
 
         function getAppLayout() {
@@ -1453,16 +1476,44 @@
 
                 if (zone === desktopApps) {
                     const zoneRect = desktopApps.getBoundingClientRect();
-                    const x = Math.max(0, e.clientX - zoneRect.left - dragOffset.x);
-                    const y = Math.max(0, e.clientY - zoneRect.top - dragOffset.y);
-                    draggedEl.style.left = `${x}px`;
-                    draggedEl.style.top = `${y}px`;
+                    const rawX = e.clientX - zoneRect.left - dragOffset.x;
+                    const rawY = e.clientY - zoneRect.top - dragOffset.y;
+                    const clamped = clampAppBounds(rawX, rawY, draggedEl);
+                    draggedEl.style.left = `${clamped.x}px`;
+                    draggedEl.style.top = `${clamped.y}px`;
                     desktopApps.appendChild(draggedEl);
                 } else {
                     draggedEl.style.left = '';
                     draggedEl.style.top = '';
                     drawerApps.appendChild(draggedEl);
                 }
+                saveAppLayout();
+            });
+        }
+
+        function renderApps() {
+            desktopApps.innerHTML = '';
+            drawerApps.innerHTML = '';
+            const layout = getAppLayout();
+            const appMap = new Map(getAllApps().map(app => [app.id, app]));
+
+            layout.desktop.forEach((id, idx) => {
+                const app = appMap.get(id);
+                if (app) {
+                    const rawPos = layout.positions[id] || getDefaultPosition(idx);
+                    const pos = clampAppBounds(rawPos.x, rawPos.y);
+                    desktopApps.appendChild(createAppElement(app, pos));
+                }
+            });
+
+            layout.drawer.forEach(id => {
+                const app = appMap.get(id);
+                if (app) drawerApps.appendChild(createAppElement(app));
+            });
+
+            updateDrawerEmptyState();
+            requestAnimationFrame(() => {
+                clampAllDesktopApps();
                 saveAppLayout();
             });
         }
@@ -1757,6 +1808,8 @@
         window.addEventListener('resize', () => {
             if (desktopApps) {
                 desktopApps.style.minHeight = `calc(${window.innerHeight}px - 40px)`;
+                clampAllDesktopApps();
+                saveAppLayout();
             }
         });
 
