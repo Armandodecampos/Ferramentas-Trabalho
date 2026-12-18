@@ -1864,23 +1864,38 @@
 
         function exportPreferencesFile() {
             try {
-                saveAppLayout(); saveNotes();
+                saveAppLayout();
+                saveNotes();
+
                 const preferences = {
-                    version: 1, exportedAt: new Date().toISOString(),
+                    version: 1,
+                    exportedAt: new Date().toISOString(),
                     theme: localStorage.getItem('theme') || (body.classList.contains('dark-mode') ? 'dark' : 'light'),
                     customApps: getCustomApps(),
                     appLayout: JSON.parse(localStorage.getItem('app-layout') || 'null'),
-                    notes: JSON.parse(localStorage.getItem('user-notes') || '[]')
+                    notes: JSON.parse(localStorage.getItem('user-notes') || '[]'),
+                    patovInstalled: isPatovInstalled()
                 };
-                const blob = new Blob([JSON.stringify(preferences, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = `ferramentas-trabalho-preferencias-${new Date().toISOString().slice(0, 10)}.json`;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 15000);
+
+                const blob = new Blob([JSON.stringify(preferences, null, 2)], { type: 'application/octet-stream' });
+                const fileName = `ferramentas-trabalho-preferencias-${new Date().toISOString().slice(0, 10)}.json`;
+
+                if (typeof window.navigator.msSaveOrOpenBlob === 'function') {
+                    window.navigator.msSaveOrOpenBlob(blob, fileName);
+                } else {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = fileName;
+                    link.rel = 'noopener';
+                    link.style.display = 'none';
+                    document.body.appendChild(link);
+                    link.click();
+                    setTimeout(() => {
+                        link.remove();
+                        URL.revokeObjectURL(url);
+                    }, 30000);
+                }
                 hasUnsavedChanges = false;
                 showSettingsFeedback('Preferências exportadas!', 'success');
                 return true;
