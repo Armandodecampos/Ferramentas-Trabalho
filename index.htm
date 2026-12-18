@@ -321,6 +321,7 @@
         body.dark-mode .container-botoes.drag-over { background-color: rgba(255, 255, 255, 0.08); }
 
         .item-container {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -348,6 +349,91 @@
             pointer-events: auto;
             -webkit-user-drag: none;
         }
+
+        /* Botões rápidos de ação nos aplicativos criados (hover) */
+        .app-quick-actions {
+            position: absolute;
+            top: -8px;
+            right: -6px;
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            transform: translateY(2px);
+            z-index: 20;
+        }
+
+        .item-container:hover .app-quick-actions,
+        .item-container:focus-within .app-quick-actions {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .app-quick-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            color: #ffffff;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .app-quick-btn:hover { transform: scale(1.15); }
+        .app-quick-btn.edit { background: #2563eb; }
+        .app-quick-btn.delete { background: #dc2626; }
+
+        /* Menu de contexto (botão direito) para aplicativos */
+        .app-context-menu {
+            position: fixed;
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            z-index: 25000;
+        }
+
+        body.dark-mode .app-context-menu {
+            background: rgba(30, 41, 59, 0.98);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .app-context-menu.open { display: flex; }
+
+        .app-context-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-color);
+            font-size: 13px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .app-context-item:hover { background: rgba(100, 116, 139, 0.18); }
+        .app-context-item.danger { color: #dc2626; }
+        body.dark-mode .app-context-item.danger { color: #fca5a5; }
 
         .apps-drawer-btn {
             position: fixed;
@@ -489,6 +575,24 @@
         .app-form-group input:focus {
             border-color: #007bff;
             box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+        }
+
+        .app-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(148, 163, 184, 0.12);
+        }
+
+        .app-checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
         }
 
         .color-picker-row { display: flex; flex-direction: column; gap: 10px; }
@@ -635,11 +739,8 @@
         .btn-modal:hover { opacity: 0.9; }
         .btn-cancel { background: rgba(148, 163, 184, 0.25); color: inherit; }
         .btn-save { background: #007bff; color: #ffffff; }
+        .btn-danger { background: #dc2626; color: #ffffff; }
 
-        .exit-modal-desc { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.9; }
-        .exit-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
-        .btn-exit-anyway { background: rgba(239, 68, 68, 0.16); color: #dc2626; }
-        body.dark-mode .btn-exit-anyway { color: #fca5a5; }
         .app-form-error { color: #dc2626; font-size: 12px; display: none; }
 
         .apps-drawer-body {
@@ -998,10 +1099,23 @@
         <div class="apps-drawer-body" id="drawerApps"></div>
     </div>
 
+    <!-- Menu de Contexto (botão direito) para Aplicativos -->
+    <div class="app-context-menu" id="appContextMenu">
+        <button type="button" class="app-context-item" id="ctxToggleLocationBtn">
+            <i class="fas fa-exchange-alt"></i><span id="ctxToggleLocationText">Mover para janela de aplicativos</span>
+        </button>
+        <button type="button" class="app-context-item" id="ctxEditAppBtn">
+            <i class="fas fa-edit"></i><span>Editar aplicativo</span>
+        </button>
+        <button type="button" class="app-context-item danger" id="ctxDeleteAppBtn">
+            <i class="fas fa-trash-alt"></i><span>Excluir aplicativo</span>
+        </button>
+    </div>
+
     <div class="app-modal-overlay" id="customAppModal">
         <div class="app-modal">
             <div class="app-modal-header">
-                <span><i class="fas fa-plus-circle" style="margin-right: 8px;"></i>Novo Aplicativo</span>
+                <span id="customAppModalTitle"><i class="fas fa-plus-circle" style="margin-right: 8px;"></i>Novo Aplicativo</span>
                 <button class="apps-drawer-close" id="closeCustomAppModal" title="Fechar"><i class="fas fa-times"></i></button>
             </div>
             <div class="app-modal-body">
@@ -1019,6 +1133,12 @@
                     <label for="customAppUrl">URL (Link)</label>
                     <input type="url" id="customAppUrl" placeholder="https://exemplo.com">
                     <span class="app-form-error" id="customAppError">Preencha o nome e uma URL válida.</span>
+                </div>
+                <div class="app-form-group">
+                    <label class="app-checkbox-label">
+                        <input type="checkbox" id="customAppInDrawer" checked>
+                        <span>Manter na janela de aplicativos</span>
+                    </label>
                 </div>
                 <div class="app-form-group">
                     <label>Cor do botão</label>
@@ -1049,22 +1169,20 @@
         </div>
     </div>
 
-    <div class="app-modal-overlay" id="exitConfirmModal">
-        <div class="app-modal" style="max-width: 400px;">
+    <!-- Modal de Confirmação de Exclusão de Aplicativo -->
+    <div class="app-modal-overlay" id="deleteAppConfirmModal">
+        <div class="app-modal" style="max-width: 380px;">
             <div class="app-modal-header">
-                <span><i class="fas fa-exclamation-triangle" style="margin-right: 8px; color: #f59e0b;"></i>Sair da página</span>
-                <button class="apps-drawer-close" id="closeExitModalBtn" title="Fechar"><i class="fas fa-times"></i></button>
+                <span><i class="fas fa-trash-alt" style="margin-right: 8px; color: #dc2626;"></i>Excluir aplicativo</span>
+                <button class="apps-drawer-close" id="closeDeleteAppModalBtn" title="Fechar"><i class="fas fa-times"></i></button>
             </div>
             <div class="app-modal-body">
-                <p class="exit-modal-desc">
-                    Deseja exportar suas preferências antes de sair para manter um backup do tema, notas, layout e aplicativos personalizados?
+                <p class="exit-modal-desc" id="deleteAppConfirmText">
+                    Tem certeza que deseja excluir este aplicativo?
                 </p>
                 <div class="exit-modal-actions">
-                    <button class="btn-modal btn-cancel" id="stayOnPageBtn" type="button">Cancelar</button>
-                    <button class="btn-modal btn-exit-anyway" id="exitAnywayBtn" type="button">Sair sem exportar</button>
-                    <button class="btn-modal btn-save" id="exportAndExitBtn" type="button">
-                        <i class="fas fa-file-export" style="margin-right: 6px;"></i>Exportar preferências
-                    </button>
+                    <button class="btn-modal btn-cancel" id="cancelDeleteAppBtn" type="button">Cancelar</button>
+                    <button class="btn-modal btn-danger" id="confirmDeleteAppBtn" type="button">Excluir</button>
                 </div>
             </div>
         </div>
@@ -1099,11 +1217,13 @@
         const sortDrawerBtn = document.getElementById('sortDrawerBtn');
         const addCustomAppBtn = document.getElementById('addCustomAppBtn');
         const customAppModal = document.getElementById('customAppModal');
+        const customAppModalTitle = document.getElementById('customAppModalTitle');
         const closeCustomAppModal = document.getElementById('closeCustomAppModal');
         const cancelCustomAppBtn = document.getElementById('cancelCustomAppBtn');
         const saveCustomAppBtn = document.getElementById('saveCustomAppBtn');
         const customAppName = document.getElementById('customAppName');
         const customAppUrl = document.getElementById('customAppUrl');
+        const customAppInDrawer = document.getElementById('customAppInDrawer');
         const customAppColor = document.getElementById('customAppColor');
         const customAppColorHex = document.getElementById('customAppColorHex');
         const colorHexPreview = document.getElementById('colorHexPreview');
@@ -1116,15 +1236,23 @@
         const appPreviewCircle = document.getElementById('appPreviewCircle');
         const appPreviewIcon = document.getElementById('appPreviewIcon');
         const appPreviewLabel = document.getElementById('appPreviewLabel');
-        const exitConfirmModal = document.getElementById('exitConfirmModal');
-        const closeExitModalBtn = document.getElementById('closeExitModalBtn');
-        const stayOnPageBtn = document.getElementById('stayOnPageBtn');
-        const exitAnywayBtn = document.getElementById('exitAnywayBtn');
-        const exportAndExitBtn = document.getElementById('exportAndExitBtn');
+
+        // Elementos de menu de contexto e exclusão de apps
+        const appContextMenu = document.getElementById('appContextMenu');
+        const ctxToggleLocationBtn = document.getElementById('ctxToggleLocationBtn');
+        const ctxToggleLocationText = document.getElementById('ctxToggleLocationText');
+        const ctxEditAppBtn = document.getElementById('ctxEditAppBtn');
+        const ctxDeleteAppBtn = document.getElementById('ctxDeleteAppBtn');
+        const deleteAppConfirmModal = document.getElementById('deleteAppConfirmModal');
+        const deleteAppConfirmText = document.getElementById('deleteAppConfirmText');
+        const closeDeleteAppModalBtn = document.getElementById('closeDeleteAppModalBtn');
+        const cancelDeleteAppBtn = document.getElementById('cancelDeleteAppBtn');
+        const confirmDeleteAppBtn = document.getElementById('confirmDeleteAppBtn');
 
         let hasUnsavedChanges = false;
-        let allowNextExit = false;
-        let pendingExitAction = null;
+        let editingAppId = null;
+        let contextMenuAppId = null;
+        let pendingDeleteAppId = null;
 
         const AVAILABLE_ICONS = [
             'fas fa-globe', 'fas fa-link', 'fas fa-home', 'fas fa-star', 'fas fa-heart', 'fas fa-bolt',
@@ -1178,6 +1306,7 @@
         }
         function saveCustomApps(apps) { localStorage.setItem('custom-apps', JSON.stringify(apps)); }
         function getAllApps() { return [...DEFAULT_APPS, ...getCustomApps()]; }
+        function isCustomAppId(id) { return typeof id === 'string' && id.startsWith('custom-'); }
 
         const DEFAULT_APPS = [
             { id: 'baixar-imagem', label: 'Baixar Imagem', icon: 'fas fa-image', className: 'baixar-imagem-btn', url: 'https://armandodecampos.github.io/Baixar-Imagens/', target: '_self' },
@@ -1270,12 +1399,143 @@
             }
         }
 
+        function moveAppToContainer(appId, targetZone) {
+            const el = document.querySelector(`.item-container[data-app-id="${appId}"]`);
+            if (!el) return;
+            if (targetZone === 'drawer') {
+                el.style.left = '';
+                el.style.top = '';
+                drawerApps.appendChild(el);
+            } else {
+                const zoneRect = desktopApps.getBoundingClientRect();
+                const pos = clampAppBounds(
+                    40 + Math.random() * Math.max(40, (zoneRect.width || window.innerWidth) - 180),
+                    40 + Math.random() * Math.max(40, (zoneRect.height || window.innerHeight) - 180),
+                    el
+                );
+                el.style.left = `${pos.x}px`;
+                el.style.top = `${pos.y}px`;
+                desktopApps.appendChild(el);
+            }
+            saveAppLayout();
+        }
+
+        function hideAppContextMenu() {
+            appContextMenu.classList.remove('open');
+            contextMenuAppId = null;
+        }
+
+        function openAppContextMenu(e, appId) {
+            e.preventDefault();
+            e.stopPropagation();
+            contextMenuAppId = appId;
+            const el = document.querySelector(`.item-container[data-app-id="${appId}"]`);
+            const inDrawer = el && el.parentElement === drawerApps;
+            ctxToggleLocationText.textContent = inDrawer ? 'Mover para área de trabalho' : 'Colocar na janela de aplicativos';
+            const custom = isCustomAppId(appId);
+            ctxEditAppBtn.style.display = custom ? 'flex' : 'none';
+            ctxDeleteAppBtn.style.display = custom ? 'flex' : 'none';
+
+            appContextMenu.classList.add('open');
+            const menuW = appContextMenu.offsetWidth || 210;
+            const menuH = appContextMenu.offsetHeight || 120;
+            const x = Math.min(e.clientX, window.innerWidth - menuW - 8);
+            const y = Math.min(e.clientY, window.innerHeight - menuH - 8);
+            appContextMenu.style.left = `${Math.max(8, x)}px`;
+            appContextMenu.style.top = `${Math.max(8, y)}px`;
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!appContextMenu.contains(e.target)) hideAppContextMenu();
+        });
+        window.addEventListener('resize', hideAppContextMenu);
+
+        ctxToggleLocationBtn.addEventListener('click', () => {
+            if (!contextMenuAppId) return;
+            const el = document.querySelector(`.item-container[data-app-id="${contextMenuAppId}"]`);
+            const inDrawer = el && el.parentElement === drawerApps;
+            moveAppToContainer(contextMenuAppId, inDrawer ? 'desktop' : 'drawer');
+            hideAppContextMenu();
+        });
+
+        ctxEditAppBtn.addEventListener('click', () => {
+            const id = contextMenuAppId;
+            hideAppContextMenu();
+            if (id) openCustomAppModal(id);
+        });
+
+        ctxDeleteAppBtn.addEventListener('click', () => {
+            const id = contextMenuAppId;
+            hideAppContextMenu();
+            if (id) openDeleteAppConfirm(id);
+        });
+
+        function openDeleteAppConfirm(appId) {
+            const app = getCustomApps().find(a => a.id === appId);
+            if (!app) return;
+            pendingDeleteAppId = appId;
+            deleteAppConfirmText.textContent = `Tem certeza que deseja excluir o aplicativo "${app.label}"?`;
+            deleteAppConfirmModal.classList.add('open');
+        }
+
+        function closeDeleteAppConfirm() {
+            deleteAppConfirmModal.classList.remove('open');
+            pendingDeleteAppId = null;
+        }
+
+        closeDeleteAppModalBtn.addEventListener('click', closeDeleteAppConfirm);
+        cancelDeleteAppBtn.addEventListener('click', closeDeleteAppConfirm);
+        deleteAppConfirmModal.addEventListener('click', (e) => {
+            if (e.target === deleteAppConfirmModal) closeDeleteAppConfirm();
+        });
+
+        confirmDeleteAppBtn.addEventListener('click', () => {
+            if (!pendingDeleteAppId) return;
+            const id = pendingDeleteAppId;
+            const updated = getCustomApps().filter(a => a.id !== id);
+            saveCustomApps(updated);
+            const el = document.querySelector(`.item-container[data-app-id="${id}"]`);
+            if (el) el.remove();
+            saveAppLayout();
+            closeDeleteAppConfirm();
+        });
+
         function createAppElement(app, pos = null) {
             const item = document.createElement('div');
             item.className = 'item-container';
             item.draggable = true;
             item.dataset.appId = app.id;
             if (pos) { item.style.left = `${pos.x}px`; item.style.top = `${pos.y}px`; }
+
+            // Botões rápidos de editar e excluir para aplicativos personalizados
+            if (isCustomAppId(app.id)) {
+                const actions = document.createElement('div');
+                actions.className = 'app-quick-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'app-quick-btn edit';
+                editBtn.title = 'Editar aplicativo';
+                editBtn.innerHTML = '<i class="fas fa-pen"></i>';
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openCustomAppModal(app.id);
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'app-quick-btn delete';
+                delBtn.title = 'Excluir aplicativo';
+                delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openDeleteAppConfirm(app.id);
+                });
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+                item.appendChild(actions);
+            }
 
             const btn = document.createElement('button');
             btn.className = `botao-circular ${app.className || ''}`;
@@ -1297,7 +1557,10 @@
             item.appendChild(btn);
             item.appendChild(label);
 
+            item.addEventListener('contextmenu', (e) => openAppContextMenu(e, app.id));
+
             item.addEventListener('dragstart', (e) => {
+                hideAppContextMenu();
                 draggedAppId = app.id;
                 const rect = item.getBoundingClientRect();
                 dragOffset.x = e.clientX - rect.left;
@@ -1373,7 +1636,6 @@
                     }
                 }
 
-                // Zona morta ampla para evitar troca quando o cursor se mexe levemente sobre o mesmo item
                 const deadzone = 34;
                 let chosenId = null;
 
@@ -1414,15 +1676,16 @@
                 e.preventDefault();
                 zone.classList.add('drag-over');
 
-                // Na gaveta, avaliamos o alvo contra o snapshot fixo do início do arraste e só movemos no drop
                 if (zone === drawerApps && draggedAppId) {
-                    const draggedEl = drawerApps.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
+                    const draggedEl = document.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
                     if (!draggedEl) return;
 
                     if (activeDragSessionId !== draggedAppId) {
                         activeDragSessionId = draggedAppId;
                         captureDrawerSnapshot(draggedEl);
-                        lockedDrawerBeforeId = draggedEl.nextSibling ? draggedEl.nextSibling.dataset.appId : '__END__';
+                        lockedDrawerBeforeId = draggedEl.parentElement === drawerApps && draggedEl.nextSibling
+                            ? draggedEl.nextSibling.dataset.appId
+                            : '__END__';
                         lockedDragPointer = { x: e.clientX, y: e.clientY };
                     }
 
@@ -1483,7 +1746,7 @@
                     const referenceNode = lockedDrawerBeforeId
                         ? resolveDrawerBeforeNode(lockedDrawerBeforeId)
                         : getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
-                    if (referenceNode !== draggedEl && draggedEl.nextSibling !== referenceNode) {
+                    if (draggedEl.parentElement !== drawerApps || (referenceNode !== draggedEl && draggedEl.nextSibling !== referenceNode)) {
                         drawerApps.insertBefore(draggedEl, referenceNode);
                     }
                 }
@@ -1543,21 +1806,65 @@
             });
         }
 
-        function openCustomAppModal() {
-            customAppName.value = '';
-            customAppUrl.value = '';
-            setColorFromHSV(211, 1, 1);
-            selectedIcon = 'fas fa-globe';
+        function hexToHsv(hex) {
+            const clean = hex.replace('#', '');
+            if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { h: 211, s: 1, v: 1 };
+            const r = parseInt(clean.slice(0, 2), 16) / 255;
+            const g = parseInt(clean.slice(2, 4), 16) / 255;
+            const b = parseInt(clean.slice(4, 6), 16) / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            let h = 0;
+            const s = max === 0 ? 0 : d / max;
+            const v = max;
+            if (d !== 0) {
+                switch (max) {
+                    case r: h = ((g - b) / d + (g < b ? 6 : 0)); break;
+                    case g: h = ((b - r) / d + 2); break;
+                    case b: h = ((r - g) / d + 4); break;
+                }
+                h *= 60;
+            }
+            return { h: Math.round(h), s, v };
+        }
+
+        function openCustomAppModal(appId = null) {
+            editingAppId = (typeof appId === 'string') ? appId : null;
+            if (editingAppId) {
+                const app = getCustomApps().find(a => a.id === editingAppId);
+                if (!app) { editingAppId = null; return; }
+                customAppModalTitle.innerHTML = '<i class="fas fa-edit" style="margin-right: 8px;"></i>Editar Aplicativo';
+                saveCustomAppBtn.textContent = 'Salvar';
+                customAppName.value = app.label || '';
+                customAppUrl.value = app.url || '';
+                const hsv = hexToHsv(app.color || '#007bff');
+                setColorFromHSV(hsv.h, hsv.s, hsv.v);
+                selectedIcon = app.icon || 'fas fa-globe';
+                appPreviewIcon.className = selectedIcon;
+                appPreviewLabel.textContent = app.label || 'Meu Aplicativo';
+                const el = document.querySelector(`.item-container[data-app-id="${editingAppId}"]`);
+                customAppInDrawer.checked = el ? (el.parentElement === drawerApps) : true;
+            } else {
+                customAppModalTitle.innerHTML = '<i class="fas fa-plus-circle" style="margin-right: 8px;"></i>Novo Aplicativo';
+                saveCustomAppBtn.textContent = 'Adicionar';
+                customAppName.value = '';
+                customAppUrl.value = '';
+                setColorFromHSV(211, 1, 1);
+                selectedIcon = 'fas fa-globe';
+                appPreviewIcon.className = selectedIcon;
+                appPreviewLabel.textContent = 'Meu Aplicativo';
+                customAppInDrawer.checked = true;
+            }
             iconSearchInput.value = '';
             customAppError.style.display = 'none';
-            appPreviewIcon.className = selectedIcon;
-            appPreviewLabel.textContent = 'Meu Aplicativo';
             renderIconGrid();
             customAppModal.classList.add('open');
         }
 
-        function closeCustomModal() { customAppModal.classList.remove('open'); }
-        addCustomAppBtn.addEventListener('click', openCustomAppModal);
+        function closeCustomModal() {
+            customAppModal.classList.remove('open');
+            editingAppId = null;
+        }
+        addCustomAppBtn.addEventListener('click', () => openCustomAppModal(null));
         closeCustomAppModal.addEventListener('click', closeCustomModal);
         cancelCustomAppBtn.addEventListener('click', closeCustomModal);
         customAppModal.addEventListener('click', (e) => { if (e.target === customAppModal) closeCustomModal(); });
@@ -1568,7 +1875,7 @@
             const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
             let r = 0, g = 0, b = 0;
             if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
-            else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+            else if (h < 240) { g = x; b = c; } else if (h < 300) { g = x; b = c; } else { r = c; b = x; }
             const toHex = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
             return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
         }
@@ -1607,52 +1914,71 @@
             if (!label || !url) { customAppError.style.display = 'block'; return; }
             if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             customAppError.style.display = 'none';
-            const newApp = { id: 'custom-' + Date.now(), label, icon: selectedIcon, color: customAppColor.value, className: '', url, target: '_blank' };
-            const customApps = getCustomApps(); customApps.push(newApp); saveCustomApps(customApps);
-            hasUnsavedChanges = true;
-            drawerApps.appendChild(createAppElement(newApp));
-            saveAppLayout();
+
+            const shouldBeInDrawer = customAppInDrawer.checked;
+            const customApps = getCustomApps();
+
+            if (editingAppId) {
+                const idx = customApps.findIndex(a => a.id === editingAppId);
+                if (idx !== -1) {
+                    const updatedApp = {
+                        ...customApps[idx],
+                        label,
+                        icon: selectedIcon,
+                        color: customAppColor.value,
+                        url
+                    };
+                    customApps[idx] = updatedApp;
+                    saveCustomApps(customApps);
+
+                    const existingEl = document.querySelector(`.item-container[data-app-id="${editingAppId}"]`);
+                    const wasInDrawer = existingEl ? (existingEl.parentElement === drawerApps) : true;
+                    const savedPos = existingEl && !wasInDrawer
+                        ? { x: parseFloat(existingEl.style.left) || 20, y: parseFloat(existingEl.style.top) || 20 }
+                        : null;
+
+                    const newEl = createAppElement(updatedApp, shouldBeInDrawer ? null : (savedPos || getDefaultPosition(0)));
+                    if (existingEl) {
+                        if (wasInDrawer === shouldBeInDrawer) {
+                            existingEl.replaceWith(newEl);
+                        } else {
+                            existingEl.remove();
+                            if (shouldBeInDrawer) {
+                                drawerApps.appendChild(newEl);
+                            } else {
+                                const clamped = clampAppBounds(parseFloat(newEl.style.left) || 40, parseFloat(newEl.style.top) || 40, newEl);
+                                newEl.style.left = `${clamped.x}px`;
+                                newEl.style.top = `${clamped.y}px`;
+                                desktopApps.appendChild(newEl);
+                            }
+                        }
+                    } else {
+                        if (shouldBeInDrawer) drawerApps.appendChild(newEl);
+                        else desktopApps.appendChild(newEl);
+                    }
+                    saveAppLayout();
+                }
+            } else {
+                const newApp = { id: 'custom-' + Date.now(), label, icon: selectedIcon, color: customAppColor.value, className: '', url, target: '_blank' };
+                customApps.push(newApp);
+                saveCustomApps(customApps);
+                hasUnsavedChanges = true;
+                if (shouldBeInDrawer) {
+                    drawerApps.appendChild(createAppElement(newApp));
+                } else {
+                    const pos = getDefaultPosition(desktopApps.querySelectorAll('.item-container').length);
+                    desktopApps.appendChild(createAppElement(newApp, pos));
+                }
+                saveAppLayout();
+            }
             closeCustomModal();
         });
 
-        function openExitModal(onConfirmExit = null) { pendingExitAction = onConfirmExit; exitConfirmModal.classList.add('open'); }
-        function closeExitModal() { exitConfirmModal.classList.remove('open'); pendingExitAction = null; }
-        function proceedExit() {
-            allowNextExit = true; hasUnsavedChanges = false;
-            const action = pendingExitAction; closeExitModal();
-            if (typeof action === 'function') action(); else window.close();
-        }
-        closeExitModalBtn.addEventListener('click', closeExitModal);
-        stayOnPageBtn.addEventListener('click', closeExitModal);
-        exitConfirmModal.addEventListener('click', (e) => { if (e.target === exitConfirmModal) closeExitModal(); });
-        exitAnywayBtn.addEventListener('click', proceedExit);
-        exportAndExitBtn.addEventListener('click', () => { if (exportPreferencesFile()) setTimeout(proceedExit, 350); });
-
-        document.addEventListener('click', (e) => {
-            const link = e.target.closest('a[href]');
-            if (!link) return;
-            const href = link.getAttribute('href');
-            if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.target === '_blank') return;
-            if (!hasUnsavedChanges || allowNextExit) return;
-            e.preventDefault();
-            openExitModal(() => { window.location.href = href; });
-        });
-
-        window.addEventListener('keydown', (e) => {
-            const key = e.key.toLowerCase();
-            const isReloadShortcut = e.key === 'F5' || ((e.ctrlKey || e.metaKey) && key === 'r');
-            const isCloseShortcut = (e.ctrlKey || e.metaKey) && key === 'w';
-            if ((isReloadShortcut || isCloseShortcut) && hasUnsavedChanges && !allowNextExit) {
-                e.preventDefault();
-                openExitModal(isReloadShortcut ? () => window.location.reload() : null);
-            }
-        });
-
         window.addEventListener('beforeunload', (e) => {
-            if (allowNextExit || !hasUnsavedChanges) return;
+            if (!hasUnsavedChanges) return;
             e.preventDefault();
-            e.returnValue = 'Deseja exportar suas preferências antes de sair?';
-            return e.returnValue;
+            e.returnValue = '';
+            return '';
         });
 
         setupDropZone(desktopApps);
@@ -1875,7 +2201,6 @@
             patovActive = true;
             patovEl.style.display = 'block';
 
-            // Pulo de susto e fuga rápida até sair da tela
             moveElementSmoothly(
                 patovEl,
                 startX,
@@ -1900,7 +2225,6 @@
             if (isPatovInstalled() || patovPromptDeclinedThisSession || Date.now() < patovPromptDismissedUntil) return;
             patovPromptToast.classList.add('open');
 
-            // Reinicia o prazo de 30 segundos a cada exibição para fechar sozinha
             patovPromptExpiresAt = Date.now() + 30000;
             if (patovPromptAutoHideTimer) {
                 clearTimeout(patovPromptAutoHideTimer);
@@ -1951,12 +2275,6 @@
             patovPromptToast.classList.remove('open');
         });
 
-        patovDeclineBtn.addEventListener('click', () => {
-            if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
-            patovPromptToast.classList.remove('open');
-            patovPromptDismissedUntil = Date.now() + 45000;
-        });
-
         uninstallPatovBtn.addEventListener('click', () => {
             localStorage.removeItem(PATOV_STORAGE_KEY);
             hasUnsavedChanges = true;
@@ -1971,7 +2289,6 @@
         function isDecember() { return getCurrentMonth() === 11; }
 
         function isNightTime() {
-            // Considera noite quando o modo escuro está ativo ou entre 18h e 5h59
             const hour = new Date().getHours();
             return body.classList.contains('dark-mode') || hour >= 18 || hour < 6;
         }
@@ -2225,7 +2542,6 @@
 
         function registerUfoButtonHover() {
             if (!ufo || isUfoRunning || !isNightTime()) return;
-            // Bônus bem sutil ao passar o mouse nos botões para manter a aparição rara à noite
             ufoHoverBoost = Math.min(0.0133, ufoHoverBoost + 0.00167);
             if (Math.random() < (0.001 + ufoHoverBoost) / 3) flyUfo();
         }
@@ -2274,7 +2590,6 @@
         function scheduleSnowfall() {
             if (!isDecember()) return;
             if (snowfallInterval) clearInterval(snowfallInterval);
-            // Cria flocos em intervalos regulares e contínuos (mantendo o dobro da densidade)
             snowfallInterval = setInterval(() => {
                 if (!isDecember()) return;
                 createSnowflake();
@@ -2303,7 +2618,6 @@
             if (isPatovInstalled()) startPatovLoop();
             else schedulePatovPrompt();
 
-            // Checagem de segurança caso o navegador atrase timeouts em segundo plano
             setInterval(() => {
                 if (patovPromptToast.classList.contains('open') && patovPromptExpiresAt > 0 && Date.now() >= patovPromptExpiresAt) {
                     dismissPatovPromptAfterTimeout();
