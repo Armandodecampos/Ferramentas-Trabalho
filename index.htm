@@ -150,6 +150,107 @@
 
         body.dark-mode .settings-feedback.error { color: #fca5a5; }
 
+        .settings-item.danger {
+            color: #dc2626;
+        }
+
+        body.dark-mode .settings-item.danger {
+            color: #fca5a5;
+        }
+
+        /* --- Janela Pequena: Instalar patov --- */
+        .patov-prompt-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 270px;
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--text-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+            padding: 14px 16px;
+            z-index: 20010;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        body.dark-mode .patov-prompt-toast {
+            background: rgba(30, 41, 59, 0.97);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .patov-prompt-toast.open {
+            display: flex;
+        }
+
+        .patov-prompt-text {
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.35;
+        }
+
+        .patov-prompt-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .patov-prompt-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+
+        .patov-prompt-btn:hover {
+            transform: scale(1.04);
+            opacity: 0.92;
+        }
+
+        .patov-prompt-btn.yes {
+            background: #007bff;
+            color: #fff;
+        }
+
+        .patov-prompt-btn.no {
+            background: rgba(148, 163, 184, 0.25);
+            color: inherit;
+        }
+
+        /* --- Pato Animado: patov --- */
+        .patov-container {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 78px;
+            height: 62px;
+            z-index: 9997;
+            display: none;
+            cursor: pointer;
+            user-select: none;
+            will-change: transform;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+        }
+
+        .patov-body-anim {
+            width: 100%;
+            height: 100%;
+            animation: patovWaddle 0.28s infinite alternate ease-in-out;
+            transform-origin: center bottom;
+        }
+
+        @keyframes patovWaddle {
+            0% { transform: rotate(-5deg) translateY(0); }
+            100% { transform: rotate(5deg) translateY(-3px); }
+        }
+
         .post-it {
             position: absolute;
             width: 150px;
@@ -755,9 +856,44 @@
                 <button class="settings-item" id="importPrefsBtn" type="button">
                     <i class="fas fa-file-import"></i><span>Carregar Preferências</span>
                 </button>
+                <button class="settings-item danger" id="uninstallPatovBtn" type="button" style="display: none;">
+                    <i class="fas fa-trash-alt"></i><span>Desinstalar patov</span>
+                </button>
                 <div class="settings-feedback" id="settingsFeedback"></div>
             </div>
             <input type="file" id="importPrefsInput" accept="application/json,.json" style="display: none;">
+        </div>
+    </div>
+
+    <!-- Janela Pequena de Instalação do patov -->
+    <div class="patov-prompt-toast" id="patovPromptToast" role="dialog" aria-live="polite">
+        <div class="patov-prompt-text">deseja instalar patov?</div>
+        <div class="patov-prompt-actions">
+            <button class="patov-prompt-btn no" id="patovDeclineBtn" type="button">Não</button>
+            <button class="patov-prompt-btn yes" id="patovInstallBtn" type="button">Sim</button>
+        </div>
+    </div>
+
+    <!-- Pato patov -->
+    <div id="patov-container" class="patov-container" title="Clique para espantar o patov">
+        <div class="patov-body-anim">
+            <svg width="78" height="62" viewBox="0 0 120 96">
+                <!-- Patas -->
+                <path d="M46 74 L42 88 L33 90 M68 74 L72 88 L81 90" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <!-- Cauda -->
+                <path d="M22 52 L8 42 L18 60 Z" fill="#eab308"/>
+                <!-- Corpo -->
+                <ellipse cx="56" cy="56" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <!-- Asa -->
+                <path d="M38 54 Q56 44 72 58 Q56 68 38 54 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+                <!-- Pescoço e Cabeça -->
+                <circle cx="84" cy="34" r="17" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <!-- Olho -->
+                <circle cx="90" cy="30" r="3.2" fill="#0f172a"/>
+                <circle cx="91.2" cy="28.8" r="1.1" fill="#ffffff"/>
+                <!-- Bico segurando -->
+                <path d="M99 33 L117 36 L99 42 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
         </div>
     </div>
 
@@ -948,6 +1084,11 @@
         const exportPrefsBtn = document.getElementById('exportPrefsBtn');
         const importPrefsBtn = document.getElementById('importPrefsBtn');
         const importPrefsInput = document.getElementById('importPrefsInput');
+        const uninstallPatovBtn = document.getElementById('uninstallPatovBtn');
+        const patovPromptToast = document.getElementById('patovPromptToast');
+        const patovInstallBtn = document.getElementById('patovInstallBtn');
+        const patovDeclineBtn = document.getElementById('patovDeclineBtn');
+        const patovEl = document.getElementById('patov-container');
         const settingsFeedback = document.getElementById('settingsFeedback');
         const body = document.body;
         const desktopApps = document.getElementById('desktopApps');
@@ -1371,9 +1512,292 @@
         let isUfoRunning = false, currentUfoAnim = null, ufoHoverBoost = 0;
         let isDragging = false, dragTarget = null, offset = { x: 0, y: 0 }, currentRotation = 0, lastKnownPos = { x: 0, y: 0 };
 
+        // --- Lógica do patov ---
+        const PATOV_STORAGE_KEY = 'patov-installed';
+        let patovLoopTimer = null;
+        let patovFrameId = null;
+        let patovScaredUntil = 0;
+        let patovActive = false;
+        let patovPos = { x: 0, y: 0, facing: 1 };
+        let patovPromptTimer = null;
+        let patovPromptDismissedUntil = 0;
+        let patovPromptAutoHideTimer = null;
+        let patovPromptExpiresAt = 0;
+
+        function isPatovInstalled() {
+            return localStorage.getItem(PATOV_STORAGE_KEY) === 'true';
+        }
+
+        function updatePatovSettingsVisibility() {
+            if (!uninstallPatovBtn) return;
+            uninstallPatovBtn.style.display = isPatovInstalled() ? 'flex' : 'none';
+        }
+
+        function stopPatovBehavior() {
+            patovActive = false;
+            if (patovLoopTimer) {
+                clearTimeout(patovLoopTimer);
+                patovLoopTimer = null;
+            }
+            if (patovFrameId) {
+                cancelAnimationFrame(patovFrameId);
+                patovFrameId = null;
+            }
+            if (patovEl) {
+                patovEl.style.display = 'none';
+                patovEl.style.transform = '';
+            }
+        }
+
+        function ensureAppOnDesktop(appEl) {
+            if (!appEl || appEl.parentElement === desktopApps) return;
+            const zoneRect = desktopApps.getBoundingClientRect();
+            const pos = clampAppBounds(
+                20 + Math.random() * Math.max(40, (zoneRect.width || window.innerWidth) - 160),
+                20 + Math.random() * Math.max(40, (zoneRect.height || window.innerHeight) - 180),
+                appEl
+            );
+            appEl.style.left = `${pos.x}px`;
+            appEl.style.top = `${pos.y}px`;
+            desktopApps.appendChild(appEl);
+            saveAppLayout();
+        }
+
+        function moveElementSmoothly(el, fromX, fromY, toX, toY, duration, onTick, onDone, shouldContinue = null) {
+            const start = performance.now();
+            const step = (now) => {
+                const canContinue = typeof shouldContinue === 'function' ? shouldContinue() : (patovActive && isPatovInstalled());
+                if (!canContinue) {
+                    patovFrameId = null;
+                    return;
+                }
+                const t = Math.min(1, (now - start) / duration);
+                const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+                const x = fromX + (toX - fromX) * ease;
+                const y = fromY + (toY - fromY) * ease;
+                if (onTick) onTick(x, y, t);
+                if (t < 1) {
+                    patovFrameId = requestAnimationFrame(step);
+                } else {
+                    patovFrameId = null;
+                    if (onDone) onDone();
+                }
+            };
+            patovFrameId = requestAnimationFrame(step);
+        }
+
+        function runPatovCycle() {
+            if (!isPatovInstalled() || patovActive) return;
+            if (Date.now() < patovScaredUntil) {
+                patovLoopTimer = setTimeout(runPatovCycle, Math.max(1500, patovScaredUntil - Date.now()));
+                return;
+            }
+
+            const allAppEls = Array.from(document.querySelectorAll('.item-container'));
+            if (!allAppEls.length) {
+                patovLoopTimer = setTimeout(runPatovCycle, 6000);
+                return;
+            }
+
+            const targetApp = allAppEls[Math.floor(Math.random() * allAppEls.length)];
+            ensureAppOnDesktop(targetApp);
+
+            const appRect = targetApp.getBoundingClientRect();
+            const zoneRect = desktopApps.getBoundingClientRect();
+            const appStartX = parseFloat(targetApp.style.left) || (appRect.left - zoneRect.left);
+            const appStartY = parseFloat(targetApp.style.top) || (appRect.top - zoneRect.top);
+
+            const destPos = clampAppBounds(
+                20 + Math.random() * Math.max(40, (zoneRect.width || window.innerWidth) - 160),
+                20 + Math.random() * Math.max(40, (zoneRect.height || window.innerHeight) - 180),
+                targetApp
+            );
+
+            const duckStartX = Math.max(0, Math.min(window.innerWidth - 90, appRect.left + (Math.random() > 0.5 ? -160 : 160)));
+            const duckStartY = Math.max(0, Math.min(window.innerHeight - 80, appRect.top));
+            const beakTargetX = appRect.left - 58;
+            const beakTargetY = appRect.top - 4;
+
+            patovActive = true;
+            patovPos = { x: duckStartX, y: duckStartY, facing: beakTargetX >= duckStartX ? 1 : -1 };
+            patovEl.style.display = 'block';
+
+            // 1. Pato anda até o aplicativo
+            moveElementSmoothly(
+                patovEl,
+                duckStartX,
+                duckStartY,
+                beakTargetX,
+                beakTargetY,
+                1600,
+                (x, y) => {
+                    const facing = beakTargetX >= x ? 1 : -1;
+                    patovPos = { x, y, facing };
+                    patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                },
+                () => {
+                    // 2. Pato segura com o bico e arrasta para outro lugar
+                    const dx = destPos.x - appStartX;
+                    const dy = destPos.y - appStartY;
+                    const dropX = beakTargetX + dx;
+                    const dropY = beakTargetY + dy;
+                    moveElementSmoothly(
+                        patovEl,
+                        beakTargetX,
+                        beakTargetY,
+                        dropX,
+                        dropY,
+                        2400,
+                        (x, y) => {
+                            const facing = dx >= 0 ? 1 : -1;
+                            patovPos = { x, y, facing };
+                            patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                            targetApp.style.left = `${appStartX + dx * ((x - beakTargetX) / (dx || 1))}px`;
+                            targetApp.style.top = `${appStartY + dy * ((y - beakTargetY) / (dy || 1))}px`;
+                        },
+                        () => {
+                            targetApp.style.left = `${destPos.x}px`;
+                            targetApp.style.top = `${destPos.y}px`;
+                            saveAppLayout();
+
+                            // 3. Ao terminar de arrastar, volta andando até sair da tela
+                            const exitLeft = dropX < window.innerWidth / 2;
+                            const exitX = exitLeft ? -140 : window.innerWidth + 140;
+                            const exitY = Math.max(20, Math.min(window.innerHeight - 100, dropY + (Math.random() - 0.5) * 90));
+                            moveElementSmoothly(
+                                patovEl,
+                                dropX,
+                                dropY,
+                                exitX,
+                                exitY,
+                                1500,
+                                (x, y) => {
+                                    const facing = exitX >= x ? 1 : -1;
+                                    patovPos = { x, y, facing };
+                                    patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                                },
+                                () => {
+                                    patovActive = false;
+                                    patovEl.style.display = 'none';
+                                    patovLoopTimer = setTimeout(runPatovCycle, 4500 + Math.random() * 5500);
+                                }
+                            );
+                        }
+                    );
+                }
+            );
+        }
+
+        function startPatovLoop() {
+            stopPatovBehavior();
+            if (!isPatovInstalled()) return;
+            patovLoopTimer = setTimeout(runPatovCycle, 1800);
+        }
+
+        patovEl.addEventListener('click', () => {
+            if (!isPatovInstalled()) return;
+            patovScaredUntil = Date.now() + 9000;
+            if (patovFrameId) {
+                cancelAnimationFrame(patovFrameId);
+                patovFrameId = null;
+            }
+            if (patovLoopTimer) {
+                clearTimeout(patovLoopTimer);
+                patovLoopTimer = null;
+            }
+
+            const startX = patovPos.x || 0;
+            const startY = patovPos.y || 0;
+            const fleeLeft = startX < window.innerWidth / 2;
+            const endX = fleeLeft ? -160 : window.innerWidth + 160;
+            const endY = Math.max(10, startY - 40);
+            const facing = endX >= startX ? 1 : -1;
+
+            patovActive = true;
+            patovEl.style.display = 'block';
+
+            // Pulo de susto e fuga rápida até sair da tela
+            moveElementSmoothly(
+                patovEl,
+                startX,
+                startY,
+                endX,
+                endY,
+                750,
+                (x, y, t) => {
+                    const jumpArc = Math.sin(t * Math.PI) * 34;
+                    patovEl.style.transform = `translate3d(${x}px, ${y - jumpArc}px, 0) scaleX(${facing}) rotate(${Math.sin(t * Math.PI * 2) * 14}deg)`;
+                },
+                () => {
+                    patovActive = false;
+                    patovEl.style.display = 'none';
+                    patovLoopTimer = setTimeout(runPatovCycle, 9000);
+                },
+                () => isPatovInstalled()
+            );
+        });
+
+        function showPatovPrompt() {
+            if (isPatovInstalled() || Date.now() < patovPromptDismissedUntil) return;
+            patovPromptToast.classList.add('open');
+
+            // Reinicia o prazo de 30 segundos a cada exibição para fechar sozinha
+            patovPromptExpiresAt = Date.now() + 30000;
+            if (patovPromptAutoHideTimer) {
+                clearTimeout(patovPromptAutoHideTimer);
+                patovPromptAutoHideTimer = null;
+            }
+            patovPromptAutoHideTimer = setTimeout(() => {
+                dismissPatovPromptAfterTimeout();
+            }, 30000);
+        }
+
+        function dismissPatovPromptAfterTimeout() {
+            if (patovPromptAutoHideTimer) {
+                clearTimeout(patovPromptAutoHideTimer);
+                patovPromptAutoHideTimer = null;
+            }
+            patovPromptExpiresAt = 0;
+            patovPromptToast.classList.remove('open');
+            patovPromptDismissedUntil = Date.now() + 45000;
+        }
+
+        function schedulePatovPrompt() {
+            if (patovPromptTimer) clearTimeout(patovPromptTimer);
+            patovPromptTimer = setTimeout(() => {
+                if (!isPatovInstalled()) showPatovPrompt();
+                schedulePatovPrompt();
+            }, 25000 + Math.random() * 35000);
+        }
+
+        patovInstallBtn.addEventListener('click', () => {
+            if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
+            localStorage.setItem(PATOV_STORAGE_KEY, 'true');
+            hasUnsavedChanges = true;
+            patovPromptToast.classList.remove('open');
+            updatePatovSettingsVisibility();
+            startPatovLoop();
+        });
+
+        patovDeclineBtn.addEventListener('click', () => {
+            if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
+            patovPromptToast.classList.remove('open');
+            patovPromptDismissedUntil = Date.now() + 45000;
+        });
+
+        uninstallPatovBtn.addEventListener('click', () => {
+            localStorage.removeItem(PATOV_STORAGE_KEY);
+            hasUnsavedChanges = true;
+            stopPatovBehavior();
+            updatePatovSettingsVisibility();
+            settingsMenu.classList.remove('open');
+            showSettingsFeedback('patov desinstalado.', 'success');
+        });
+
         function getCurrentMonth() { return new Date().getMonth(); }
         function isOctober() { return getCurrentMonth() === 9; }
         function isDecember() { return getCurrentMonth() === 11; }
+
         function isNightTime() {
             // Considera noite quando o modo escuro está ativo ou entre 18h e 5h59
             const hour = new Date().getHours();
@@ -1453,7 +1877,10 @@
                 const link = document.createElement('a');
                 link.href = url;
                 link.download = `ferramentas-trabalho-preferencias-${new Date().toISOString().slice(0, 10)}.json`;
-                document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 15000);
                 hasUnsavedChanges = false;
                 showSettingsFeedback('Preferências exportadas!', 'success');
                 return true;
@@ -1487,6 +1914,11 @@
                         localStorage.setItem('user-notes', JSON.stringify(data.notes));
                         document.querySelectorAll('.post-it').forEach(note => note.remove());
                         loadNotes();
+                    }
+                    if (typeof data.patovInstalled === 'boolean') {
+                        localStorage.setItem(PATOV_STORAGE_KEY, String(data.patovInstalled));
+                        updatePatovSettingsVisibility();
+                        if (data.patovInstalled) startPatovLoop(); else stopPatovBehavior();
                     }
                     renderApps();
                     hasUnsavedChanges = false;
@@ -1607,8 +2039,8 @@
         function registerUfoButtonHover() {
             if (!ufo || isUfoRunning || !isNightTime()) return;
             // Bônus bem sutil ao passar o mouse nos botões para manter a aparição rara à noite
-            ufoHoverBoost = Math.min(0.04, ufoHoverBoost + 0.005);
-            if (Math.random() < 0.001 + ufoHoverBoost) flyUfo();
+            ufoHoverBoost = Math.min(0.0133, ufoHoverBoost + 0.00167);
+            if (Math.random() < (0.001 + ufoHoverBoost) / 3) flyUfo();
         }
 
         function flyUfo() {
@@ -1663,15 +2095,27 @@
         function scheduleSpontaneousAppearance() {
             setTimeout(() => {
                 if (!isRunning && !isDragging && Math.random() < (isDecember() ? 0.15 : 0.05)) triggerSeasonalEvent();
-                if (!isUfoRunning && isNightTime() && Math.random() < Math.min(0.05, 0.0015 + ufoHoverBoost)) flyUfo();
+                if (!isUfoRunning && isNightTime() && Math.random() < Math.min(0.0167, (0.0015 + ufoHoverBoost) / 3)) flyUfo();
                 scheduleSpontaneousAppearance();
             }, 5000 + Math.random() * 10000);
         }
 
         window.onload = () => {
             renderApps(); generateStars(); generateClouds(); loadTheme(); loadNotes();
+            updatePatovSettingsVisibility();
             hasUnsavedChanges = false;
             scheduleSpontaneousAppearance();
+            schedulePatovPrompt();
+            if (isPatovInstalled()) startPatovLoop();
+            else setTimeout(showPatovPrompt, 12000);
+
+            // Checagem de segurança caso o navegador atrase timeouts em segundo plano
+            setInterval(() => {
+                if (patovPromptToast.classList.contains('open') && patovPromptExpiresAt > 0 && Date.now() >= patovPromptExpiresAt) {
+                    dismissPatovPromptAfterTimeout();
+                }
+            }, 1000);
+
             document.querySelectorAll('.action-btn, .apps-drawer-btn').forEach(btn => btn.addEventListener('mouseenter', registerUfoButtonHover));
             if (isDecember()) {
                 setTimeout(flySanta, 2000);
