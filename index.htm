@@ -59,7 +59,7 @@
             right: 20px;
             display: flex;
             gap: 15px;
-            z-index: 10000;
+            z-index: 10020;
         }
 
         .action-btn {
@@ -97,7 +97,7 @@
             display: none;
             flex-direction: column;
             gap: 4px;
-            z-index: 10005;
+            z-index: 10025;
         }
 
         body.dark-mode .settings-menu {
@@ -172,7 +172,7 @@
             border-radius: 16px;
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
             padding: 14px 16px;
-            z-index: 20010;
+            z-index: 20030;
             display: none;
             flex-direction: column;
             gap: 12px;
@@ -231,12 +231,39 @@
             top: 0;
             width: 78px;
             height: 62px;
-            z-index: 9997;
+            z-index: 9007;
             display: none;
             cursor: pointer;
             user-select: none;
             will-change: transform;
             filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+        }
+
+        .patov-container.duo-partner {
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25)) hue-rotate(16deg);
+        }
+
+        /* --- Presente de Dezembro no Encosto da Janela --- */
+        .window-gift {
+            position: fixed;
+            bottom: clamp(28px, 4.8vh, 52px);
+            width: 44px;
+            height: 44px;
+            z-index: 10018;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.35));
+            animation: giftBounce 2.2s infinite ease-in-out;
+            transition: transform 0.2s ease;
+        }
+
+        .window-gift:hover {
+            transform: scale(1.12) translateY(-3px);
+        }
+
+        @keyframes giftBounce {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
         }
 
         .patov-body-anim {
@@ -350,61 +377,52 @@
             -webkit-user-drag: none;
         }
 
-        /* Botões rápidos de ação nos aplicativos criados (hover) */
-        .app-quick-actions {
+        .custom-app-actions {
             position: absolute;
-            top: -8px;
-            right: -6px;
-            display: flex;
+            top: -6px;
+            right: -2px;
+            display: none;
             gap: 4px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.15s ease, transform 0.15s ease;
-            transform: translateY(2px);
             z-index: 20;
         }
 
-        .item-container:hover .app-quick-actions,
-        .item-container:focus-within .app-quick-actions {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
+        .item-container:hover .custom-app-actions {
+            display: flex;
         }
 
-        .app-quick-btn {
+        .custom-app-action-btn {
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            color: #ffffff;
+            border: none;
+            color: #fff;
             font-size: 10px;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-            transition: transform 0.15s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s;
         }
 
-        .app-quick-btn:hover { transform: scale(1.15); }
-        .app-quick-btn.edit { background: #2563eb; }
-        .app-quick-btn.delete { background: #dc2626; }
+        .custom-app-action-btn:hover { transform: scale(1.12); }
+        .custom-app-edit-btn { background: #0f172a; }
+        .custom-app-delete-btn { background: #dc2626; }
 
-        /* Menu de contexto (botão direito) para aplicativos */
         .app-context-menu {
             position: fixed;
-            min-width: 200px;
-            background: rgba(255, 255, 255, 0.96);
+            min-width: 195px;
+            background: rgba(255, 255, 255, 0.97);
+            color: var(--text-color);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.35);
             border-radius: 12px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
             padding: 6px;
+            z-index: 20040;
             display: none;
             flex-direction: column;
             gap: 2px;
-            z-index: 25000;
         }
 
         body.dark-mode .app-context-menu {
@@ -417,18 +435,17 @@
         .app-context-item {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             width: 100%;
-            padding: 9px 12px;
+            padding: 8px 11px;
             border: none;
             border-radius: 8px;
             background: transparent;
-            color: var(--text-color);
+            color: inherit;
             font-size: 13px;
             font-weight: bold;
             text-align: left;
             cursor: pointer;
-            transition: background-color 0.15s;
         }
 
         .app-context-item:hover { background: rgba(100, 116, 139, 0.18); }
@@ -451,7 +468,7 @@
             justify-content: center;
             align-items: center;
             box-shadow: 0 4px 12px var(--button-shadow);
-            z-index: 10001;
+            z-index: 10021;
             transition: transform 0.2s, background-color 0.3s;
         }
 
@@ -469,7 +486,7 @@
             border: 1px solid rgba(0, 0, 0, 0.12);
             border-radius: 20px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-            z-index: 10000;
+            z-index: 10020;
             display: none;
             flex-direction: column;
             overflow: hidden;
@@ -516,7 +533,7 @@
             background: rgba(0, 0, 0, 0.55);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
-            z-index: 20000;
+            z-index: 20050;
             display: none;
             justify-content: center;
             align-items: center;
@@ -577,21 +594,12 @@
             box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
         }
 
-        .app-checkbox-label {
+        .app-checkbox-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             font-size: 13px;
             font-weight: bold;
-            cursor: pointer;
-            padding: 10px 12px;
-            border-radius: 10px;
-            background: rgba(148, 163, 184, 0.12);
-        }
-
-        .app-checkbox-label input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
             cursor: pointer;
         }
 
@@ -740,7 +748,6 @@
         .btn-cancel { background: rgba(148, 163, 184, 0.25); color: inherit; }
         .btn-save { background: #007bff; color: #ffffff; }
         .btn-danger { background: #dc2626; color: #ffffff; }
-
         .app-form-error { color: #dc2626; font-size: 12px; display: none; }
 
         .apps-drawer-body {
@@ -791,7 +798,7 @@
         .critter-container {
             position: absolute;
             pointer-events: auto;
-            z-index: 9999;
+            z-index: 9009;
             display: none;
             cursor: pointer;
             will-change: transform, left, top;
@@ -813,7 +820,7 @@
 
         .santa-container {
             position: fixed;
-            z-index: 9999;
+            z-index: 9009;
             display: none;
             pointer-events: none;
             will-change: transform, left, top;
@@ -830,7 +837,7 @@
         /* --- Estilos Disco Voador (Raro) --- */
         .ufo-container {
             position: fixed;
-            z-index: 9999;
+            z-index: 9009;
             display: none;
             pointer-events: none;
             will-change: transform, left, top;
@@ -847,7 +854,7 @@
             top: -30px;
             color: #ffffff;
             pointer-events: none;
-            z-index: 9998;
+            z-index: 9008;
             user-select: none;
             will-change: transform, top;
             text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
@@ -979,20 +986,29 @@
     <div id="patov-container" class="patov-container" title="Clique para espantar o patov">
         <div class="patov-body-anim">
             <svg width="78" height="62" viewBox="0 0 120 96">
-                <!-- Patas -->
                 <path d="M46 74 L42 88 L33 90 M68 74 L72 88 L81 90" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <!-- Cauda -->
                 <path d="M22 52 L8 42 L18 60 Z" fill="#eab308"/>
-                <!-- Corpo -->
                 <ellipse cx="56" cy="56" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
-                <!-- Asa -->
                 <path d="M38 54 Q56 44 72 58 Q56 68 38 54 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-                <!-- Pescoço e Cabeça -->
                 <circle cx="84" cy="34" r="17" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
-                <!-- Olho -->
                 <circle cx="90" cy="30" r="3.2" fill="#0f172a"/>
                 <circle cx="91.2" cy="28.8" r="1.1" fill="#ffffff"/>
-                <!-- Bico segurando -->
+                <path d="M99 33 L117 36 L99 42 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Segundo Pato patov (Dupla) -->
+    <div id="patov-duo-container" class="patov-container duo-partner" title="Clique para espantar o patov">
+        <div class="patov-body-anim">
+            <svg width="78" height="62" viewBox="0 0 120 96">
+                <path d="M46 74 L42 88 L33 90 M68 74 L72 88 L81 90" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M22 52 L8 42 L18 60 Z" fill="#eab308"/>
+                <ellipse cx="56" cy="56" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <path d="M38 54 Q56 44 72 58 Q56 68 38 54 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+                <circle cx="84" cy="34" r="17" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <circle cx="90" cy="30" r="3.2" fill="#0f172a"/>
+                <circle cx="91.2" cy="28.8" r="1.1" fill="#ffffff"/>
                 <path d="M99 33 L117 36 L99 42 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
             </svg>
         </div>
@@ -1099,19 +1115,20 @@
         <div class="apps-drawer-body" id="drawerApps"></div>
     </div>
 
-    <!-- Menu de Contexto (botão direito) para Aplicativos -->
-    <div class="app-context-menu" id="appContextMenu">
-        <button type="button" class="app-context-item" id="ctxToggleLocationBtn">
-            <i class="fas fa-exchange-alt"></i><span id="ctxToggleLocationText">Mover para janela de aplicativos</span>
+    <!-- Menu de contexto do aplicativo -->
+    <div class="app-context-menu" id="appContextMenu" role="menu">
+        <button class="app-context-item" id="contextToggleDrawerBtn" type="button">
+            <i class="fas fa-th"></i><span id="contextToggleDrawerLabel">Colocar na janela de aplicativos</span>
         </button>
-        <button type="button" class="app-context-item" id="ctxEditAppBtn">
-            <i class="fas fa-edit"></i><span>Editar aplicativo</span>
+        <button class="app-context-item" id="contextEditAppBtn" type="button" style="display: none;">
+            <i class="fas fa-pen"></i><span>Editar aplicativo</span>
         </button>
-        <button type="button" class="app-context-item danger" id="ctxDeleteAppBtn">
-            <i class="fas fa-trash-alt"></i><span>Excluir aplicativo</span>
+        <button class="app-context-item danger" id="contextDeleteAppBtn" type="button" style="display: none;">
+            <i class="fas fa-trash"></i><span>Excluir aplicativo</span>
         </button>
     </div>
 
+    <!-- Modal criar / editar aplicativo -->
     <div class="app-modal-overlay" id="customAppModal">
         <div class="app-modal">
             <div class="app-modal-header">
@@ -1134,12 +1151,10 @@
                     <input type="url" id="customAppUrl" placeholder="https://exemplo.com">
                     <span class="app-form-error" id="customAppError">Preencha o nome e uma URL válida.</span>
                 </div>
-                <div class="app-form-group">
-                    <label class="app-checkbox-label">
-                        <input type="checkbox" id="customAppInDrawer" checked>
-                        <span>Manter na janela de aplicativos</span>
-                    </label>
-                </div>
+                <label class="app-checkbox-row">
+                    <input type="checkbox" id="customAppInDrawer" checked>
+                    <span>Manter na janela de aplicativos</span>
+                </label>
                 <div class="app-form-group">
                     <label>Cor do botão</label>
                     <div class="color-picker-row">
@@ -1169,21 +1184,21 @@
         </div>
     </div>
 
-    <!-- Modal de Confirmação de Exclusão de Aplicativo -->
-    <div class="app-modal-overlay" id="deleteAppConfirmModal">
+    <!-- Modal confirmar exclusão -->
+    <div class="app-modal-overlay" id="deleteAppModal">
         <div class="app-modal" style="max-width: 380px;">
             <div class="app-modal-header">
                 <span><i class="fas fa-trash-alt" style="margin-right: 8px; color: #dc2626;"></i>Excluir aplicativo</span>
-                <button class="apps-drawer-close" id="closeDeleteAppModalBtn" title="Fechar"><i class="fas fa-times"></i></button>
+                <button class="apps-drawer-close" id="closeDeleteAppModal" title="Fechar"><i class="fas fa-times"></i></button>
             </div>
             <div class="app-modal-body">
-                <p class="exit-modal-desc" id="deleteAppConfirmText">
-                    Tem certeza que deseja excluir este aplicativo?
+                <p id="deleteAppModalText" style="margin: 0; font-size: 14px; line-height: 1.5;">
+                    Deseja realmente excluir este aplicativo?
                 </p>
-                <div class="exit-modal-actions">
-                    <button class="btn-modal btn-cancel" id="cancelDeleteAppBtn" type="button">Cancelar</button>
-                    <button class="btn-modal btn-danger" id="confirmDeleteAppBtn" type="button">Excluir</button>
-                </div>
+            </div>
+            <div class="app-modal-footer">
+                <button class="btn-modal btn-cancel" id="cancelDeleteAppBtn" type="button">Cancelar</button>
+                <button class="btn-modal btn-danger" id="confirmDeleteAppBtn" type="button">Excluir</button>
             </div>
         </div>
     </div>
@@ -1204,9 +1219,10 @@
         const importPrefsInput = document.getElementById('importPrefsInput');
         const uninstallPatovBtn = document.getElementById('uninstallPatovBtn');
         const patovPromptToast = document.getElementById('patovPromptToast');
-        const patovInstallBtn = document.getElementById('patovInstallBtn');
+        const patovPromptBtn = document.getElementById('patovInstallBtn');
         const patovDeclineBtn = document.getElementById('patovDeclineBtn');
         const patovEl = document.getElementById('patov-container');
+        const patovDuoEl = document.getElementById('patov-duo-container');
         const settingsFeedback = document.getElementById('settingsFeedback');
         const body = document.body;
         const desktopApps = document.getElementById('desktopApps');
@@ -1236,22 +1252,20 @@
         const appPreviewCircle = document.getElementById('appPreviewCircle');
         const appPreviewIcon = document.getElementById('appPreviewIcon');
         const appPreviewLabel = document.getElementById('appPreviewLabel');
-
-        // Elementos de menu de contexto e exclusão de apps
         const appContextMenu = document.getElementById('appContextMenu');
-        const ctxToggleLocationBtn = document.getElementById('ctxToggleLocationBtn');
-        const ctxToggleLocationText = document.getElementById('ctxToggleLocationText');
-        const ctxEditAppBtn = document.getElementById('ctxEditAppBtn');
-        const ctxDeleteAppBtn = document.getElementById('ctxDeleteAppBtn');
-        const deleteAppConfirmModal = document.getElementById('deleteAppConfirmModal');
-        const deleteAppConfirmText = document.getElementById('deleteAppConfirmText');
-        const closeDeleteAppModalBtn = document.getElementById('closeDeleteAppModalBtn');
+        const contextToggleDrawerBtn = document.getElementById('contextToggleDrawerBtn');
+        const contextToggleDrawerLabel = document.getElementById('contextToggleDrawerLabel');
+        const contextEditAppBtn = document.getElementById('contextEditAppBtn');
+        const contextDeleteAppBtn = document.getElementById('contextDeleteAppBtn');
+        const deleteAppModal = document.getElementById('deleteAppModal');
+        const deleteAppModalText = document.getElementById('deleteAppModalText');
+        const closeDeleteAppModal = document.getElementById('closeDeleteAppModal');
         const cancelDeleteAppBtn = document.getElementById('cancelDeleteAppBtn');
         const confirmDeleteAppBtn = document.getElementById('confirmDeleteAppBtn');
 
         let hasUnsavedChanges = false;
         let editingAppId = null;
-        let contextMenuAppId = null;
+        let contextTargetAppId = null;
         let pendingDeleteAppId = null;
 
         const AVAILABLE_ICONS = [
@@ -1305,8 +1319,8 @@
             try { return JSON.parse(localStorage.getItem('custom-apps') || '[]'); } catch (e) { return []; }
         }
         function saveCustomApps(apps) { localStorage.setItem('custom-apps', JSON.stringify(apps)); }
+        function isCustomApp(id) { return getCustomApps().some(app => app.id === id); }
         function getAllApps() { return [...DEFAULT_APPS, ...getCustomApps()]; }
-        function isCustomAppId(id) { return typeof id === 'string' && id.startsWith('custom-'); }
 
         const DEFAULT_APPS = [
             { id: 'baixar-imagem', label: 'Baixar Imagem', icon: 'fas fa-image', className: 'baixar-imagem-btn', url: 'https://armandodecampos.github.io/Baixar-Imagens/', target: '_self' },
@@ -1399,143 +1413,12 @@
             }
         }
 
-        function moveAppToContainer(appId, targetZone) {
-            const el = document.querySelector(`.item-container[data-app-id="${appId}"]`);
-            if (!el) return;
-            if (targetZone === 'drawer') {
-                el.style.left = '';
-                el.style.top = '';
-                drawerApps.appendChild(el);
-            } else {
-                const zoneRect = desktopApps.getBoundingClientRect();
-                const pos = clampAppBounds(
-                    40 + Math.random() * Math.max(40, (zoneRect.width || window.innerWidth) - 180),
-                    40 + Math.random() * Math.max(40, (zoneRect.height || window.innerHeight) - 180),
-                    el
-                );
-                el.style.left = `${pos.x}px`;
-                el.style.top = `${pos.y}px`;
-                desktopApps.appendChild(el);
-            }
-            saveAppLayout();
-        }
-
-        function hideAppContextMenu() {
-            appContextMenu.classList.remove('open');
-            contextMenuAppId = null;
-        }
-
-        function openAppContextMenu(e, appId) {
-            e.preventDefault();
-            e.stopPropagation();
-            contextMenuAppId = appId;
-            const el = document.querySelector(`.item-container[data-app-id="${appId}"]`);
-            const inDrawer = el && el.parentElement === drawerApps;
-            ctxToggleLocationText.textContent = inDrawer ? 'Mover para área de trabalho' : 'Colocar na janela de aplicativos';
-            const custom = isCustomAppId(appId);
-            ctxEditAppBtn.style.display = custom ? 'flex' : 'none';
-            ctxDeleteAppBtn.style.display = custom ? 'flex' : 'none';
-
-            appContextMenu.classList.add('open');
-            const menuW = appContextMenu.offsetWidth || 210;
-            const menuH = appContextMenu.offsetHeight || 120;
-            const x = Math.min(e.clientX, window.innerWidth - menuW - 8);
-            const y = Math.min(e.clientY, window.innerHeight - menuH - 8);
-            appContextMenu.style.left = `${Math.max(8, x)}px`;
-            appContextMenu.style.top = `${Math.max(8, y)}px`;
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!appContextMenu.contains(e.target)) hideAppContextMenu();
-        });
-        window.addEventListener('resize', hideAppContextMenu);
-
-        ctxToggleLocationBtn.addEventListener('click', () => {
-            if (!contextMenuAppId) return;
-            const el = document.querySelector(`.item-container[data-app-id="${contextMenuAppId}"]`);
-            const inDrawer = el && el.parentElement === drawerApps;
-            moveAppToContainer(contextMenuAppId, inDrawer ? 'desktop' : 'drawer');
-            hideAppContextMenu();
-        });
-
-        ctxEditAppBtn.addEventListener('click', () => {
-            const id = contextMenuAppId;
-            hideAppContextMenu();
-            if (id) openCustomAppModal(id);
-        });
-
-        ctxDeleteAppBtn.addEventListener('click', () => {
-            const id = contextMenuAppId;
-            hideAppContextMenu();
-            if (id) openDeleteAppConfirm(id);
-        });
-
-        function openDeleteAppConfirm(appId) {
-            const app = getCustomApps().find(a => a.id === appId);
-            if (!app) return;
-            pendingDeleteAppId = appId;
-            deleteAppConfirmText.textContent = `Tem certeza que deseja excluir o aplicativo "${app.label}"?`;
-            deleteAppConfirmModal.classList.add('open');
-        }
-
-        function closeDeleteAppConfirm() {
-            deleteAppConfirmModal.classList.remove('open');
-            pendingDeleteAppId = null;
-        }
-
-        closeDeleteAppModalBtn.addEventListener('click', closeDeleteAppConfirm);
-        cancelDeleteAppBtn.addEventListener('click', closeDeleteAppConfirm);
-        deleteAppConfirmModal.addEventListener('click', (e) => {
-            if (e.target === deleteAppConfirmModal) closeDeleteAppConfirm();
-        });
-
-        confirmDeleteAppBtn.addEventListener('click', () => {
-            if (!pendingDeleteAppId) return;
-            const id = pendingDeleteAppId;
-            const updated = getCustomApps().filter(a => a.id !== id);
-            saveCustomApps(updated);
-            const el = document.querySelector(`.item-container[data-app-id="${id}"]`);
-            if (el) el.remove();
-            saveAppLayout();
-            closeDeleteAppConfirm();
-        });
-
         function createAppElement(app, pos = null) {
             const item = document.createElement('div');
             item.className = 'item-container';
             item.draggable = true;
             item.dataset.appId = app.id;
             if (pos) { item.style.left = `${pos.x}px`; item.style.top = `${pos.y}px`; }
-
-            // Botões rápidos de editar e excluir para aplicativos personalizados
-            if (isCustomAppId(app.id)) {
-                const actions = document.createElement('div');
-                actions.className = 'app-quick-actions';
-
-                const editBtn = document.createElement('button');
-                editBtn.type = 'button';
-                editBtn.className = 'app-quick-btn edit';
-                editBtn.title = 'Editar aplicativo';
-                editBtn.innerHTML = '<i class="fas fa-pen"></i>';
-                editBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openCustomAppModal(app.id);
-                });
-
-                const delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'app-quick-btn delete';
-                delBtn.title = 'Excluir aplicativo';
-                delBtn.innerHTML = '<i class="fas fa-trash"></i>';
-                delBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openDeleteAppConfirm(app.id);
-                });
-
-                actions.appendChild(editBtn);
-                actions.appendChild(delBtn);
-                item.appendChild(actions);
-            }
 
             const btn = document.createElement('button');
             btn.className = `botao-circular ${app.className || ''}`;
@@ -1557,10 +1440,42 @@
             item.appendChild(btn);
             item.appendChild(label);
 
-            item.addEventListener('contextmenu', (e) => openAppContextMenu(e, app.id));
+            if (isCustomApp(app.id)) {
+                const actions = document.createElement('div');
+                actions.className = 'custom-app-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'custom-app-action-btn custom-app-edit-btn';
+                editBtn.title = 'Editar aplicativo';
+                editBtn.innerHTML = '<i class="fas fa-pen"></i>';
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditCustomAppModal(app.id);
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'custom-app-action-btn custom-app-delete-btn';
+                delBtn.title = 'Excluir aplicativo';
+                delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openDeleteAppModal(app.id);
+                });
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+                item.appendChild(actions);
+            }
+
+            item.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                openAppContextMenu(e.clientX, e.clientY, app.id, item.parentElement === drawerApps);
+            });
 
             item.addEventListener('dragstart', (e) => {
-                hideAppContextMenu();
+                closeAppContextMenu();
                 draggedAppId = app.id;
                 const rect = item.getBoundingClientRect();
                 dragOffset.x = e.clientX - rect.left;
@@ -1579,6 +1494,90 @@
 
             return item;
         }
+
+        function openAppContextMenu(x, y, appId, isInDrawer) {
+            contextTargetAppId = appId;
+            const custom = isCustomApp(appId);
+            contextToggleDrawerLabel.textContent = isInDrawer
+                ? 'Mover para área de trabalho'
+                : 'Colocar na janela de aplicativos';
+            contextEditAppBtn.style.display = custom ? 'flex' : 'none';
+            contextDeleteAppBtn.style.display = custom ? 'flex' : 'none';
+
+            appContextMenu.classList.add('open');
+            const rect = appContextMenu.getBoundingClientRect();
+            const clampedX = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8));
+            const clampedY = Math.max(8, Math.min(y, window.innerHeight - rect.height - 8));
+            appContextMenu.style.left = `${clampedX}px`;
+            appContextMenu.style.top = `${clampedY}px`;
+        }
+
+        function closeAppContextMenu() {
+            appContextMenu.classList.remove('open');
+            contextTargetAppId = null;
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!appContextMenu.contains(e.target)) closeAppContextMenu();
+        });
+
+        contextToggleDrawerBtn.addEventListener('click', () => {
+            if (!contextTargetAppId) return;
+            const el = document.querySelector(`.item-container[data-app-id="${contextTargetAppId}"]`);
+            if (!el) return;
+            if (el.parentElement === drawerApps) {
+                const pos = getDefaultPosition(desktopApps.querySelectorAll('.item-container').length);
+                el.style.left = `${pos.x}px`;
+                el.style.top = `${pos.y}px`;
+                desktopApps.appendChild(el);
+            } else {
+                el.style.left = '';
+                el.style.top = '';
+                drawerApps.appendChild(el);
+                appsDrawer.classList.add('open');
+            }
+            saveAppLayout();
+            closeAppContextMenu();
+        });
+
+        contextEditAppBtn.addEventListener('click', () => {
+            const id = contextTargetAppId;
+            closeAppContextMenu();
+            if (id) openEditCustomAppModal(id);
+        });
+
+        contextDeleteAppBtn.addEventListener('click', () => {
+            const id = contextTargetAppId;
+            closeAppContextMenu();
+            if (id) openDeleteAppModal(id);
+        });
+
+        function openDeleteAppModal(appId) {
+            const app = getCustomApps().find(a => a.id === appId);
+            if (!app) return;
+            pendingDeleteAppId = appId;
+            deleteAppModalText.textContent = `Deseja realmente excluir o aplicativo "${app.label}"?`;
+            deleteAppModal.classList.add('open');
+        }
+
+        function closeDeleteModal() {
+            deleteAppModal.classList.remove('open');
+            pendingDeleteAppId = null;
+        }
+
+        closeDeleteAppModal.addEventListener('click', closeDeleteModal);
+        cancelDeleteAppBtn.addEventListener('click', closeDeleteModal);
+        deleteAppModal.addEventListener('click', (e) => { if (e.target === deleteAppModal) closeDeleteModal(); });
+
+        confirmDeleteAppBtn.addEventListener('click', () => {
+            if (!pendingDeleteAppId) return;
+            const remaining = getCustomApps().filter(a => a.id !== pendingDeleteAppId);
+            saveCustomApps(remaining);
+            const el = document.querySelector(`.item-container[data-app-id="${pendingDeleteAppId}"]`);
+            if (el) el.remove();
+            saveAppLayout();
+            closeDeleteModal();
+        });
 
         function setupDropZone(zone) {
             let lastDrawerReorderAt = 0;
@@ -1623,7 +1622,7 @@
                 drawerSnapshot = { rows, orderedIds };
             };
 
-            const getDrawerInsertReference = (clientX, clientY, draggedEl) => {
+            const getDrawerInsertReference = (clientX, clientY) => {
                 if (!drawerSnapshot || !drawerSnapshot.rows.length) return null;
 
                 const { rows, orderedIds } = drawerSnapshot;
@@ -1680,11 +1679,13 @@
                     const draggedEl = document.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
                     if (!draggedEl) return;
 
+                    const wasInDrawer = draggedEl.parentElement === drawerApps;
+
                     if (activeDragSessionId !== draggedAppId) {
                         activeDragSessionId = draggedAppId;
                         captureDrawerSnapshot(draggedEl);
-                        lockedDrawerBeforeId = draggedEl.parentElement === drawerApps && draggedEl.nextSibling
-                            ? draggedEl.nextSibling.dataset.appId
+                        lockedDrawerBeforeId = wasInDrawer
+                            ? (draggedEl.nextSibling ? draggedEl.nextSibling.dataset.appId : '__END__')
                             : '__END__';
                         lockedDragPointer = { x: e.clientX, y: e.clientY };
                     }
@@ -1702,7 +1703,7 @@
                     const now = performance.now();
 
                     if (pointerMovedEnough && now - lastDrawerReorderAt >= 240) {
-                        const referenceNode = getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
+                        const referenceNode = getDrawerInsertReference(e.clientX, e.clientY);
                         const nextRefId = referenceNode ? referenceNode.dataset.appId : '__END__';
                         if (nextRefId !== lockedDrawerBeforeId) {
                             lockedDrawerBeforeId = nextRefId;
@@ -1741,12 +1742,13 @@
                     draggedEl.style.top = `${clamped.y}px`;
                     desktopApps.appendChild(draggedEl);
                 } else {
+                    const wasInDrawer = draggedEl.parentElement === drawerApps;
                     draggedEl.style.left = '';
                     draggedEl.style.top = '';
                     const referenceNode = lockedDrawerBeforeId
                         ? resolveDrawerBeforeNode(lockedDrawerBeforeId)
-                        : getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
-                    if (draggedEl.parentElement !== drawerApps || (referenceNode !== draggedEl && draggedEl.nextSibling !== referenceNode)) {
+                        : getDrawerInsertReference(e.clientX, e.clientY);
+                    if (!wasInDrawer || (referenceNode !== draggedEl && draggedEl.nextSibling !== referenceNode)) {
                         drawerApps.insertBefore(draggedEl, referenceNode);
                     }
                 }
@@ -1806,56 +1808,46 @@
             });
         }
 
-        function hexToHsv(hex) {
-            const clean = hex.replace('#', '');
-            if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { h: 211, s: 1, v: 1 };
-            const r = parseInt(clean.slice(0, 2), 16) / 255;
-            const g = parseInt(clean.slice(2, 4), 16) / 255;
-            const b = parseInt(clean.slice(4, 6), 16) / 255;
-            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-            let h = 0;
-            const s = max === 0 ? 0 : d / max;
-            const v = max;
-            if (d !== 0) {
-                switch (max) {
-                    case r: h = ((g - b) / d + (g < b ? 6 : 0)); break;
-                    case g: h = ((b - r) / d + 2); break;
-                    case b: h = ((r - g) / d + 4); break;
-                }
-                h *= 60;
-            }
-            return { h: Math.round(h), s, v };
-        }
-
-        function openCustomAppModal(appId = null) {
-            editingAppId = (typeof appId === 'string') ? appId : null;
-            if (editingAppId) {
-                const app = getCustomApps().find(a => a.id === editingAppId);
-                if (!app) { editingAppId = null; return; }
-                customAppModalTitle.innerHTML = '<i class="fas fa-edit" style="margin-right: 8px;"></i>Editar Aplicativo';
-                saveCustomAppBtn.textContent = 'Salvar';
-                customAppName.value = app.label || '';
-                customAppUrl.value = app.url || '';
-                const hsv = hexToHsv(app.color || '#007bff');
-                setColorFromHSV(hsv.h, hsv.s, hsv.v);
-                selectedIcon = app.icon || 'fas fa-globe';
-                appPreviewIcon.className = selectedIcon;
-                appPreviewLabel.textContent = app.label || 'Meu Aplicativo';
-                const el = document.querySelector(`.item-container[data-app-id="${editingAppId}"]`);
-                customAppInDrawer.checked = el ? (el.parentElement === drawerApps) : true;
-            } else {
-                customAppModalTitle.innerHTML = '<i class="fas fa-plus-circle" style="margin-right: 8px;"></i>Novo Aplicativo';
-                saveCustomAppBtn.textContent = 'Adicionar';
-                customAppName.value = '';
-                customAppUrl.value = '';
-                setColorFromHSV(211, 1, 1);
-                selectedIcon = 'fas fa-globe';
-                appPreviewIcon.className = selectedIcon;
-                appPreviewLabel.textContent = 'Meu Aplicativo';
-                customAppInDrawer.checked = true;
-            }
+        function openCustomAppModal() {
+            editingAppId = null;
+            customAppModalTitle.innerHTML = '<i class="fas fa-plus-circle" style="margin-right: 8px;"></i>Novo Aplicativo';
+            saveCustomAppBtn.textContent = 'Adicionar';
+            customAppName.value = '';
+            customAppUrl.value = '';
+            customAppInDrawer.checked = true;
+            setColorFromHSV(211, 1, 1);
+            selectedIcon = 'fas fa-globe';
             iconSearchInput.value = '';
             customAppError.style.display = 'none';
+            appPreviewIcon.className = selectedIcon;
+            appPreviewLabel.textContent = 'Meu Aplicativo';
+            renderIconGrid();
+            customAppModal.classList.add('open');
+        }
+
+        function openEditCustomAppModal(appId) {
+            const app = getCustomApps().find(a => a.id === appId);
+            if (!app) return;
+            editingAppId = app.id;
+            customAppModalTitle.innerHTML = '<i class="fas fa-pen" style="margin-right: 8px;"></i>Editar Aplicativo';
+            saveCustomAppBtn.textContent = 'Salvar';
+            customAppName.value = app.label;
+            customAppUrl.value = app.url;
+            const currentEl = document.querySelector(`.item-container[data-app-id="${app.id}"]`);
+            customAppInDrawer.checked = currentEl ? currentEl.parentElement === drawerApps : true;
+
+            const hex = /^#[0-9a-fA-F]{6}$/.test(app.color || '') ? app.color : '#007bff';
+            customAppColor.value = hex;
+            customAppColorHex.value = hex.toUpperCase();
+            colorHexPreview.style.backgroundColor = hex;
+            appPreviewCircle.style.backgroundColor = hex;
+            colorPaletteBox.style.backgroundColor = hex;
+
+            selectedIcon = app.icon || 'fas fa-globe';
+            iconSearchInput.value = '';
+            customAppError.style.display = 'none';
+            appPreviewIcon.className = selectedIcon;
+            appPreviewLabel.textContent = app.label;
             renderIconGrid();
             customAppModal.classList.add('open');
         }
@@ -1864,7 +1856,7 @@
             customAppModal.classList.remove('open');
             editingAppId = null;
         }
-        addCustomAppBtn.addEventListener('click', () => openCustomAppModal(null));
+        addCustomAppBtn.addEventListener('click', openCustomAppModal);
         closeCustomAppModal.addEventListener('click', closeCustomModal);
         cancelCustomAppBtn.addEventListener('click', closeCustomModal);
         customAppModal.addEventListener('click', (e) => { if (e.target === customAppModal) closeCustomModal(); });
@@ -1875,7 +1867,7 @@
             const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
             let r = 0, g = 0, b = 0;
             if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
-            else if (h < 240) { g = x; b = c; } else if (h < 300) { g = x; b = c; } else { r = c; b = x; }
+            else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
             const toHex = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
             return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
         }
@@ -1915,46 +1907,25 @@
             if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             customAppError.style.display = 'none';
 
-            const shouldBeInDrawer = customAppInDrawer.checked;
             const customApps = getCustomApps();
-
             if (editingAppId) {
                 const idx = customApps.findIndex(a => a.id === editingAppId);
                 if (idx !== -1) {
-                    const updatedApp = {
-                        ...customApps[idx],
-                        label,
-                        icon: selectedIcon,
-                        color: customAppColor.value,
-                        url
-                    };
-                    customApps[idx] = updatedApp;
+                    customApps[idx] = { ...customApps[idx], label, icon: selectedIcon, color: customAppColor.value, url };
                     saveCustomApps(customApps);
-
                     const existingEl = document.querySelector(`.item-container[data-app-id="${editingAppId}"]`);
-                    const wasInDrawer = existingEl ? (existingEl.parentElement === drawerApps) : true;
-                    const savedPos = existingEl && !wasInDrawer
-                        ? { x: parseFloat(existingEl.style.left) || 20, y: parseFloat(existingEl.style.top) || 20 }
-                        : null;
-
-                    const newEl = createAppElement(updatedApp, shouldBeInDrawer ? null : (savedPos || getDefaultPosition(0)));
-                    if (existingEl) {
-                        if (wasInDrawer === shouldBeInDrawer) {
-                            existingEl.replaceWith(newEl);
-                        } else {
-                            existingEl.remove();
-                            if (shouldBeInDrawer) {
-                                drawerApps.appendChild(newEl);
-                            } else {
-                                const clamped = clampAppBounds(parseFloat(newEl.style.left) || 40, parseFloat(newEl.style.top) || 40, newEl);
-                                newEl.style.left = `${clamped.x}px`;
-                                newEl.style.top = `${clamped.y}px`;
-                                desktopApps.appendChild(newEl);
-                            }
-                        }
+                    const updatedEl = createAppElement(customApps[idx]);
+                    if (customAppInDrawer.checked) {
+                        if (existingEl) existingEl.remove();
+                        drawerApps.appendChild(updatedEl);
                     } else {
-                        if (shouldBeInDrawer) drawerApps.appendChild(newEl);
-                        else desktopApps.appendChild(newEl);
+                        const pos = existingEl && existingEl.parentElement === desktopApps
+                            ? { x: parseFloat(existingEl.style.left) || 20, y: parseFloat(existingEl.style.top) || 20 }
+                            : getDefaultPosition(desktopApps.querySelectorAll('.item-container').length);
+                        updatedEl.style.left = `${pos.x}px`;
+                        updatedEl.style.top = `${pos.y}px`;
+                        if (existingEl) existingEl.remove();
+                        desktopApps.appendChild(updatedEl);
                     }
                     saveAppLayout();
                 }
@@ -1962,23 +1933,26 @@
                 const newApp = { id: 'custom-' + Date.now(), label, icon: selectedIcon, color: customAppColor.value, className: '', url, target: '_blank' };
                 customApps.push(newApp);
                 saveCustomApps(customApps);
-                hasUnsavedChanges = true;
-                if (shouldBeInDrawer) {
-                    drawerApps.appendChild(createAppElement(newApp));
+                const newEl = createAppElement(newApp);
+                if (customAppInDrawer.checked) {
+                    drawerApps.appendChild(newEl);
                 } else {
                     const pos = getDefaultPosition(desktopApps.querySelectorAll('.item-container').length);
-                    desktopApps.appendChild(createAppElement(newApp, pos));
+                    newEl.style.left = `${pos.x}px`;
+                    newEl.style.top = `${pos.y}px`;
+                    desktopApps.appendChild(newEl);
                 }
                 saveAppLayout();
             }
+            hasUnsavedChanges = true;
             closeCustomModal();
         });
 
         window.addEventListener('beforeunload', (e) => {
             if (!hasUnsavedChanges) return;
             e.preventDefault();
-            e.returnValue = '';
-            return '';
+            e.returnValue = 'Deseja realmente sair?';
+            return e.returnValue;
         });
 
         setupDropZone(desktopApps);
@@ -1998,16 +1972,26 @@
 
         // --- Lógica do patov ---
         const PATOV_STORAGE_KEY = 'patov-installed';
+        const MAX_PATOVS = 2;
         let patovLoopTimer = null;
         let patovFrameId = null;
+        let patovDuoFrameId = null;
         let patovScaredUntil = 0;
         let patovActive = false;
+        let patovDuoActive = false;
+        let patovDuoUnlocked = false;
         let patovPos = { x: 0, y: 0, facing: 1 };
+        let patovDuoPos = { x: 0, y: 0, facing: 1 };
+        let windowGiftEl = null;
         let patovPromptTimer = null;
         let patovPromptDismissedUntil = 0;
         let patovPromptAutoHideTimer = null;
         let patovPromptExpiresAt = 0;
         let patovPromptDeclinedThisSession = false;
+
+        function getActivePatovCount() {
+            return (patovActive ? 1 : 0) + (patovDuoActive ? 1 : 0);
+        }
 
         function isPatovInstalled() {
             return localStorage.getItem(PATOV_STORAGE_KEY) === 'true';
@@ -2018,8 +2002,45 @@
             uninstallPatovBtn.style.display = isPatovInstalled() ? 'flex' : 'none';
         }
 
+        function removeWindowGift() {
+            if (windowGiftEl) {
+                windowGiftEl.remove();
+                windowGiftEl = null;
+            }
+        }
+
+        function spawnWindowGiftOnSill(giftX) {
+            removeWindowGift();
+            const gift = document.createElement('div');
+            gift.className = 'window-gift';
+            const clampedX = Math.max(84, Math.min(window.innerWidth - 128, giftX));
+            gift.style.left = `${clampedX}px`;
+            gift.title = 'Clique no presente para chamar outro patov!';
+            gift.innerHTML = `
+                <svg width="44" height="44" viewBox="0 0 64 64">
+                    <rect x="10" y="24" width="44" height="32" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                    <rect x="7" y="18" width="50" height="10" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+                    <rect x="29" y="18" width="6" height="38" fill="#facc15"/>
+                    <path d="M32 18 C24 8, 14 10, 18 18 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+                    <path d="M32 18 C40 8, 50 10, 46 18 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+                </svg>
+            `;
+            gift.addEventListener('click', () => {
+                const giftRect = gift.getBoundingClientRect();
+                const x = giftRect.left;
+                removeWindowGift();
+                patovDuoUnlocked = true;
+                spawnDuoPatovFromGift(x);
+            });
+            document.body.appendChild(gift);
+            windowGiftEl = gift;
+        }
+
         function stopPatovBehavior() {
             patovActive = false;
+            patovDuoActive = false;
+            patovDuoUnlocked = false;
+            removeWindowGift();
             if (patovLoopTimer) {
                 clearTimeout(patovLoopTimer);
                 patovLoopTimer = null;
@@ -2028,9 +2049,17 @@
                 cancelAnimationFrame(patovFrameId);
                 patovFrameId = null;
             }
+            if (patovDuoFrameId) {
+                cancelAnimationFrame(patovDuoFrameId);
+                patovDuoFrameId = null;
+            }
             if (patovEl) {
                 patovEl.style.display = 'none';
                 patovEl.style.transform = '';
+            }
+            if (patovDuoEl) {
+                patovDuoEl.style.display = 'none';
+                patovDuoEl.style.transform = '';
             }
         }
 
@@ -2048,12 +2077,13 @@
             saveAppLayout();
         }
 
-        function moveElementSmoothly(el, fromX, fromY, toX, toY, duration, onTick, onDone, shouldContinue = null) {
+        function moveElementSmoothly(el, fromX, fromY, toX, toY, duration, onTick, onDone, shouldContinue = null, slot = 'main') {
             const start = performance.now();
             const step = (now) => {
                 const canContinue = typeof shouldContinue === 'function' ? shouldContinue() : (patovActive && isPatovInstalled());
                 if (!canContinue) {
-                    patovFrameId = null;
+                    if (slot === 'duo') patovDuoFrameId = null;
+                    else patovFrameId = null;
                     return;
                 }
                 const t = Math.min(1, (now - start) / duration);
@@ -2062,13 +2092,195 @@
                 const y = fromY + (toY - fromY) * ease;
                 if (onTick) onTick(x, y, t);
                 if (t < 1) {
-                    patovFrameId = requestAnimationFrame(step);
+                    const nextFrame = requestAnimationFrame(step);
+                    if (slot === 'duo') patovDuoFrameId = nextFrame;
+                    else patovFrameId = nextFrame;
                 } else {
-                    patovFrameId = null;
+                    if (slot === 'duo') patovDuoFrameId = null;
+                    else patovFrameId = null;
                     if (onDone) onDone();
                 }
             };
-            patovFrameId = requestAnimationFrame(step);
+            const initialFrame = requestAnimationFrame(step);
+            if (slot === 'duo') patovDuoFrameId = initialFrame;
+            else patovFrameId = initialFrame;
+        }
+
+        function getOffscreenSpawnPoint(nearRect = null, preferOpposite = false) {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const margin = 150;
+            const sides = ['left', 'right', 'top', 'bottom'];
+            let chosenSide = sides[Math.floor(Math.random() * sides.length)];
+
+            if (nearRect) {
+                const centerX = nearRect.left + nearRect.width / 2;
+                const centerY = nearRect.top + nearRect.height / 2;
+                if (preferOpposite) {
+                    if (Math.abs(centerX - w / 2) >= Math.abs(centerY - h / 2)) {
+                        chosenSide = centerX < w / 2 ? 'right' : 'left';
+                    } else {
+                        chosenSide = centerY < h / 2 ? 'bottom' : 'top';
+                    }
+                } else {
+                    chosenSide = centerX < w / 2 ? 'left' : 'right';
+                }
+            }
+
+            if (chosenSide === 'left') {
+                return { x: -margin, y: Math.max(40, Math.min(h - 110, (nearRect ? nearRect.top : Math.random() * h))) };
+            }
+            if (chosenSide === 'right') {
+                return { x: w + margin, y: Math.max(40, Math.min(h - 110, (nearRect ? nearRect.top : Math.random() * h))) };
+            }
+            if (chosenSide === 'top') {
+                return { x: Math.max(40, Math.min(w - 130, (nearRect ? nearRect.left : Math.random() * w))), y: -margin };
+            }
+            return { x: Math.max(40, Math.min(w - 130, (nearRect ? nearRect.left : Math.random() * w))), y: h + margin };
+        }
+
+        function spawnDuoPatovFromGift(giftX) {
+            if (!patovDuoEl || patovDuoActive || getActivePatovCount() >= MAX_PATOVS) return;
+            patovDuoActive = true;
+            const sillY = window.innerHeight - 96;
+            const fromLeft = giftX < window.innerWidth / 2;
+            const entryStartX = fromLeft ? -150 : window.innerWidth + 150;
+            const entryStartY = Math.max(60, Math.min(sillY - 30, sillY - (40 + Math.random() * 90)));
+            const hopX = Math.max(80, Math.min(window.innerWidth - 180, giftX + (fromLeft ? 90 : -90)));
+            const hopY = Math.max(80, sillY - 120);
+
+            patovDuoPos = { x: entryStartX, y: entryStartY, facing: giftX >= entryStartX ? 1 : -1 };
+            patovDuoEl.style.transform = `translate3d(${entryStartX}px, ${entryStartY}px, 0) scaleX(${patovDuoPos.facing})`;
+            patovDuoEl.style.display = 'block';
+
+            moveElementSmoothly(
+                patovDuoEl,
+                entryStartX,
+                entryStartY,
+                giftX,
+                sillY,
+                950,
+                (x, y) => {
+                    const facing = giftX >= x ? 1 : -1;
+                    patovDuoPos = { x, y, facing };
+                    patovDuoEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                },
+                () => {
+                    moveElementSmoothly(
+                        patovDuoEl,
+                        giftX,
+                        sillY,
+                        hopX,
+                        hopY,
+                        900,
+                        (x, y, t) => {
+                            const arc = Math.sin(t * Math.PI) * 28;
+                            const facing = hopX >= x ? 1 : -1;
+                            patovDuoPos = { x, y: y - arc, facing };
+                            patovDuoEl.style.transform = `translate3d(${x}px, ${y - arc}px, 0) scaleX(${facing})`;
+                        },
+                        () => {
+                            patovDuoActive = false;
+                        },
+                        () => isPatovInstalled(),
+                        'duo'
+                    );
+                },
+                () => isPatovInstalled(),
+                'duo'
+            );
+        }
+
+        function runDuoPartnerCycle(primaryTargetApp, primaryDestPos) {
+            if (!patovDuoUnlocked || !patovDuoEl || !isPatovInstalled() || patovDuoActive || getActivePatovCount() >= MAX_PATOVS) return;
+            const allAppEls = Array.from(document.querySelectorAll('.item-container')).filter(el => el !== primaryTargetApp);
+            const targetApp = allAppEls.length ? allAppEls[Math.floor(Math.random() * allAppEls.length)] : primaryTargetApp;
+            ensureAppOnDesktop(targetApp);
+
+            const appRect = targetApp.getBoundingClientRect();
+            const zoneRect = desktopApps.getBoundingClientRect();
+            const appStartX = parseFloat(targetApp.style.left) || (appRect.left - zoneRect.left);
+            const appStartY = parseFloat(targetApp.style.top) || (appRect.top - zoneRect.top);
+
+            const destPos = primaryDestPos
+                ? clampAppBounds(primaryDestPos.x + 115, primaryDestPos.y, targetApp)
+                : clampAppBounds(20 + Math.random() * Math.max(40, (zoneRect.width || window.innerWidth) - 160), 20 + Math.random() * Math.max(40, (zoneRect.height || window.innerHeight) - 180), targetApp);
+
+            const spawn = getOffscreenSpawnPoint(appRect, true);
+            const startX = spawn.x;
+            const startY = spawn.y;
+            const beakX = appRect.left - 58;
+            const beakY = appRect.top - 4;
+
+            patovDuoActive = true;
+            patovDuoPos = { x: startX, y: startY, facing: beakX >= startX ? 1 : -1 };
+            patovDuoEl.style.transform = `translate3d(${startX}px, ${startY}px, 0) scaleX(${patovDuoPos.facing})`;
+            patovDuoEl.style.display = 'block';
+
+            moveElementSmoothly(
+                patovDuoEl,
+                startX,
+                startY,
+                beakX,
+                beakY,
+                1450,
+                (x, y) => {
+                    const facing = beakX >= x ? 1 : -1;
+                    patovDuoPos = { x, y, facing };
+                    patovDuoEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                },
+                () => {
+                    const dx = destPos.x - appStartX;
+                    const dy = destPos.y - appStartY;
+                    const dropX = beakX + dx;
+                    const dropY = beakY + dy;
+                    moveElementSmoothly(
+                        patovDuoEl,
+                        beakX,
+                        beakY,
+                        dropX,
+                        dropY,
+                        2100,
+                        (x, y) => {
+                            const facing = dx >= 0 ? 1 : -1;
+                            patovDuoPos = { x, y, facing };
+                            patovDuoEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                            targetApp.style.left = `${appStartX + dx * ((x - beakX) / (dx || 1))}px`;
+                            targetApp.style.top = `${appStartY + dy * ((y - beakY) / (dy || 1))}px`;
+                        },
+                        () => {
+                            targetApp.style.left = `${destPos.x}px`;
+                            targetApp.style.top = `${destPos.y}px`;
+                            saveAppLayout();
+                            const exitX = dropX < window.innerWidth / 2 ? -140 : window.innerWidth + 140;
+                            const exitY = Math.max(20, Math.min(window.innerHeight - 100, dropY));
+                            moveElementSmoothly(
+                                patovDuoEl,
+                                dropX,
+                                dropY,
+                                exitX,
+                                exitY,
+                                1400,
+                                (x, y) => {
+                                    const facing = exitX >= x ? 1 : -1;
+                                    patovDuoPos = { x, y, facing };
+                                    patovDuoEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                                },
+                                () => {
+                                    patovDuoActive = false;
+                                    patovDuoEl.style.display = 'none';
+                                },
+                                () => isPatovInstalled(),
+                                'duo'
+                            );
+                        },
+                        () => isPatovInstalled(),
+                        'duo'
+                    );
+                },
+                () => isPatovInstalled(),
+                'duo'
+            );
         }
 
         function runPatovCycle() {
@@ -2098,16 +2310,22 @@
                 targetApp
             );
 
-            const duckStartX = Math.max(0, Math.min(window.innerWidth - 90, appRect.left + (Math.random() > 0.5 ? -160 : 160)));
-            const duckStartY = Math.max(0, Math.min(window.innerHeight - 80, appRect.top));
+            const spawn = getOffscreenSpawnPoint(appRect, false);
+            const duckStartX = spawn.x;
+            const duckStartY = spawn.y;
             const beakTargetX = appRect.left - 58;
             const beakTargetY = appRect.top - 4;
+            const bringsGift = isDecember() && !windowGiftEl && !patovDuoUnlocked && Math.random() < 0.14;
 
             patovActive = true;
             patovPos = { x: duckStartX, y: duckStartY, facing: beakTargetX >= duckStartX ? 1 : -1 };
+            patovEl.style.transform = `translate3d(${duckStartX}px, ${duckStartY}px, 0) scaleX(${patovPos.facing})`;
             patovEl.style.display = 'block';
 
-            // 1. Pato anda até o aplicativo
+            if (patovDuoUnlocked && !patovDuoActive) {
+                runDuoPartnerCycle(targetApp, destPos);
+            }
+
             moveElementSmoothly(
                 patovEl,
                 duckStartX,
@@ -2121,7 +2339,6 @@
                     patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
                 },
                 () => {
-                    // 2. Pato segura com o bico e arrasta para outro lugar
                     const dx = destPos.x - appStartX;
                     const dy = destPos.y - appStartY;
                     const dropX = beakTargetX + dx;
@@ -2145,28 +2362,53 @@
                             targetApp.style.top = `${destPos.y}px`;
                             saveAppLayout();
 
-                            // 3. Ao terminar de arrastar, volta andando até sair da tela
-                            const exitLeft = dropX < window.innerWidth / 2;
-                            const exitX = exitLeft ? -140 : window.innerWidth + 140;
-                            const exitY = Math.max(20, Math.min(window.innerHeight - 100, dropY + (Math.random() - 0.5) * 90));
-                            moveElementSmoothly(
-                                patovEl,
-                                dropX,
-                                dropY,
-                                exitX,
-                                exitY,
-                                1500,
-                                (x, y) => {
-                                    const facing = exitX >= x ? 1 : -1;
-                                    patovPos = { x, y, facing };
-                                    patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
-                                },
-                                () => {
-                                    patovActive = false;
-                                    patovEl.style.display = 'none';
-                                    patovLoopTimer = setTimeout(runPatovCycle, 4500 + Math.random() * 5500);
-                                }
-                            );
+                            const giftDropX = Math.max(88, Math.min(window.innerWidth - 132, dropX));
+                            const sillY = window.innerHeight - 96;
+                            const finishCycle = () => {
+                                const exitLeft = dropX < window.innerWidth / 2;
+                                const exitX = exitLeft ? -140 : window.innerWidth + 140;
+                                const exitY = Math.max(20, Math.min(window.innerHeight - 100, dropY + (Math.random() - 0.5) * 90));
+                                moveElementSmoothly(
+                                    patovEl,
+                                    dropX,
+                                    dropY,
+                                    exitX,
+                                    exitY,
+                                    1500,
+                                    (x, y) => {
+                                        const facing = exitX >= x ? 1 : -1;
+                                        patovPos = { x, y, facing };
+                                        patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                                    },
+                                    () => {
+                                        patovActive = false;
+                                        patovEl.style.display = 'none';
+                                        patovLoopTimer = setTimeout(runPatovCycle, 4500 + Math.random() * 5500);
+                                    }
+                                );
+                            };
+
+                            if (bringsGift) {
+                                moveElementSmoothly(
+                                    patovEl,
+                                    dropX,
+                                    dropY,
+                                    giftDropX,
+                                    sillY,
+                                    1200,
+                                    (x, y) => {
+                                        const facing = giftDropX >= x ? 1 : -1;
+                                        patovPos = { x, y, facing };
+                                        patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                                    },
+                                    () => {
+                                        spawnWindowGiftOnSill(giftDropX);
+                                        finishCycle();
+                                    }
+                                );
+                            } else {
+                                finishCycle();
+                            }
                         }
                     );
                 }
@@ -2218,6 +2460,38 @@
                     patovLoopTimer = setTimeout(runPatovCycle, 9000);
                 },
                 () => isPatovInstalled()
+            );
+        });
+
+        patovDuoEl.addEventListener('click', () => {
+            if (!isPatovInstalled() || !patovDuoActive) return;
+            if (patovDuoFrameId) {
+                cancelAnimationFrame(patovDuoFrameId);
+                patovDuoFrameId = null;
+            }
+            const startX = patovDuoPos.x || 0;
+            const startY = patovDuoPos.y || 0;
+            const endX = startX < window.innerWidth / 2 ? -160 : window.innerWidth + 160;
+            const endY = Math.max(10, startY - 40);
+            const facing = endX >= startX ? 1 : -1;
+
+            moveElementSmoothly(
+                patovDuoEl,
+                startX,
+                startY,
+                endX,
+                endY,
+                750,
+                (x, y, t) => {
+                    const jumpArc = Math.sin(t * Math.PI) * 34;
+                    patovDuoEl.style.transform = `translate3d(${x}px, ${y - jumpArc}px, 0) scaleX(${facing}) rotate(${Math.sin(t * Math.PI * 2) * 14}deg)`;
+                },
+                () => {
+                    patovDuoActive = false;
+                    patovDuoEl.style.display = 'none';
+                },
+                () => isPatovInstalled(),
+                'duo'
             );
         });
 
