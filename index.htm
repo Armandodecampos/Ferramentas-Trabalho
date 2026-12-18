@@ -1318,13 +1318,84 @@
         }
 
         function setupDropZone(zone) {
-            zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
-            zone.addEventListener('dragleave', (e) => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('drag-over'); });
+            const getDrawerInsertReference = (clientX, clientY, draggedEl) => {
+                const items = Array.from(drawerApps.querySelectorAll('.item-container'))
+                    .filter(el => el !== draggedEl);
+                if (!items.length) return null;
+
+                // Agrupa os itens por linha para comparar posição horizontal entre vizinhos
+                const rows = [];
+                items.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const centerY = rect.top + rect.height / 2;
+                    const row = rows.find(r => Math.abs(r.centerY - centerY) <= rect.height * 0.65);
+                    if (row) {
+                        row.items.push({ el, rect });
+                    } else {
+                        rows.push({ centerY, items: [{ el, rect }] });
+                    }
+                });
+
+                rows.sort((a, b) => a.centerY - b.centerY);
+                let targetRow = rows[rows.length - 1];
+                for (const row of rows) {
+                    if (clientY <= row.centerY + row.items[0].rect.height * 0.55) {
+                        targetRow = row;
+                        break;
+                    }
+                }
+
+                targetRow.items.sort((a, b) => a.rect.left - b.rect.left);
+                for (const entry of targetRow.items) {
+                    const midpointX = entry.rect.left + entry.rect.width / 2;
+                    if (clientX < midpointX) {
+                        return entry.el;
+                    }
+                }
+
+                const lastInRow = targetRow.items[targetRow.items.length - 1].el;
+                return lastInRow.nextSibling;
+            };
+
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('drag-over');
+
+                // Na janela de aplicativos, reposiciona ao vivo para empurrar os itens seguintes
+                if (zone === drawerApps && draggedAppId) {
+                    const draggedEl = drawerApps.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
+                    if (!draggedEl) return;
+
+                    const targetItem = e.target.closest('.item-container');
+                    drawerApps.querySelectorAll('.drag-target').forEach(el => {
+                        if (el !== targetItem) el.classList.remove('drag-target');
+                    });
+                    if (targetItem && targetItem !== draggedEl) {
+                        targetItem.classList.add('drag-target');
+                    }
+
+                    const referenceNode = getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
+                    if (referenceNode !== draggedEl) {
+                        drawerApps.insertBefore(draggedEl, referenceNode);
+                    }
+                }
+            });
+
+            zone.addEventListener('dragleave', (e) => {
+                if (!zone.contains(e.relatedTarget)) {
+                    zone.classList.remove('drag-over');
+                    zone.querySelectorAll('.drag-target').forEach(el => el.classList.remove('drag-target'));
+                }
+            });
+
             zone.addEventListener('drop', (e) => {
                 e.preventDefault();
                 zone.classList.remove('drag-over');
+                zone.querySelectorAll('.drag-target').forEach(el => el.classList.remove('drag-target'));
+
                 const draggedEl = document.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
                 if (!draggedEl) return;
+
                 if (zone === desktopApps) {
                     const zoneRect = desktopApps.getBoundingClientRect();
                     const clamped = clampAppBounds(e.clientX - zoneRect.left - dragOffset.x, e.clientY - zoneRect.top - dragOffset.y, draggedEl);
@@ -1334,7 +1405,10 @@
                 } else {
                     draggedEl.style.left = '';
                     draggedEl.style.top = '';
-                    drawerApps.appendChild(draggedEl);
+                    const referenceNode = getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
+                    if (referenceNode !== draggedEl) {
+                        drawerApps.insertBefore(draggedEl, referenceNode);
+                    }
                 }
                 saveAppLayout();
             });
@@ -1523,6 +1597,7 @@
         let patovPromptDismissedUntil = 0;
         let patovPromptAutoHideTimer = null;
         let patovPromptExpiresAt = 0;
+        let patovPromptShownThisSession = false;
 
         function isPatovInstalled() {
             return localStorage.getItem(PATOV_STORAGE_KEY) === 'true';
@@ -1738,7 +1813,8 @@
         });
 
         function showPatovPrompt() {
-            if (isPatovInstalled() || Date.now() < patovPromptDismissedUntil) return;
+            if (isPatovInstalled() || patovPromptShownThisSession || Date.now() < patovPromptDismissedUntil) return;
+            patovPromptShownThisSession = true;
             patovPromptToast.classList.add('open');
 
             // Reinicia o prazo de 30 segundos a cada exibição para fechar sozinha
@@ -1763,10 +1839,13 @@
         }
 
         function schedulePatovPrompt() {
-            if (patovPromptTimer) clearTimeout(patovPromptTimer);
+            if (patovPromptTimer) {
+                clearTimeout(patovPromptTimer);
+                patovPromptTimer = null;
+            }
+            if (isPatovInstalled() || patovPromptShownThisSession) return;
             patovPromptTimer = setTimeout(() => {
-                if (!isPatovInstalled()) showPatovPrompt();
-                schedulePatovPrompt();
+                showPatovPrompt();
             }, 25000 + Math.random() * 35000);
         }
 
@@ -2093,13 +2172,21 @@
 
         function spawnSnowFlurry() {
             if (!isDecember()) return;
-            const count = 4 + Math.floor(Math.random() * 5);
-            for (let i = 0; i < count; i++) setTimeout(createSnowflake, i * 450);
+            const count = 8 + Math.floor(Math.random() * 10);
+            for (let i = 0; i < count; i++) setTimeout(createSnowflake, i * 225);
         }
+
+        let snowfallInterval = null;
 
         function scheduleSnowfall() {
             if (!isDecember()) return;
-            setTimeout(() => { spawnSnowFlurry(); scheduleSnowfall(); }, 8000 + Math.random() * 12000);
+            if (snowfallInterval) clearInterval(snowfallInterval);
+            // Cria flocos em intervalos regulares e contínuos (mantendo o dobro da densidade)
+            snowfallInterval = setInterval(() => {
+                if (!isDecember()) return;
+                createSnowflake();
+                createSnowflake();
+            }, 350);
         }
 
         function triggerSeasonalEvent() {
@@ -2120,7 +2207,6 @@
             updatePatovSettingsVisibility();
             hasUnsavedChanges = false;
             scheduleSpontaneousAppearance();
-            schedulePatovPrompt();
             if (isPatovInstalled()) startPatovLoop();
             else setTimeout(showPatovPrompt, 12000);
 
