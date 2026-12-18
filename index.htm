@@ -1318,53 +1318,113 @@
         }
 
         function setupDropZone(zone) {
-            const getDrawerInsertReference = (clientX, clientY, draggedEl) => {
+            let lastDrawerReorderAt = 0;
+            let lastDrawerRefId = null;
+            let activeDragSessionId = null;
+            let lockedDrawerBeforeId = null;
+            let lockedDragPointer = null;
+            let drawerSnapshot = null;
+
+            const captureDrawerSnapshot = (draggedEl) => {
                 const items = Array.from(drawerApps.querySelectorAll('.item-container'))
                     .filter(el => el !== draggedEl);
-                if (!items.length) return null;
+                if (!items.length) {
+                    drawerSnapshot = { rows: [], orderedIds: [] };
+                    return;
+                }
 
-                // Agrupa os itens por linha para comparar posição horizontal entre vizinhos
+                const entries = items.map(el => ({
+                    id: el.dataset.appId,
+                    el,
+                    rect: el.getBoundingClientRect()
+                }));
+
                 const rows = [];
-                items.forEach(el => {
-                    const rect = el.getBoundingClientRect();
-                    const centerY = rect.top + rect.height / 2;
-                    const row = rows.find(r => Math.abs(r.centerY - centerY) <= rect.height * 0.65);
+                entries.forEach(entry => {
+                    const centerY = entry.rect.top + entry.rect.height / 2;
+                    const row = rows.find(r => Math.abs(r.centerY - centerY) <= entry.rect.height * 0.65);
                     if (row) {
-                        row.items.push({ el, rect });
+                        row.items.push(entry);
                     } else {
-                        rows.push({ centerY, items: [{ el, rect }] });
+                        rows.push({ centerY, items: [entry] });
                     }
                 });
 
                 rows.sort((a, b) => a.centerY - b.centerY);
+                const orderedIds = [];
+                rows.forEach(row => {
+                    row.items.sort((a, b) => a.rect.left - b.rect.left);
+                    row.items.forEach(entry => orderedIds.push(entry.id));
+                });
+
+                drawerSnapshot = { rows, orderedIds };
+            };
+
+            const getDrawerInsertReference = (clientX, clientY, draggedEl) => {
+                if (!drawerSnapshot || !drawerSnapshot.rows.length) return null;
+
+                const { rows, orderedIds } = drawerSnapshot;
                 let targetRow = rows[rows.length - 1];
                 for (const row of rows) {
-                    if (clientY <= row.centerY + row.items[0].rect.height * 0.55) {
+                    const rowHeight = row.items[0].rect.height;
+                    if (clientY <= row.centerY + rowHeight * 0.55) {
                         targetRow = row;
                         break;
                     }
                 }
 
-                targetRow.items.sort((a, b) => a.rect.left - b.rect.left);
+                // Zona morta ampla para evitar troca quando o cursor se mexe levemente sobre o mesmo item
+                const deadzone = 34;
+                let chosenId = null;
+
                 for (const entry of targetRow.items) {
                     const midpointX = entry.rect.left + entry.rect.width / 2;
-                    if (clientX < midpointX) {
-                        return entry.el;
+                    const threshold = lastDrawerRefId === entry.id ? midpointX + deadzone : midpointX - deadzone;
+                    if (clientX < threshold) {
+                        chosenId = entry.id;
+                        break;
                     }
                 }
 
-                const lastInRow = targetRow.items[targetRow.items.length - 1].el;
-                return lastInRow.nextSibling;
+                if (!chosenId) {
+                    const lastInRow = targetRow.items[targetRow.items.length - 1];
+                    const rowIdx = rows.indexOf(targetRow);
+                    if (rowIdx < rows.length - 1) {
+                        chosenId = rows[rowIdx + 1].items[0].id;
+                    } else {
+                        const lastRect = lastInRow.rect;
+                        if (clientX >= lastRect.left - deadzone) {
+                            return null;
+                        }
+                        chosenId = lastInRow.id;
+                    }
+                }
+
+                const idx = orderedIds.indexOf(chosenId);
+                if (idx === -1) return null;
+                return drawerApps.querySelector(`.item-container[data-app-id="${chosenId}"]`);
+            };
+
+            const resolveDrawerBeforeNode = (beforeId) => {
+                if (!beforeId || beforeId === '__END__') return null;
+                return drawerApps.querySelector(`.item-container[data-app-id="${beforeId}"]`);
             };
 
             zone.addEventListener('dragover', (e) => {
                 e.preventDefault();
                 zone.classList.add('drag-over');
 
-                // Na janela de aplicativos, reposiciona ao vivo para empurrar os itens seguintes
+                // Na gaveta, avaliamos o alvo contra o snapshot fixo do início do arraste e só movemos no drop
                 if (zone === drawerApps && draggedAppId) {
                     const draggedEl = drawerApps.querySelector(`.item-container[data-app-id="${draggedAppId}"]`);
                     if (!draggedEl) return;
+
+                    if (activeDragSessionId !== draggedAppId) {
+                        activeDragSessionId = draggedAppId;
+                        captureDrawerSnapshot(draggedEl);
+                        lockedDrawerBeforeId = draggedEl.nextSibling ? draggedEl.nextSibling.dataset.appId : '__END__';
+                        lockedDragPointer = { x: e.clientX, y: e.clientY };
+                    }
 
                     const targetItem = e.target.closest('.item-container');
                     drawerApps.querySelectorAll('.drag-target').forEach(el => {
@@ -1374,9 +1434,19 @@
                         targetItem.classList.add('drag-target');
                     }
 
-                    const referenceNode = getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
-                    if (referenceNode !== draggedEl) {
-                        drawerApps.insertBefore(draggedEl, referenceNode);
+                    const pointerMovedEnough = !lockedDragPointer ||
+                        Math.hypot(e.clientX - lockedDragPointer.x, e.clientY - lockedDragPointer.y) >= 28;
+                    const now = performance.now();
+
+                    if (pointerMovedEnough && now - lastDrawerReorderAt >= 240) {
+                        const referenceNode = getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
+                        const nextRefId = referenceNode ? referenceNode.dataset.appId : '__END__';
+                        if (nextRefId !== lockedDrawerBeforeId) {
+                            lockedDrawerBeforeId = nextRefId;
+                            lastDrawerRefId = nextRefId;
+                            lastDrawerReorderAt = now;
+                            lockedDragPointer = { x: e.clientX, y: e.clientY };
+                        }
                     }
                 }
             });
@@ -1385,6 +1455,11 @@
                 if (!zone.contains(e.relatedTarget)) {
                     zone.classList.remove('drag-over');
                     zone.querySelectorAll('.drag-target').forEach(el => el.classList.remove('drag-target'));
+                    lastDrawerRefId = null;
+                    activeDragSessionId = null;
+                    lockedDrawerBeforeId = null;
+                    lockedDragPointer = null;
+                    drawerSnapshot = null;
                 }
             });
 
@@ -1405,11 +1480,20 @@
                 } else {
                     draggedEl.style.left = '';
                     draggedEl.style.top = '';
-                    const referenceNode = getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
-                    if (referenceNode !== draggedEl) {
+                    const referenceNode = lockedDrawerBeforeId
+                        ? resolveDrawerBeforeNode(lockedDrawerBeforeId)
+                        : getDrawerInsertReference(e.clientX, e.clientY, draggedEl);
+                    if (referenceNode !== draggedEl && draggedEl.nextSibling !== referenceNode) {
                         drawerApps.insertBefore(draggedEl, referenceNode);
                     }
                 }
+
+                lastDrawerRefId = null;
+                lastDrawerReorderAt = 0;
+                activeDragSessionId = null;
+                lockedDrawerBeforeId = null;
+                lockedDragPointer = null;
+                drawerSnapshot = null;
                 saveAppLayout();
             });
         }
@@ -1597,7 +1681,7 @@
         let patovPromptDismissedUntil = 0;
         let patovPromptAutoHideTimer = null;
         let patovPromptExpiresAt = 0;
-        let patovPromptShownThisSession = false;
+        let patovPromptDeclinedThisSession = false;
 
         function isPatovInstalled() {
             return localStorage.getItem(PATOV_STORAGE_KEY) === 'true';
@@ -1813,8 +1897,7 @@
         });
 
         function showPatovPrompt() {
-            if (isPatovInstalled() || patovPromptShownThisSession || Date.now() < patovPromptDismissedUntil) return;
-            patovPromptShownThisSession = true;
+            if (isPatovInstalled() || patovPromptDeclinedThisSession || Date.now() < patovPromptDismissedUntil) return;
             patovPromptToast.classList.add('open');
 
             // Reinicia o prazo de 30 segundos a cada exibição para fechar sozinha
@@ -1836,6 +1919,7 @@
             patovPromptExpiresAt = 0;
             patovPromptToast.classList.remove('open');
             patovPromptDismissedUntil = Date.now() + 45000;
+            schedulePatovPrompt();
         }
 
         function schedulePatovPrompt() {
@@ -1843,19 +1927,28 @@
                 clearTimeout(patovPromptTimer);
                 patovPromptTimer = null;
             }
-            if (isPatovInstalled() || patovPromptShownThisSession) return;
+            if (isPatovInstalled() || patovPromptDeclinedThisSession) return;
             patovPromptTimer = setTimeout(() => {
                 showPatovPrompt();
-            }, 25000 + Math.random() * 35000);
+            }, 60000);
         }
 
         patovInstallBtn.addEventListener('click', () => {
             if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
+            if (patovPromptTimer) clearTimeout(patovPromptTimer);
             localStorage.setItem(PATOV_STORAGE_KEY, 'true');
             hasUnsavedChanges = true;
             patovPromptToast.classList.remove('open');
             updatePatovSettingsVisibility();
             startPatovLoop();
+        });
+
+        patovDeclineBtn.addEventListener('click', () => {
+            if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
+            if (patovPromptTimer) clearTimeout(patovPromptTimer);
+            patovPromptExpiresAt = 0;
+            patovPromptDeclinedThisSession = true;
+            patovPromptToast.classList.remove('open');
         });
 
         patovDeclineBtn.addEventListener('click', () => {
@@ -2208,7 +2301,7 @@
             hasUnsavedChanges = false;
             scheduleSpontaneousAppearance();
             if (isPatovInstalled()) startPatovLoop();
-            else setTimeout(showPatovPrompt, 12000);
+            else schedulePatovPrompt();
 
             // Checagem de segurança caso o navegador atrase timeouts em segundo plano
             setInterval(() => {
