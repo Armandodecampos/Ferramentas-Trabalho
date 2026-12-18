@@ -31,6 +31,15 @@
             --postit-bg: #e6db8e;
         }
 
+        body.pitch-dark-mode {
+            --bg-color: #212121;
+            --text-color: #e5e7eb;
+            --button-shadow: rgba(0, 0, 0, 0.85);
+            --mode-btn-bg: #111827;
+            --mode-btn-color: #f9fafb;
+            --postit-bg: #cfc372;
+        }
+
         body {
             display: flex;
             justify-content: flex-start;
@@ -105,7 +114,14 @@
             border-color: rgba(255, 255, 255, 0.14);
         }
 
-        .settings-menu.open { display: flex; }
+        body.pitch-dark-mode .settings-menu {
+            background: rgba(10, 10, 10, 0.98);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .settings-menu.open {
+            display: flex;
+        }
 
         .settings-item {
             display: flex;
@@ -158,6 +174,30 @@
             color: #fca5a5;
         }
 
+        .settings-color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+
+        .settings-color-row input[type="color"] {
+            width: 34px;
+            height: 26px;
+            padding: 0;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         /* --- Janela Pequena: Instalar patov --- */
         .patov-prompt-toast {
             position: fixed;
@@ -181,6 +221,11 @@
         body.dark-mode .patov-prompt-toast {
             background: rgba(30, 41, 59, 0.97);
             border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        body.pitch-dark-mode .patov-prompt-toast {
+            background: rgba(10, 10, 10, 0.98);
+            border-color: rgba(255, 255, 255, 0.12);
         }
 
         .patov-prompt-toast.open {
@@ -231,7 +276,7 @@
             top: 0;
             width: 78px;
             height: 62px;
-            z-index: 9007;
+            z-index: 99999;
             display: none;
             cursor: pointer;
             user-select: none;
@@ -329,6 +374,11 @@
         }
 
         .post-it .close-btn:hover { color: #cc0000; }
+
+        .post-it.patov-note {
+            z-index: 99990;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(250, 204, 21, 0.65);
+        }
 
         .container-botoes {
             position: relative;
@@ -430,7 +480,10 @@
             border-color: rgba(255, 255, 255, 0.14);
         }
 
-        .app-context-menu.open { display: flex; }
+        body.pitch-dark-mode .app-context-menu {
+            background: rgba(10, 10, 10, 0.99);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
 
         .app-context-item {
             display: flex;
@@ -498,6 +551,11 @@
             border-color: rgba(255, 255, 255, 0.12);
         }
 
+        body.pitch-dark-mode .apps-drawer {
+            background: rgba(8, 8, 8, 0.96);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
         .apps-drawer.open { display: flex; }
 
         .apps-drawer-header {
@@ -556,6 +614,7 @@
         }
 
         body.dark-mode .app-modal { background: #1e293b; color: #f1f5f9; }
+        body.pitch-dark-mode .app-modal { background: #09090b; color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.12); }
 
         .app-modal-header {
             display: flex;
@@ -860,6 +919,10 @@
             text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
         }
 
+        body.pitch-dark-mode .snowflake {
+            display: none !important;
+        }
+
         #starfield {
             position: fixed;
             inset: 0;
@@ -871,6 +934,7 @@
         }
 
         body.dark-mode #starfield { opacity: 1; }
+        body.pitch-dark-mode #starfield { opacity: 0; display: none; }
 
         .star {
             position: absolute;
@@ -905,6 +969,7 @@
         }
 
         body.dark-mode #cloudfield { opacity: 0; }
+        body.pitch-dark-mode #cloudfield { opacity: 0; display: none; }
 
         .cloud {
             position: absolute;
@@ -954,7 +1019,7 @@
 
     <div class="top-controls">
         <button class="action-btn" id="addNoteBtn" title="Adicionar Nota"><i class="fas fa-sticky-note"></i></button>
-        <button class="action-btn" id="themeToggle" title="Alternar Modo Dia/Noite"><i class="fas fa-moon"></i></button>
+        <button class="action-btn" id="themeToggle" title="Alternar Modo Dia/Noite/Neutro"><i class="fas fa-moon"></i></button>
         <div class="settings-wrapper">
             <button class="action-btn" id="settingsBtn" title="Configurações"><i class="fas fa-cog"></i></button>
             <div class="settings-menu" id="settingsMenu">
@@ -964,6 +1029,12 @@
                 <button class="settings-item" id="importPrefsBtn" type="button">
                     <i class="fas fa-file-import"></i><span>Carregar Preferências</span>
                 </button>
+                <label class="settings-color-row" for="pitchDarkColorInput" title="Cor de fundo do Modo Neutro">
+                    <span style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-palette"></i><span>Cor Modo Neutro</span>
+                    </span>
+                    <input type="color" id="pitchDarkColorInput" value="#212121">
+                </label>
                 <button class="settings-item danger" id="uninstallPatovBtn" type="button" style="display: none;">
                     <i class="fas fa-trash-alt"></i><span>Desinstalar patov</span>
                 </button>
@@ -985,15 +1056,16 @@
     <!-- Pato patov -->
     <div id="patov-container" class="patov-container" title="Clique para espantar o patov">
         <div class="patov-body-anim">
-            <svg width="78" height="62" viewBox="0 0 120 96">
-                <path d="M46 74 L42 88 L33 90 M68 74 L72 88 L81 90" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <path d="M22 52 L8 42 L18 60 Z" fill="#eab308"/>
-                <ellipse cx="56" cy="56" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
-                <path d="M38 54 Q56 44 72 58 Q56 68 38 54 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-                <circle cx="84" cy="34" r="17" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
-                <circle cx="90" cy="30" r="3.2" fill="#0f172a"/>
-                <circle cx="91.2" cy="28.8" r="1.1" fill="#ffffff"/>
-                <path d="M99 33 L117 36 L99 42 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+            <svg width="78" height="62" viewBox="0 0 132 96">
+                <path d="M46 74 L40 89 L30 91 M72 74 L78 89 L88 91" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M26 52 L5 36 L14 48 L4 56 L24 64 Z" fill="#eab308" stroke="#ca8a04" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M20 56 C22 36, 56 34, 86 42 C96 45, 100 58, 92 68 C78 78, 36 78, 20 56 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <path d="M36 55 C52 44, 72 47, 82 59 C68 69, 46 69, 36 55 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+                <path d="M74 44 C78 28, 84 20, 95 22 C106 24, 108 36, 101 47 C95 54, 82 52, 74 44 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <ellipse cx="97" cy="31" rx="3.4" ry="3.8" fill="#0f172a"/>
+                <circle cx="98.3" cy="29.6" r="1.2" fill="#ffffff"/>
+                <path d="M104 34 C115 32, 127 34, 129 39 C129 43, 122 45, 115 45 L103 44 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M105 40 Q117 41 126 39" stroke="#9a3412" stroke-width="1.5" fill="none" stroke-linecap="round"/>
             </svg>
         </div>
     </div>
@@ -1001,15 +1073,16 @@
     <!-- Segundo Pato patov (Dupla) -->
     <div id="patov-duo-container" class="patov-container duo-partner" title="Clique para espantar o patov">
         <div class="patov-body-anim">
-            <svg width="78" height="62" viewBox="0 0 120 96">
-                <path d="M46 74 L42 88 L33 90 M68 74 L72 88 L81 90" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <path d="M22 52 L8 42 L18 60 Z" fill="#eab308"/>
-                <ellipse cx="56" cy="56" rx="34" ry="22" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
-                <path d="M38 54 Q56 44 72 58 Q56 68 38 54 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-                <circle cx="84" cy="34" r="17" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
-                <circle cx="90" cy="30" r="3.2" fill="#0f172a"/>
-                <circle cx="91.2" cy="28.8" r="1.1" fill="#ffffff"/>
-                <path d="M99 33 L117 36 L99 42 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+            <svg width="78" height="62" viewBox="0 0 132 96">
+                <path d="M46 74 L40 89 L30 91 M72 74 L78 89 L88 91" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M26 52 L5 36 L14 48 L4 56 L24 64 Z" fill="#eab308" stroke="#ca8a04" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M20 56 C22 36, 56 34, 86 42 C96 45, 100 58, 92 68 C78 78, 36 78, 20 56 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <path d="M36 55 C52 44, 72 47, 82 59 C68 69, 46 69, 36 55 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+                <path d="M74 44 C78 28, 84 20, 95 22 C106 24, 108 36, 101 47 C95 54, 82 52, 74 44 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                <ellipse cx="97" cy="31" rx="3.4" ry="3.8" fill="#0f172a"/>
+                <circle cx="98.3" cy="29.6" r="1.2" fill="#ffffff"/>
+                <path d="M104 34 C115 32, 127 34, 129 39 C129 43, 122 45, 115 45 L103 44 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M105 40 Q117 41 126 39" stroke="#9a3412" stroke-width="1.5" fill="none" stroke-linecap="round"/>
             </svg>
         </div>
     </div>
@@ -1217,6 +1290,7 @@
         const exportPrefsBtn = document.getElementById('exportPrefsBtn');
         const importPrefsBtn = document.getElementById('importPrefsBtn');
         const importPrefsInput = document.getElementById('importPrefsInput');
+        const pitchDarkColorInput = document.getElementById('pitchDarkColorInput');
         const uninstallPatovBtn = document.getElementById('uninstallPatovBtn');
         const patovPromptToast = document.getElementById('patovPromptToast');
         const patovPromptBtn = document.getElementById('patovInstallBtn');
@@ -1968,10 +2042,12 @@
 
         let isRunning = false, currentAnim = null;
         let isUfoRunning = false, currentUfoAnim = null, ufoHoverBoost = 0;
+        let isSantaRunning = false, currentSantaAnim = null;
         let isDragging = false, dragTarget = null, offset = { x: 0, y: 0 }, currentRotation = 0, lastKnownPos = { x: 0, y: 0 };
 
         // --- Lógica do patov ---
         const PATOV_STORAGE_KEY = 'patov-installed';
+        const PITCH_DARK_COLOR_KEY = 'pitch-dark-bg-color';
         const MAX_PATOVS = 2;
         let patovLoopTimer = null;
         let patovFrameId = null;
@@ -1983,11 +2059,16 @@
         let patovPos = { x: 0, y: 0, facing: 1 };
         let patovDuoPos = { x: 0, y: 0, facing: 1 };
         let windowGiftEl = null;
+        let carriedGiftEl = null;
         let patovPromptTimer = null;
         let patovPromptDismissedUntil = 0;
         let patovPromptAutoHideTimer = null;
         let patovPromptExpiresAt = 0;
         let patovPromptDeclinedThisSession = false;
+        const patovNotesState = {
+            main: { noteEl: null, typingTimer: null, respawnTimer: null, isWriting: false, stoppedByClick: false },
+            duo: { noteEl: null, typingTimer: null, respawnTimer: null, isWriting: false, stoppedByClick: false }
+        };
 
         function getActivePatovCount() {
             return (patovActive ? 1 : 0) + (patovDuoActive ? 1 : 0);
@@ -2002,20 +2083,9 @@
             uninstallPatovBtn.style.display = isPatovInstalled() ? 'flex' : 'none';
         }
 
-        function removeWindowGift() {
-            if (windowGiftEl) {
-                windowGiftEl.remove();
-                windowGiftEl = null;
-            }
-        }
-
-        function spawnWindowGiftOnSill(giftX) {
-            removeWindowGift();
+        function createGiftSvgElement(extraClass = '') {
             const gift = document.createElement('div');
-            gift.className = 'window-gift';
-            const clampedX = Math.max(84, Math.min(window.innerWidth - 128, giftX));
-            gift.style.left = `${clampedX}px`;
-            gift.title = 'Clique no presente para chamar outro patov!';
+            gift.className = `window-gift ${extraClass}`.trim();
             gift.innerHTML = `
                 <svg width="44" height="44" viewBox="0 0 64 64">
                     <rect x="10" y="24" width="44" height="32" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
@@ -2025,6 +2095,29 @@
                     <path d="M32 18 C40 8, 50 10, 46 18 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
                 </svg>
             `;
+            return gift;
+        }
+
+        function removeCarriedGift() {
+            if (carriedGiftEl) {
+                carriedGiftEl.remove();
+                carriedGiftEl = null;
+            }
+        }
+
+        function removeWindowGift() {
+            if (windowGiftEl) {
+                windowGiftEl.remove();
+                windowGiftEl = null;
+            }
+        }
+
+        function spawnWindowGiftOnSill(giftX) {
+            removeWindowGift();
+            const clampedX = Math.max(84, Math.min(window.innerWidth - 128, giftX));
+            const gift = createGiftSvgElement();
+            gift.style.left = `${clampedX}px`;
+            gift.title = 'Clique no presente para chamar outro patov!';
             gift.addEventListener('click', () => {
                 const giftRect = gift.getBoundingClientRect();
                 const x = giftRect.left;
@@ -2040,7 +2133,14 @@
             patovActive = false;
             patovDuoActive = false;
             patovDuoUnlocked = false;
+            clearPatovNotesTimers('main');
+            clearPatovNotesTimers('duo');
+            patovNotesState.main.isWriting = false;
+            patovNotesState.duo.isWriting = false;
+            patovNotesState.main.stoppedByClick = false;
+            patovNotesState.duo.stoppedByClick = false;
             removeWindowGift();
+            removeCarriedGift();
             if (patovLoopTimer) {
                 clearTimeout(patovLoopTimer);
                 patovLoopTimer = null;
@@ -2074,6 +2174,40 @@
             appEl.style.left = `${pos.x}px`;
             appEl.style.top = `${pos.y}px`;
             desktopApps.appendChild(appEl);
+            saveAppLayout();
+        }
+
+        function getPatovAnchorForApp(appEl, patovElRef = patovEl) {
+            const targetNode = appEl.querySelector('.botao-circular') || appEl;
+            const rect = targetNode.getBoundingClientRect();
+            const patovW = patovElRef ? (patovElRef.offsetWidth || 78) : 78;
+            const patovH = patovElRef ? (patovElRef.offsetHeight || 62) : 62;
+            const centerX = rect.left + rect.width / 2;
+            const placeOnLeft = centerX > window.innerWidth * 0.55;
+            const x = placeOnLeft
+                ? rect.right - 8
+                : rect.left - patovW + 14;
+            const y = rect.top + rect.height / 2 - patovH * 0.56;
+            return {
+                x: Math.max(8, Math.min(window.innerWidth - patovW - 8, x)),
+                y: Math.max(8, Math.min(window.innerHeight - patovH - 8, y)),
+                facing: placeOnLeft ? -1 : 1
+            };
+        }
+
+        function extractAppFromDrawerToDesktop(appEl, anchorRect = null) {
+            if (!appEl || appEl.parentElement !== drawerApps) return;
+            const zoneRect = desktopApps.getBoundingClientRect();
+            const fallbackRect = anchorRect || appsDrawerBtn.getBoundingClientRect();
+            const pos = clampAppBounds(
+                fallbackRect.left - zoneRect.left + 8,
+                fallbackRect.top - zoneRect.top - 72,
+                appEl
+            );
+            appEl.style.left = `${pos.x}px`;
+            appEl.style.top = `${pos.y}px`;
+            desktopApps.appendChild(appEl);
+            updateDrawerEmptyState();
             saveAppLayout();
         }
 
@@ -2209,11 +2343,12 @@
             const spawn = getOffscreenSpawnPoint(appRect, true);
             const startX = spawn.x;
             const startY = spawn.y;
-            const beakX = appRect.left - 58;
-            const beakY = appRect.top - 4;
+            const anchor = getPatovAnchorForApp(targetApp, patovDuoEl);
+            const beakX = anchor.x;
+            const beakY = anchor.y;
 
             patovDuoActive = true;
-            patovDuoPos = { x: startX, y: startY, facing: beakX >= startX ? 1 : -1 };
+            patovDuoPos = { x: startX, y: startY, facing: anchor.facing };
             patovDuoEl.style.transform = `translate3d(${startX}px, ${startY}px, 0) scaleX(${patovDuoPos.facing})`;
             patovDuoEl.style.display = 'block';
 
@@ -2225,7 +2360,7 @@
                 beakY,
                 1450,
                 (x, y) => {
-                    const facing = beakX >= x ? 1 : -1;
+                    const facing = anchor.facing;
                     patovDuoPos = { x, y, facing };
                     patovDuoEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
                 },
@@ -2296,13 +2431,41 @@
                 return;
             }
 
+            // Decide UMA única ação para este ciclo antes de tocar na janela de aplicativos:
+            // 1) Entregar presente (apenas em dezembro, quando não há presente nem dupla)
+            // 2) Criar/digitar uma nota (apenas se o patov principal ainda não tiver nota nem estiver escrevendo)
+            // 3) Mexer com os aplicativos (padrão)
+            const canBringGift = isDecember() && !windowGiftEl && !patovDuoUnlocked;
+            const canCreateNote = !patovNotesState.main.isWriting &&
+                !(patovNotesState.main.noteEl && document.body.contains(patovNotesState.main.noteEl));
+
+            const roll = Math.random();
+            let chosenAction = 'apps';
+            if (canBringGift && roll < 0.16) {
+                chosenAction = 'gift';
+            } else if (canCreateNote && roll < (canBringGift ? 0.44 : 0.32)) {
+                chosenAction = 'note';
+            }
+
+            // Se for criar nota, não abre a janela de aplicativos
+            if (chosenAction === 'note') {
+                clearPatovNotesTimers('main');
+                openPatovNoteAndType('main', () => {
+                    patovLoopTimer = setTimeout(runPatovCycle, 5500 + Math.random() * 6500);
+                });
+                return;
+            }
+
             const targetApp = allAppEls[Math.floor(Math.random() * allAppEls.length)];
-            ensureAppOnDesktop(targetApp);
+            const wasInDrawer = targetApp.parentElement === drawerApps;
+            const drawerBtnRect = appsDrawerBtn.getBoundingClientRect();
+
+            if (wasInDrawer && chosenAction === 'apps') {
+                appsDrawer.classList.add('open');
+            }
 
             const appRect = targetApp.getBoundingClientRect();
             const zoneRect = desktopApps.getBoundingClientRect();
-            const appStartX = parseFloat(targetApp.style.left) || (appRect.left - zoneRect.left);
-            const appStartY = parseFloat(targetApp.style.top) || (appRect.top - zoneRect.top);
 
             const destPos = clampAppBounds(
                 20 + Math.random() * Math.max(40, (zoneRect.width || window.innerWidth) - 160),
@@ -2310,15 +2473,94 @@
                 targetApp
             );
 
-            const spawn = getOffscreenSpawnPoint(appRect, false);
+            const appAnchor = getPatovAnchorForApp(targetApp, patovEl);
+            const spawn = getOffscreenSpawnPoint(wasInDrawer ? drawerBtnRect : appRect, false);
             const duckStartX = spawn.x;
             const duckStartY = spawn.y;
-            const beakTargetX = appRect.left - 58;
-            const beakTargetY = appRect.top - 4;
-            const bringsGift = isDecember() && !windowGiftEl && !patovDuoUnlocked && Math.random() < 0.14;
+            const approachTargetX = wasInDrawer ? appAnchor.x : appAnchor.x;
+            const approachTargetY = wasInDrawer ? appAnchor.y : appAnchor.y;
+            const approachFacing = appAnchor.facing;
+
+            // Se for entregar presente, o patov surge de um canto carregando o presente até o local e o deixa lá
+            if (chosenAction === 'gift') {
+                const corners = [
+                    { x: -140, y: -120 },
+                    { x: window.innerWidth + 140, y: -120 },
+                    { x: -140, y: window.innerHeight + 120 },
+                    { x: window.innerWidth + 140, y: window.innerHeight + 120 }
+                ];
+                const cornerStart = corners[Math.floor(Math.random() * corners.length)];
+                const giftDropX = Math.max(88, Math.min(window.innerWidth - 132, destPos.x));
+                const sillY = window.innerHeight - 96;
+                const giftTargetX = giftDropX;
+                const giftTargetY = sillY;
+                const duckGiftX = giftTargetX - 58;
+                const duckGiftY = giftTargetY - 14;
+                const facingToGift = giftTargetX >= cornerStart.x ? 1 : -1;
+
+                removeCarriedGift();
+                const carriedGift = createGiftSvgElement();
+                carriedGift.style.animation = 'none';
+                carriedGift.style.bottom = 'auto';
+                carriedGift.style.top = '0px';
+                carriedGift.style.zIndex = '99998';
+                carriedGift.style.left = '0px';
+                carriedGift.style.transform = `translate3d(${cornerStart.x + 58}px, ${cornerStart.y + 14}px, 0)`;
+                document.body.appendChild(carriedGift);
+                carriedGiftEl = carriedGift;
+
+                patovActive = true;
+                patovPos = { x: cornerStart.x, y: cornerStart.y, facing: facingToGift };
+                patovEl.style.transform = `translate3d(${cornerStart.x}px, ${cornerStart.y}px, 0) scaleX(${facingToGift})`;
+                patovEl.style.display = 'block';
+
+                moveElementSmoothly(
+                    patovEl,
+                    cornerStart.x,
+                    cornerStart.y,
+                    duckGiftX,
+                    duckGiftY,
+                    2200,
+                    (x, y, t) => {
+                        const facing = duckGiftX >= x ? 1 : -1;
+                        const bob = Math.sin(t * Math.PI * 10) * 4;
+                        patovPos = { x, y: y + bob, facing };
+                        patovEl.style.transform = `translate3d(${x}px, ${y + bob}px, 0) scaleX(${facing})`;
+                        if (carriedGiftEl) {
+                            const giftOffsetX = facing === 1 ? 64 : -36;
+                            carriedGiftEl.style.transform = `translate3d(${x + giftOffsetX}px, ${y + 16 + bob}px, 0)`;
+                        }
+                    },
+                    () => {
+                        removeCarriedGift();
+                        spawnWindowGiftOnSill(giftDropX);
+                        const exitX = duckGiftX < window.innerWidth / 2 ? -140 : window.innerWidth + 140;
+                        const exitY = Math.max(20, duckGiftY - 40);
+                        moveElementSmoothly(
+                            patovEl,
+                            duckGiftX,
+                            duckGiftY,
+                            exitX,
+                            exitY,
+                            1350,
+                            (x, y) => {
+                                const facing = exitX >= x ? 1 : -1;
+                                patovPos = { x, y, facing };
+                                patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                            },
+                            () => {
+                                patovActive = false;
+                                patovEl.style.display = 'none';
+                                patovLoopTimer = setTimeout(runPatovCycle, 4500 + Math.random() * 5500);
+                            }
+                        );
+                    }
+                );
+                return;
+            }
 
             patovActive = true;
-            patovPos = { x: duckStartX, y: duckStartY, facing: beakTargetX >= duckStartX ? 1 : -1 };
+            patovPos = { x: duckStartX, y: duckStartY, facing: approachFacing };
             patovEl.style.transform = `translate3d(${duckStartX}px, ${duckStartY}px, 0) scaleX(${patovPos.facing})`;
             patovEl.style.display = 'block';
 
@@ -2326,91 +2568,112 @@
                 runDuoPartnerCycle(targetApp, destPos);
             }
 
+            const beginCarryToDestination = (carryFromX, carryFromY) => {
+                const currentAppRect = targetApp.getBoundingClientRect();
+                const appStartX = parseFloat(targetApp.style.left) || (currentAppRect.left - zoneRect.left);
+                const appStartY = parseFloat(targetApp.style.top) || (currentAppRect.top - zoneRect.top);
+                const dx = destPos.x - appStartX;
+                const dy = destPos.y - appStartY;
+                const dropX = carryFromX + dx;
+                const dropY = carryFromY + dy;
+
+                moveElementSmoothly(
+                    patovEl,
+                    carryFromX,
+                    carryFromY,
+                    dropX,
+                    dropY,
+                    2400,
+                    (x, y) => {
+                        const facing = dx >= 0 ? 1 : -1;
+                        patovPos = { x, y, facing };
+                        patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                        targetApp.style.left = `${appStartX + dx * ((x - carryFromX) / (dx || 1))}px`;
+                        targetApp.style.top = `${appStartY + dy * ((y - carryFromY) / (dy || 1))}px`;
+                    },
+                    () => {
+                        targetApp.style.left = `${destPos.x}px`;
+                        targetApp.style.top = `${destPos.y}px`;
+                        saveAppLayout();
+
+                        const exitLeft = dropX < window.innerWidth / 2;
+                        const exitX = exitLeft ? -140 : window.innerWidth + 140;
+                        const exitY = Math.max(20, Math.min(window.innerHeight - 100, dropY + (Math.random() - 0.5) * 90));
+                        moveElementSmoothly(
+                            patovEl,
+                            dropX,
+                            dropY,
+                            exitX,
+                            exitY,
+                            1500,
+                            (x, y) => {
+                                const facing = exitX >= x ? 1 : -1;
+                                patovPos = { x, y, facing };
+                                patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                            },
+                            () => {
+                                patovActive = false;
+                                patovEl.style.display = 'none';
+                                patovLoopTimer = setTimeout(runPatovCycle, 4500 + Math.random() * 5500);
+                            }
+                        );
+                    }
+                );
+            };
+
             moveElementSmoothly(
                 patovEl,
                 duckStartX,
                 duckStartY,
-                beakTargetX,
-                beakTargetY,
+                approachTargetX,
+                approachTargetY,
                 1600,
                 (x, y) => {
-                    const facing = beakTargetX >= x ? 1 : -1;
+                    const facing = approachFacing;
                     patovPos = { x, y, facing };
                     patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
                 },
                 () => {
-                    const dx = destPos.x - appStartX;
-                    const dy = destPos.y - appStartY;
-                    const dropX = beakTargetX + dx;
-                    const dropY = beakTargetY + dy;
-                    moveElementSmoothly(
-                        patovEl,
-                        beakTargetX,
-                        beakTargetY,
-                        dropX,
-                        dropY,
-                        2400,
-                        (x, y) => {
-                            const facing = dx >= 0 ? 1 : -1;
-                            patovPos = { x, y, facing };
-                            patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
-                            targetApp.style.left = `${appStartX + dx * ((x - beakTargetX) / (dx || 1))}px`;
-                            targetApp.style.top = `${appStartY + dy * ((y - beakTargetY) / (dy || 1))}px`;
-                        },
-                        () => {
-                            targetApp.style.left = `${destPos.x}px`;
-                            targetApp.style.top = `${destPos.y}px`;
-                            saveAppLayout();
+                    if (wasInDrawer) {
+                        const drawerRect = appsDrawer.getBoundingClientRect();
+                        const pullTargetX = drawerRect.right + 18;
+                        const pullTargetY = Math.max(40, Math.min(window.innerHeight - 140, approachTargetY - 40));
+                        const pullDx = pullTargetX - approachTargetX;
+                        const pullDy = pullTargetY - approachTargetY;
 
-                            const giftDropX = Math.max(88, Math.min(window.innerWidth - 132, dropX));
-                            const sillY = window.innerHeight - 96;
-                            const finishCycle = () => {
-                                const exitLeft = dropX < window.innerWidth / 2;
-                                const exitX = exitLeft ? -140 : window.innerWidth + 140;
-                                const exitY = Math.max(20, Math.min(window.innerHeight - 100, dropY + (Math.random() - 0.5) * 90));
-                                moveElementSmoothly(
-                                    patovEl,
-                                    dropX,
-                                    dropY,
-                                    exitX,
-                                    exitY,
-                                    1500,
-                                    (x, y) => {
-                                        const facing = exitX >= x ? 1 : -1;
-                                        patovPos = { x, y, facing };
-                                        patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
-                                    },
-                                    () => {
-                                        patovActive = false;
-                                        patovEl.style.display = 'none';
-                                        patovLoopTimer = setTimeout(runPatovCycle, 4500 + Math.random() * 5500);
-                                    }
-                                );
-                            };
+                        extractAppFromDrawerToDesktop(targetApp, targetApp.getBoundingClientRect());
+                        const pulledStartX = parseFloat(targetApp.style.left) || 0;
+                        const pulledStartY = parseFloat(targetApp.style.top) || 0;
+                        const pulledEndX = pulledStartX + pullDx;
+                        const pulledEndY = pulledStartY + pullDy;
 
-                            if (bringsGift) {
-                                moveElementSmoothly(
-                                    patovEl,
-                                    dropX,
-                                    dropY,
-                                    giftDropX,
-                                    sillY,
-                                    1200,
-                                    (x, y) => {
-                                        const facing = giftDropX >= x ? 1 : -1;
-                                        patovPos = { x, y, facing };
-                                        patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
-                                    },
-                                    () => {
-                                        spawnWindowGiftOnSill(giftDropX);
-                                        finishCycle();
-                                    }
-                                );
-                            } else {
-                                finishCycle();
+                        moveElementSmoothly(
+                            patovEl,
+                            approachTargetX,
+                            approachTargetY,
+                            pullTargetX,
+                            pullTargetY,
+                            900,
+                            (x, y, t) => {
+                                const facing = pullDx >= 0 ? 1 : -1;
+                                patovPos = { x, y, facing };
+                                patovEl.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+                                targetApp.style.left = `${pulledStartX + (pulledEndX - pulledStartX) * t}px`;
+                                targetApp.style.top = `${pulledStartY + (pulledEndY - pulledStartY) * t}px`;
+                            },
+                            () => {
+                                appsDrawer.classList.remove('open');
+                                const clampedPull = clampAppBounds(pulledEndX, pulledEndY, targetApp);
+                                targetApp.style.left = `${clampedPull.x}px`;
+                                targetApp.style.top = `${clampedPull.y}px`;
+                                saveAppLayout();
+                                beginCarryToDestination(pullTargetX, pullTargetY);
                             }
-                        }
-                    );
+                        );
+                    } else {
+                        ensureAppOnDesktop(targetApp);
+                        beginCarryToDestination(approachTargetX, approachTargetY);
+                    }
                 }
             );
         }
@@ -2418,12 +2681,223 @@
         function startPatovLoop() {
             stopPatovBehavior();
             if (!isPatovInstalled()) return;
-            patovLoopTimer = setTimeout(runPatovCycle, 1800);
+            patovLoopTimer = setTimeout(runPatovCycle, 1400);
+        }
+
+        function clearPatovNotesTimers(slot) {
+            const state = patovNotesState[slot];
+            if (!state) return;
+            if (state.typingTimer) {
+                clearTimeout(state.typingTimer);
+                state.typingTimer = null;
+            }
+            if (state.respawnTimer) {
+                clearTimeout(state.respawnTimer);
+                state.respawnTimer = null;
+            }
+        }
+
+        function generateRandomWordSet() {
+            const syllables = ['pa', 'to', 'v', 'ka', 'ri', 'lo', 'me', 'nu', 'za', 'bo', 'ti', 'qu', 'ra', 'so', 'du', 'fi'];
+            const wordCount = 4 + Math.floor(Math.random() * 6);
+            const words = [];
+            for (let w = 0; w < wordCount; w++) {
+                const parts = 1 + Math.floor(Math.random() * 3);
+                let word = '';
+                for (let p = 0; p < parts; p++) {
+                    word += syllables[Math.floor(Math.random() * syllables.length)];
+                }
+                words.push(word);
+            }
+            return words.join(' ');
+        }
+
+        function schedulePatovNoteCreation(slot, delayMs = null) {
+            const state = patovNotesState[slot];
+            if (!state || !isPatovInstalled()) return;
+            if (slot === 'duo' && !patovDuoUnlocked) return;
+            if (state.noteEl && document.body.contains(state.noteEl)) return;
+            if (state.respawnTimer) clearTimeout(state.respawnTimer);
+            const wait = typeof delayMs === 'number' ? delayMs : (4000 + Math.random() * 11000);
+            state.respawnTimer = setTimeout(() => {
+                state.respawnTimer = null;
+                if (slot === 'main' && patovActive) {
+                    schedulePatovNoteCreation(slot, 3500);
+                    return;
+                }
+                openPatovNoteAndType(slot);
+            }, wait);
+        }
+
+        function openPatovNoteAndType(slot, onCycleComplete = null) {
+            if (!isPatovInstalled()) return;
+            if (slot === 'duo' && !patovDuoUnlocked) return;
+            const state = patovNotesState[slot];
+            if (!state) return;
+            if (state.noteEl && document.body.contains(state.noteEl)) return;
+            if (state.isWriting) return;
+
+            clearPatovNotesTimers(slot);
+            const patovContainer = slot === 'duo' ? patovDuoEl : patovEl;
+            const addNoteRect = addNoteBtn ? addNoteBtn.getBoundingClientRect() : { left: window.innerWidth - 180, top: 20 };
+            const spawn = getOffscreenSpawnPoint(addNoteRect, false);
+            const btnTargetX = Math.max(12, Math.min(window.innerWidth - 100, addNoteRect.left - 76));
+            const btnTargetY = Math.max(12, Math.min(window.innerHeight - 90, addNoteRect.top + 4));
+
+            const startWritingAtNote = (noteEl, anchorX, anchorY, facing) => {
+                state.isWriting = true;
+                state.stoppedByClick = false;
+                if (patovContainer) {
+                    patovContainer.style.display = 'block';
+                    patovContainer.style.transform = `translate3d(${anchorX}px, ${anchorY}px, 0) scaleX(${facing})`;
+                }
+
+                const textarea = noteEl.querySelector('textarea');
+                let textToType = generateRandomWordSet();
+                let charIndex = 0;
+
+                const finishWritingAndLeave = () => {
+                    state.isWriting = false;
+                    state.typingTimer = null;
+                    if (!patovContainer) {
+                        if (typeof onCycleComplete === 'function') onCycleComplete();
+                        return;
+                    }
+                    const exitX = anchorX < window.innerWidth / 2 ? -160 : window.innerWidth + 160;
+                    const exitY = Math.max(20, Math.min(window.innerHeight - 100, anchorY - 20));
+                    moveElementSmoothly(
+                        patovContainer,
+                        anchorX,
+                        anchorY,
+                        exitX,
+                        exitY,
+                        1200,
+                        (x, y) => {
+                            const f = exitX >= x ? 1 : -1;
+                            if (slot === 'duo') patovDuoPos = { x, y, facing: f };
+                            else patovPos = { x, y, facing: f };
+                            patovContainer.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${f})`;
+                        },
+                        () => {
+                            if (slot === 'duo') patovDuoActive = false;
+                            else patovActive = false;
+                            patovContainer.style.display = 'none';
+                            if (typeof onCycleComplete === 'function') onCycleComplete();
+                        },
+                        () => isPatovInstalled(),
+                        slot
+                    );
+                };
+
+                const typeNextChar = () => {
+                    if (state.stoppedByClick) return;
+                    if (!state.noteEl || !document.body.contains(state.noteEl) || !isPatovInstalled()) {
+                        state.isWriting = false;
+                        return;
+                    }
+                    if (charIndex >= textToType.length) {
+                        if (Math.random() < 0.55) {
+                            textToType += '\n' + generateRandomWordSet();
+                        } else {
+                            finishWritingAndLeave();
+                            return;
+                        }
+                    }
+                    textarea.value += textToType[charIndex];
+                    charIndex += 1;
+                    textarea.scrollTop = textarea.scrollHeight;
+                    state.typingTimer = setTimeout(typeNextChar, 85 + Math.random() * 135);
+                };
+
+                state.typingTimer = setTimeout(typeNextChar, 220);
+            };
+
+            const goToNoteAndWrite = (fromX, fromY) => {
+                const ownerId = `patov-note-${slot}`;
+                const leftNum = Math.max(12, Math.min(window.innerWidth - 190, 90 + Math.random() * Math.max(40, window.innerWidth - 280)));
+                const topNum = Math.max(12, Math.min(window.innerHeight - 190, 90 + Math.random() * Math.max(40, window.innerHeight - 260)));
+                const note = createPostIt(
+                    `${leftNum}px`,
+                    `${topNum}px`,
+                    '',
+                    ownerId,
+                    '160px',
+                    '160px',
+                    {
+                        persist: false,
+                        patovSlot: slot,
+                        onClose: () => {
+                            state.noteEl = null;
+                            state.isWriting = false;
+                            clearPatovNotesTimers(slot);
+                            schedulePatovNoteCreation(slot);
+                        }
+                    }
+                );
+                note.classList.add('patov-note');
+                state.noteEl = note;
+
+                const placeOnLeft = leftNum > window.innerWidth * 0.5;
+                const noteAnchorX = placeOnLeft ? leftNum + 182 : Math.max(8, leftNum - 84);
+                const noteAnchorY = topNum + 28;
+                const facing = placeOnLeft ? -1 : 1;
+
+                moveElementSmoothly(
+                    patovContainer,
+                    fromX,
+                    fromY,
+                    noteAnchorX,
+                    noteAnchorY,
+                    1100,
+                    (x, y) => {
+                        const f = noteAnchorX >= x ? 1 : -1;
+                        if (slot === 'duo') patovDuoPos = { x, y, facing: f };
+                        else patovPos = { x, y, facing: f };
+                        patovContainer.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${f})`;
+                    },
+                    () => startWritingAtNote(note, noteAnchorX, noteAnchorY, facing),
+                    () => isPatovInstalled(),
+                    slot
+                );
+            };
+
+            if (slot === 'duo') patovDuoActive = true;
+            else patovActive = true;
+
+            if (patovContainer) {
+                patovContainer.style.display = 'block';
+                patovContainer.style.transform = `translate3d(${spawn.x}px, ${spawn.y}px, 0) scaleX(${btnTargetX >= spawn.x ? 1 : -1})`;
+            }
+
+            moveElementSmoothly(
+                patovContainer,
+                spawn.x,
+                spawn.y,
+                btnTargetX,
+                btnTargetY,
+                1050,
+                (x, y) => {
+                    const f = btnTargetX >= x ? 1 : -1;
+                    if (slot === 'duo') patovDuoPos = { x, y, facing: f };
+                    else patovPos = { x, y, facing: f };
+                    patovContainer.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${f})`;
+                },
+                () => goToNoteAndWrite(btnTargetX, btnTargetY),
+                () => isPatovInstalled(),
+                slot
+            );
         }
 
         patovEl.addEventListener('click', () => {
             if (!isPatovInstalled()) return;
+            if (patovNotesState.main.isWriting) {
+                patovNotesState.main.stoppedByClick = true;
+                patovNotesState.main.isWriting = false;
+                clearPatovNotesTimers('main');
+                return;
+            }
             patovScaredUntil = Date.now() + 9000;
+            removeCarriedGift();
             if (patovFrameId) {
                 cancelAnimationFrame(patovFrameId);
                 patovFrameId = null;
@@ -2465,6 +2939,12 @@
 
         patovDuoEl.addEventListener('click', () => {
             if (!isPatovInstalled() || !patovDuoActive) return;
+            if (patovNotesState.duo.isWriting) {
+                patovNotesState.duo.stoppedByClick = true;
+                patovNotesState.duo.isWriting = false;
+                clearPatovNotesTimers('duo');
+                return;
+            }
             if (patovDuoFrameId) {
                 cancelAnimationFrame(patovDuoFrameId);
                 patovDuoFrameId = null;
@@ -2495,29 +2975,23 @@
             );
         });
 
-        function showPatovPrompt() {
-            if (isPatovInstalled() || patovPromptDeclinedThisSession || Date.now() < patovPromptDismissedUntil) return;
-            patovPromptToast.classList.add('open');
-
-            patovPromptExpiresAt = Date.now() + 30000;
+        function hidePatovPromptToast() {
             if (patovPromptAutoHideTimer) {
                 clearTimeout(patovPromptAutoHideTimer);
                 patovPromptAutoHideTimer = null;
             }
-            patovPromptAutoHideTimer = setTimeout(() => {
-                dismissPatovPromptAfterTimeout();
-            }, 30000);
+            patovPromptToast.classList.remove('open');
         }
 
-        function dismissPatovPromptAfterTimeout() {
-            if (patovPromptAutoHideTimer) {
-                clearTimeout(patovPromptAutoHideTimer);
-                patovPromptAutoHideTimer = null;
-            }
-            patovPromptExpiresAt = 0;
-            patovPromptToast.classList.remove('open');
-            patovPromptDismissedUntil = Date.now() + 45000;
-            schedulePatovPrompt();
+        function showPatovPrompt() {
+            if (isPatovInstalled() || patovPromptDeclinedThisSession) return;
+            if (Date.now() < patovPromptDismissedUntil) return;
+            patovPromptExpiresAt = Date.now() + 9000;
+            patovPromptToast.classList.add('open');
+            if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
+            patovPromptAutoHideTimer = setTimeout(() => {
+                hidePatovPromptToast();
+            }, 9000);
         }
 
         function schedulePatovPrompt() {
@@ -2528,417 +3002,616 @@
             if (isPatovInstalled() || patovPromptDeclinedThisSession) return;
             patovPromptTimer = setTimeout(() => {
                 showPatovPrompt();
+                schedulePatovPrompt();
             }, 60000);
         }
 
-        patovInstallBtn.addEventListener('click', () => {
-            if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
-            if (patovPromptTimer) clearTimeout(patovPromptTimer);
-            localStorage.setItem(PATOV_STORAGE_KEY, 'true');
-            hasUnsavedChanges = true;
-            patovPromptToast.classList.remove('open');
-            updatePatovSettingsVisibility();
-            startPatovLoop();
-        });
-
-        patovDeclineBtn.addEventListener('click', () => {
-            if (patovPromptAutoHideTimer) clearTimeout(patovPromptAutoHideTimer);
-            if (patovPromptTimer) clearTimeout(patovPromptTimer);
-            patovPromptExpiresAt = 0;
-            patovPromptDeclinedThisSession = true;
-            patovPromptToast.classList.remove('open');
-        });
-
-        uninstallPatovBtn.addEventListener('click', () => {
-            localStorage.removeItem(PATOV_STORAGE_KEY);
-            hasUnsavedChanges = true;
-            stopPatovBehavior();
-            updatePatovSettingsVisibility();
-            settingsMenu.classList.remove('open');
-            showSettingsFeedback('patov desinstalado.', 'success');
-        });
-
-        function getCurrentMonth() { return new Date().getMonth(); }
-        function isOctober() { return getCurrentMonth() === 9; }
-        function isDecember() { return getCurrentMonth() === 11; }
-
-        function isNightTime() {
-            const hour = new Date().getHours();
-            return body.classList.contains('dark-mode') || hour >= 18 || hour < 6;
+        if (patovPromptBtn) {
+            patovPromptBtn.addEventListener('click', () => {
+                localStorage.setItem(PATOV_STORAGE_KEY, 'true');
+                patovPromptDeclinedThisSession = false;
+                hidePatovPromptToast();
+                updatePatovSettingsVisibility();
+                startPatovLoop();
+            });
         }
 
-        function generateStars() {
+        if (patovDeclineBtn) {
+            patovDeclineBtn.addEventListener('click', () => {
+                patovPromptDeclinedThisSession = true;
+                patovPromptDismissedUntil = Date.now() + 300000;
+                hidePatovPromptToast();
+            });
+        }
+
+        if (uninstallPatovBtn) {
+            uninstallPatovBtn.addEventListener('click', () => {
+                localStorage.removeItem(PATOV_STORAGE_KEY);
+                stopPatovBehavior();
+                updatePatovSettingsVisibility();
+                showSettingsFeedback('patov desinstalado.', 'success');
+            });
+        }
+
+        // --- Post-its ---
+        let highestPostItZ = 500;
+
+        function savePostIts() {
+            const notes = [];
+            document.querySelectorAll('.post-it:not(.patov-note)').forEach(note => {
+                const textarea = note.querySelector('textarea');
+                notes.push({
+                    id: note.dataset.noteId,
+                    left: note.style.left,
+                    top: note.style.top,
+                    width: note.style.width || '150px',
+                    height: note.style.height || '150px',
+                    text: textarea ? textarea.value : ''
+                });
+            });
+            localStorage.setItem('saved-post-its', JSON.stringify(notes));
+        }
+
+        function createPostIt(left, top, text = '', id = null, width = '150px', height = '150px', options = {}) {
+            const persist = options.persist !== false;
+            const note = document.createElement('div');
+            note.className = 'post-it';
+            note.dataset.noteId = id || ('note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+            note.style.left = left;
+            note.style.top = top;
+            note.style.width = width;
+            note.style.height = height;
+            note.style.zIndex = options.patovSlot ? '99990' : String(++highestPostItZ);
+
+            const closeBtn = document.createElement('span');
+            closeBtn.className = 'close-btn';
+            closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            closeBtn.title = 'Fechar nota';
+
+            const textarea = document.createElement('textarea');
+            textarea.placeholder = 'Escreva aqui...';
+            textarea.value = text;
+
+            note.appendChild(closeBtn);
+            note.appendChild(textarea);
+            document.body.appendChild(note);
+
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                note.remove();
+                if (typeof options.onClose === 'function') options.onClose();
+                if (persist) savePostIts();
+            });
+
+            textarea.addEventListener('input', () => {
+                if (persist) savePostIts();
+            });
+
+            note.addEventListener('mousedown', () => {
+                if (!options.patovSlot) {
+                    note.style.zIndex = String(++highestPostItZ);
+                }
+            });
+
+            let draggingNote = false;
+            let noteOffset = { x: 0, y: 0 };
+
+            note.addEventListener('mousedown', (e) => {
+                if (e.target === closeBtn || closeBtn.contains(e.target) || e.target === textarea) return;
+                const rect = note.getBoundingClientRect();
+                if (e.clientX > rect.right - 22 && e.clientY > rect.bottom - 22) return;
+                draggingNote = true;
+                noteOffset.x = e.clientX - rect.left;
+                noteOffset.y = e.clientY - rect.top;
+                if (!options.patovSlot) note.style.zIndex = String(++highestPostItZ);
+                e.preventDefault();
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!draggingNote) return;
+                const maxX = Math.max(8, window.innerWidth - note.offsetWidth - 8);
+                const maxY = Math.max(8, window.innerHeight - note.offsetHeight - 8);
+                const nx = Math.max(8, Math.min(maxX, e.clientX - noteOffset.x));
+                const ny = Math.max(8, Math.min(maxY, e.clientY - noteOffset.y));
+                note.style.left = `${nx}px`;
+                note.style.top = `${ny}px`;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (draggingNote) {
+                    draggingNote = false;
+                    if (persist) savePostIts();
+                }
+            });
+
+            if (persist) savePostIts();
+            return note;
+        }
+
+        function loadPostIts() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('saved-post-its') || '[]');
+                if (Array.isArray(saved)) {
+                    saved.forEach(n => createPostIt(n.left || '120px', n.top || '120px', n.text || '', n.id, n.width || '150px', n.height || '150px'));
+                }
+            } catch (e) {}
+        }
+
+        addNoteBtn.addEventListener('click', () => {
+            const x = 90 + Math.random() * Math.max(40, window.innerWidth - 280);
+            const y = 90 + Math.random() * Math.max(40, window.innerHeight - 260);
+            createPostIt(`${x}px`, `${y}px`);
+        });
+
+        // --- Temas (Neutro / Claro / Escuro) ---
+        const THEME_ORDER = ['pitch-dark', 'light', 'dark'];
+
+        function getPitchDarkColor() {
+            const saved = localStorage.getItem(PITCH_DARK_COLOR_KEY);
+            return /^#[0-9a-fA-F]{6}$/.test(saved || '') ? saved : '#212121';
+        }
+
+        function applyPitchDarkColor(color) {
+            const valid = /^#[0-9a-fA-F]{6}$/.test(color || '') ? color : '#212121';
+            localStorage.setItem(PITCH_DARK_COLOR_KEY, valid);
+            if (pitchDarkColorInput) pitchDarkColorInput.value = valid;
+            document.documentElement.style.setProperty('--pitch-dark-bg', valid);
+            if (body.classList.contains('pitch-dark-mode')) {
+                body.style.backgroundColor = valid;
+            }
+        }
+
+        function applyTheme(theme) {
+            body.classList.remove('dark-mode', 'pitch-dark-mode');
+            body.style.backgroundColor = '';
+            const icon = themeToggle.querySelector('i');
+
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                icon.className = 'fas fa-sun';
+                themeToggle.title = 'Modo Escuro (clique para Modo Neutro)';
+            } else if (theme === 'pitch-dark') {
+                body.classList.add('pitch-dark-mode');
+                body.style.backgroundColor = getPitchDarkColor();
+                icon.className = 'fas fa-adjust';
+                themeToggle.title = 'Modo Neutro (clique para Modo Claro)';
+                stopCrittersForPitchDark();
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.title = 'Modo Claro (clique para Modo Escuro)';
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        function getCurrentTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || saved === 'light' || saved === 'pitch-dark') return saved;
+            return 'pitch-dark';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = getCurrentTheme();
+            const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+            applyTheme(next);
+        });
+
+        if (pitchDarkColorInput) {
+            pitchDarkColorInput.addEventListener('input', (e) => {
+                applyPitchDarkColor(e.target.value);
+            });
+        }
+
+        // --- Menu de Configurações ---
+        function showSettingsFeedback(message, type = 'success') {
+            if (!settingsFeedback) return;
+            settingsFeedback.textContent = message;
+            settingsFeedback.className = `settings-feedback ${type}`;
+            setTimeout(() => {
+                settingsFeedback.className = 'settings-feedback';
+                settingsFeedback.textContent = '';
+            }, 3000);
+        }
+
+        settingsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            settingsMenu.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!settingsMenu.contains(e.target) && e.target !== settingsBtn) {
+                settingsMenu.classList.remove('open');
+            }
+        });
+
+        exportPrefsBtn.addEventListener('click', () => {
+            try {
+                const payload = {
+                    theme: getCurrentTheme(),
+                    pitchDarkColor: getPitchDarkColor(),
+                    appLayout: getAppLayout(),
+                    customApps: getCustomApps(),
+                    postIts: JSON.parse(localStorage.getItem('saved-post-its') || '[]'),
+                    patovInstalled: isPatovInstalled()
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'preferencias-ferramentas.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                showSettingsFeedback('Preferências exportadas!', 'success');
+            } catch (e) {
+                showSettingsFeedback('Erro ao exportar.', 'error');
+            }
+        });
+
+        importPrefsBtn.addEventListener('click', () => importPrefsInput.click());
+
+        importPrefsInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (data.pitchDarkColor) applyPitchDarkColor(data.pitchDarkColor);
+                    if (data.theme) applyTheme(data.theme);
+                    if (Array.isArray(data.customApps)) saveCustomApps(data.customApps);
+                    if (data.appLayout) localStorage.setItem('app-layout', JSON.stringify(data.appLayout));
+                    if (Array.isArray(data.postIts)) {
+                        document.querySelectorAll('.post-it:not(.patov-note)').forEach(el => el.remove());
+                        localStorage.setItem('saved-post-its', JSON.stringify(data.postIts));
+                        loadPostIts();
+                    }
+                    if (typeof data.patovInstalled === 'boolean') {
+                        if (data.patovInstalled) {
+                            localStorage.setItem(PATOV_STORAGE_KEY, 'true');
+                            startPatovLoop();
+                        } else {
+                            localStorage.removeItem(PATOV_STORAGE_KEY);
+                            stopPatovBehavior();
+                        }
+                        updatePatovSettingsVisibility();
+                    }
+                    renderApps();
+                    showSettingsFeedback('Preferências carregadas!', 'success');
+                } catch (err) {
+                    showSettingsFeedback('Arquivo inválido.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            importPrefsInput.value = '';
+        });
+
+        // --- Cenário: Estrelas e Nuvens ---
+        function createStars() {
             const starfield = document.getElementById('starfield');
             if (!starfield) return;
             starfield.innerHTML = '';
-            for (let i = 0; i < 120; i++) {
+            for (let i = 0; i < 65; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
-                const size = (1 + Math.random() * 2.2).toFixed(1);
-                const driftDuration = 360 + Math.random() * 360;
-                const driftDelay = -(Math.random() * driftDuration);
-                star.style.width = `${size}px`; star.style.height = `${size}px`;
-                star.style.left = '0'; star.style.top = `${Math.random() * 100}%`;
+                const size = 1 + Math.random() * 2.5;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `${Math.random() * 100}%`;
                 star.style.setProperty('--twinkle-duration', `${2 + Math.random() * 4}s`);
                 star.style.setProperty('--twinkle-delay', `${Math.random() * 4}s`);
-                star.style.setProperty('--drift-duration', `${driftDuration}s`);
-                star.style.setProperty('--drift-delay', `${driftDelay}s`);
+                star.style.setProperty('--drift-duration', `${240 + Math.random() * 240}s`);
+                star.style.setProperty('--drift-delay', `${-Math.random() * 240}s`);
                 starfield.appendChild(star);
             }
         }
 
-        function generateClouds() {
+        function createClouds() {
             const cloudfield = document.getElementById('cloudfield');
             if (!cloudfield) return;
             cloudfield.innerHTML = '';
             for (let i = 0; i < 6; i++) {
                 const cloud = document.createElement('div');
                 cloud.className = 'cloud';
-                const width = 100 + Math.random() * 140;
-                const duration = 55 + Math.random() * 55;
-                cloud.style.width = `${width}px`; cloud.style.height = `${width * 0.35}px`;
-                cloud.style.top = `${5 + Math.random() * 75}%`; cloud.style.left = '0';
-                cloud.style.setProperty('--cloud-duration', `${duration}s`);
-                cloud.style.setProperty('--cloud-delay', `${-(Math.random() * duration)}s`);
+                const w = 130 + Math.random() * 110;
+                const h = 38 + Math.random() * 24;
+                cloud.style.width = `${w}px`;
+                cloud.style.height = `${h}px`;
+                cloud.style.top = `${5 + Math.random() * 45}%`;
+                cloud.style.setProperty('--cloud-duration', `${55 + Math.random() * 45}s`);
+                cloud.style.setProperty('--cloud-delay', `${-Math.random() * 60}s`);
                 cloudfield.appendChild(cloud);
             }
         }
 
-        function loadTheme() {
-            if (localStorage.getItem('theme') === 'dark') {
-                body.classList.add('dark-mode');
-                themeToggle.querySelector('i').className = 'fas fa-sun';
-            }
+        // --- Eventos Sazonais (Aranha, Lagartixa, Papai Noel, Disco Voador, Neve) ---
+        function isOctober() {
+            return new Date().getMonth() === 9;
         }
 
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            hasUnsavedChanges = true;
-        });
-
-        function showSettingsFeedback(message, type = 'success') {
-            settingsFeedback.textContent = message;
-            settingsFeedback.className = `settings-feedback ${type}`;
-            setTimeout(() => { settingsFeedback.className = 'settings-feedback'; settingsFeedback.textContent = ''; }, 3000);
+        function isDecember() {
+            return new Date().getMonth() === 11;
         }
 
-        function exportPreferencesFile() {
-            try {
-                saveAppLayout();
-                saveNotes();
+        function isUfoAllowedMonth() {
+            return !isOctober() && !isDecember();
+        }
 
-                const preferences = {
-                    version: 1,
-                    exportedAt: new Date().toISOString(),
-                    theme: localStorage.getItem('theme') || (body.classList.contains('dark-mode') ? 'dark' : 'light'),
-                    customApps: getCustomApps(),
-                    appLayout: JSON.parse(localStorage.getItem('app-layout') || 'null'),
-                    notes: JSON.parse(localStorage.getItem('user-notes') || '[]'),
-                    patovInstalled: isPatovInstalled()
-                };
+        function isPitchDarkMode() {
+            return body.classList.contains('pitch-dark-mode');
+        }
 
-                const blob = new Blob([JSON.stringify(preferences, null, 2)], { type: 'application/octet-stream' });
-                const fileName = `ferramentas-trabalho-preferencias-${new Date().toISOString().slice(0, 10)}.json`;
+        function stopCrittersForPitchDark() {
+            // Não interrompe animações já em curso: eles só somem ao concluir todo o caminho
+            if (!isRunning && spider) spider.style.display = 'none';
+            if (!isRunning && gecko) gecko.style.display = 'none';
+            if (!isSantaRunning && santa) santa.style.display = 'none';
+        }
 
-                if (typeof window.navigator.msSaveOrOpenBlob === 'function') {
-                    window.navigator.msSaveOrOpenBlob(blob, fileName);
+        function startCritterRun(critterEl, duration = 2600) {
+            if (!critterEl || isRunning || (!isOctober() && !critterEl.dataset.forceRun)) return;
+            isRunning = true;
+            critterEl.dataset.forceRun = '1';
+            const fromLeft = Math.random() < 0.5;
+            const startX = fromLeft ? -140 : window.innerWidth + 140;
+            const endX = fromLeft ? window.innerWidth + 140 : -140;
+            const y = 60 + Math.random() * Math.max(80, window.innerHeight - 220);
+            const start = performance.now();
+
+            critterEl.style.display = 'block';
+            critterEl.style.left = '0px';
+            critterEl.style.top = '0px';
+
+            const step = (now) => {
+                if (isDragging && dragTarget === critterEl) {
+                    currentAnim = null;
+                    return;
+                }
+                const t = Math.min(1, (now - start) / duration);
+                const x = startX + (endX - startX) * t;
+                const wave = Math.sin(t * Math.PI * 8) * 14;
+                const scaleX = fromLeft ? 1 : -1;
+                lastKnownPos = { x, y: y + wave };
+                critterEl.style.transform = `translate3d(${x}px, ${y + wave}px, 0) scaleX(${scaleX})`;
+                if (t < 1) {
+                    currentAnim = requestAnimationFrame(step);
                 } else {
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.download = fileName;
-                    link.rel = 'noopener';
-                    link.style.display = 'none';
-                    document.body.appendChild(link);
-                    link.click();
-                    setTimeout(() => {
-                        link.remove();
-                        URL.revokeObjectURL(url);
-                    }, 30000);
-                }
-                hasUnsavedChanges = false;
-                showSettingsFeedback('Preferências exportadas!', 'success');
-                return true;
-            } catch (err) {
-                showSettingsFeedback('Erro ao exportar.', 'error');
-                return false;
-            }
-        }
-
-        settingsBtn.addEventListener('click', (e) => { e.stopPropagation(); settingsMenu.classList.toggle('open'); });
-        document.addEventListener('click', (e) => { if (!settingsMenu.contains(e.target) && !settingsBtn.contains(e.target)) settingsMenu.classList.remove('open'); });
-        exportPrefsBtn.addEventListener('click', exportPreferencesFile);
-        importPrefsBtn.addEventListener('click', () => { importPrefsInput.value = ''; importPrefsInput.click(); });
-        importPrefsInput.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const data = JSON.parse(String(reader.result || '{}'));
-                    if (typeof data !== 'object' || data === null) throw new Error('Arquivo inválido');
-                    if (data.theme === 'dark' || data.theme === 'light') {
-                        localStorage.setItem('theme', data.theme);
-                        const isDark = data.theme === 'dark';
-                        body.classList.toggle('dark-mode', isDark);
-                        themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-                    }
-                    if (Array.isArray(data.customApps)) saveCustomApps(data.customApps);
-                    if (data.appLayout && typeof data.appLayout === 'object') localStorage.setItem('app-layout', JSON.stringify(data.appLayout));
-                    if (Array.isArray(data.notes)) {
-                        localStorage.setItem('user-notes', JSON.stringify(data.notes));
-                        document.querySelectorAll('.post-it').forEach(note => note.remove());
-                        loadNotes();
-                    }
-                    if (typeof data.patovInstalled === 'boolean') {
-                        localStorage.setItem(PATOV_STORAGE_KEY, String(data.patovInstalled));
-                        updatePatovSettingsVisibility();
-                        if (data.patovInstalled) startPatovLoop(); else stopPatovBehavior();
-                    }
-                    renderApps();
-                    hasUnsavedChanges = false;
-                    showSettingsFeedback('Preferências carregadas!', 'success');
-                } catch (err) {
-                    showSettingsFeedback('Arquivo JSON inválido.', 'error');
+                    critterEl.style.display = 'none';
+                    delete critterEl.dataset.forceRun;
+                    isRunning = false;
+                    currentAnim = null;
                 }
             };
-            reader.readAsText(file);
-        });
-
-        function saveNotes() {
-            const notes = Array.from(document.querySelectorAll('.post-it')).map(note => ({
-                left: note.style.left, top: note.style.top, width: note.style.width, height: note.style.height,
-                content: note.querySelector('textarea').value, id: note.dataset.id
-            }));
-            localStorage.setItem('user-notes', JSON.stringify(notes));
-            hasUnsavedChanges = true;
+            if (currentAnim) cancelAnimationFrame(currentAnim);
+            currentAnim = requestAnimationFrame(step);
         }
 
-        function loadNotes() {
-            JSON.parse(localStorage.getItem('user-notes') || '[]').forEach(n => createPostIt(n.left, n.top, n.content, n.id, n.width, n.height));
-        }
+        function startSantaRun(duration = 6500) {
+            if (!santa || isSantaRunning || (!isDecember() && !santa.dataset.forceRun)) return;
+            isSantaRunning = true;
+            santa.dataset.forceRun = '1';
+            const fromLeft = Math.random() < 0.5;
+            const startX = fromLeft ? -280 : window.innerWidth + 280;
+            const endX = fromLeft ? window.innerWidth + 280 : -280;
+            const y = 50 + Math.random() * 140;
+            const start = performance.now();
+            santa.style.display = 'block';
+            santa.style.left = '0px';
+            santa.style.top = '0px';
 
-        addNoteBtn.addEventListener('click', () => { createPostIt(); saveNotes(); });
-
-        function createPostIt(x, y, content = "", id = Date.now(), width = "150px", height = "150px") {
-            const note = document.createElement('div');
-            note.className = 'post-it';
-            note.dataset.id = id;
-            const clampNoteBounds = () => {
-                const rect = note.getBoundingClientRect();
-                const noteW = rect.width || parseFloat(note.style.width) || 150;
-                const noteH = rect.height || parseFloat(note.style.height) || 150;
-                const clampedW = Math.min(noteW, Math.max(120, window.innerWidth - 20));
-                const clampedH = Math.min(noteH, Math.max(120, window.innerHeight - 20));
-                if (clampedW !== noteW) note.style.width = `${clampedW}px`;
-                if (clampedH !== noteH) note.style.height = `${clampedH}px`;
-                note.style.left = `${Math.max(0, Math.min(parseFloat(note.style.left) || 0, Math.max(0, window.innerWidth - clampedW)))}px`;
-                note.style.top = `${Math.max(0, Math.min(parseFloat(note.style.top) || 0, Math.max(0, window.innerHeight - clampedH)))}px`;
+            const step = (now) => {
+                const t = Math.min(1, (now - start) / duration);
+                const x = startX + (endX - startX) * t;
+                santa.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${fromLeft ? 1 : -1})`;
+                if (t < 1) {
+                    currentSantaAnim = requestAnimationFrame(step);
+                } else {
+                    santa.style.display = 'none';
+                    delete santa.dataset.forceRun;
+                    isSantaRunning = false;
+                    currentSantaAnim = null;
+                }
             };
-            note.style.left = x || (50 + Math.random() * 100) + 'px';
-            note.style.top = y || (50 + Math.random() * 100) + 'px';
-            note.style.width = width; note.style.height = height;
-            note.innerHTML = `<div class="close-btn"><i class="fas fa-times"></i></div><textarea placeholder="Escreva algo...">${content}</textarea>`;
-            note.querySelector('textarea').addEventListener('input', saveNotes);
-            const resizeObserver = new ResizeObserver(() => { clampNoteBounds(); saveNotes(); });
-            resizeObserver.observe(note);
-            note.querySelector('.close-btn').onclick = () => { resizeObserver.disconnect(); note.remove(); saveNotes(); };
-
-            let noteDragging = false, noteOffset = { x: 0, y: 0 };
-            const onStart = (e) => {
-                const rect = note.getBoundingClientRect();
-                const clientX = e.clientX || e.touches?.[0].clientX;
-                const clientY = e.clientY || e.touches?.[0].clientY;
-                if (e.target.tagName === 'TEXTAREA' || e.target.closest('.close-btn') || (clientX > rect.right - 30 && clientY > rect.bottom - 30)) return;
-                noteDragging = true; noteOffset = { x: clientX - rect.left, y: clientY - rect.top };
-                note.style.zIndex = 1000;
-                document.querySelectorAll('.post-it').forEach(p => { if (p !== note) p.style.zIndex = 500; });
-            };
-            const onMove = (e) => {
-                if (!noteDragging) return;
-                const clientX = e.clientX || e.touches?.[0].clientX;
-                const clientY = e.clientY || e.touches?.[0].clientY;
-                const rect = note.getBoundingClientRect();
-                note.style.left = `${Math.max(0, Math.min(clientX - noteOffset.x, Math.max(0, window.innerWidth - rect.width)))}px`;
-                note.style.top = `${Math.max(0, Math.min(clientY - noteOffset.y, Math.max(0, window.innerHeight - rect.height)))}px`;
-            };
-            const onEnd = () => { if (noteDragging) { noteDragging = false; clampNoteBounds(); saveNotes(); } };
-            note.addEventListener('mousedown', onStart); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onEnd);
-            note.addEventListener('touchstart', onStart, { passive: false });
-            window.addEventListener('touchmove', (e) => { if (noteDragging) e.preventDefault(); onMove(e); }, { passive: false });
-            window.addEventListener('touchend', onEnd);
-            window.addEventListener('resize', () => { clampNoteBounds(); saveNotes(); });
-            document.body.appendChild(note); clampNoteBounds();
-        }
-
-        function runCritter(startOverride = null) {
-            if (!isOctober() || isDragging || (isRunning && !startOverride)) return;
-            isRunning = true;
-            const w = window.innerWidth, h = window.innerHeight, margin = 100;
-            const activeCritter = startOverride ? dragTarget : (Math.random() > 0.5 ? gecko : spider);
-            if (!startOverride) { spider.style.display = 'none'; gecko.style.display = 'none'; }
-            const start = startOverride || getRandomEdgePoint(w, h, margin);
-            const end = getRandomEdgePoint(w, h, margin);
-            const angle = Math.atan2(end.y - start.y, end.x - start.x) * (180 / Math.PI);
-            currentRotation = (activeCritter === gecko) ? angle : angle + 90;
-            activeCritter.style.left = `${start.x}px`; activeCritter.style.top = `${start.y}px`;
-            activeCritter.style.transform = `rotate(${currentRotation}deg)`; activeCritter.style.display = 'block';
-            const midX = start.x + (end.x - start.x) * 0.5 + (Math.random() - 0.5) * 400;
-            const midY = start.y + (end.y - start.y) * 0.5 + (Math.random() - 0.5) * 400;
-            currentAnim = activeCritter.animate([
-                { left: `${start.x}px`, top: `${start.y}px` },
-                { left: `${midX}px`, top: `${midY}px` },
-                { left: `${end.x}px`, top: `${end.y}px` }
-            ], { duration: 1200 + Math.random() * 1000, easing: 'linear' });
-            currentAnim.onfinish = () => { if (!isDragging) { activeCritter.style.display = 'none'; isRunning = false; } };
-        }
-
-        function flySanta() {
-            if (!isDecember() || isRunning) return;
-            isRunning = true;
-            const w = window.innerWidth, h = window.innerHeight, goingRight = Math.random() > 0.35;
-            const startY = 40 + Math.random() * (h * 0.45), endY = 40 + Math.random() * (h * 0.45);
-            const midY = Math.min(startY, endY) - (40 + Math.random() * 60);
-            const startX = goingRight ? -280 : w + 280, endX = goingRight ? w + 280 : -280;
-            const scaleX = goingRight ? 1 : -1, tiltAngle = goingRight ? -5 : 5;
-            santa.style.left = `${startX}px`; santa.style.top = `${startY}px`;
-            santa.style.transform = `scaleX(${scaleX}) rotate(${tiltAngle}deg)`; santa.style.display = 'block';
-            currentAnim = santa.animate([
-                { left: `${startX}px`, top: `${startY}px`, transform: `scaleX(${scaleX}) rotate(${tiltAngle}deg)` },
-                { left: `${w / 2}px`, top: `${midY}px`, transform: `scaleX(${scaleX}) rotate(0deg)` },
-                { left: `${endX}px`, top: `${endY}px`, transform: `scaleX(${scaleX}) rotate(${-tiltAngle}deg)` }
-            ], { duration: 6500 + Math.random() * 2500, easing: 'ease-in-out' });
-            currentAnim.onfinish = () => { santa.style.display = 'none'; isRunning = false; };
-        }
-
-        function registerUfoButtonHover() {
-            if (!ufo || isUfoRunning || !isNightTime()) return;
-            ufoHoverBoost = Math.min(0.0133, ufoHoverBoost + 0.00167);
-            if (Math.random() < (0.001 + ufoHoverBoost) / 3) flyUfo();
-        }
-
-        function flyUfo() {
-            if (!ufo || isUfoRunning || !isNightTime()) return;
-            isUfoRunning = true; ufoHoverBoost = 0;
-            const w = window.innerWidth, h = window.innerHeight, goingRight = Math.random() > 0.5;
-            const startY = 50 + Math.random() * Math.max(80, h * 0.55), endY = 50 + Math.random() * Math.max(80, h * 0.55);
-            const midY = Math.max(24, Math.min(startY, endY) - (35 + Math.random() * 55));
-            const startX = goingRight ? -160 : w + 160, endX = goingRight ? w + 160 : -160;
-            ufo.style.left = `${startX}px`; ufo.style.top = `${startY}px`; ufo.style.display = 'block';
-            currentUfoAnim = ufo.animate([
-                { left: `${startX}px`, top: `${startY}px`, transform: 'scale(0.92)' },
-                { left: `${w * (0.35 + Math.random() * 0.3)}px`, top: `${midY}px`, transform: 'scale(1.06)' },
-                { left: `${endX}px`, top: `${endY}px`, transform: 'scale(0.94)' }
-            ], { duration: 5200 + Math.random() * 2400, easing: 'ease-in-out' });
-            currentUfoAnim.onfinish = () => { ufo.style.display = 'none'; isUfoRunning = false; };
-        }
-
-        function createSnowflake() {
-            if (!isDecember()) return;
-            const flake = document.createElement('div');
-            flake.className = 'snowflake';
-            flake.textContent = ['❄', '❅', '❆', '•'][Math.floor(Math.random() * 4)];
-            const size = 12 + Math.random() * 14, startX = Math.random() * window.innerWidth;
-            const driftX = (Math.random() - 0.5) * 160, endY = window.innerHeight + 30;
-            flake.style.left = `${startX}px`; flake.style.fontSize = `${size}px`; flake.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
-            document.body.appendChild(flake);
-            const anim = flake.animate([
-                { transform: 'translate(0px, 0px) rotate(0deg)' },
-                { transform: `translate(${driftX * 0.5}px, ${endY * 0.5}px) rotate(180deg)` },
-                { transform: `translate(${driftX}px, ${endY}px) rotate(360deg)` }
-            ], { duration: 5000 + Math.random() * 4000, easing: 'linear' });
-            anim.onfinish = () => flake.remove();
-        }
-
-        function spawnSnowFlurry() {
-            if (!isDecember()) return;
-            const count = 8 + Math.floor(Math.random() * 10);
-            for (let i = 0; i < count; i++) setTimeout(createSnowflake, i * 225);
-        }
-
-        let snowfallInterval = null;
-
-        function scheduleSnowfall() {
-            if (!isDecember()) return;
-            if (snowfallInterval) clearInterval(snowfallInterval);
-            snowfallInterval = setInterval(() => {
-                if (!isDecember()) return;
-                createSnowflake();
-                createSnowflake();
-            }, 350);
+            if (currentSantaAnim) cancelAnimationFrame(currentSantaAnim);
+            currentSantaAnim = requestAnimationFrame(step);
         }
 
         function triggerSeasonalEvent() {
-            if (isOctober()) runCritter();
-            else if (isDecember()) flySanta();
-        }
-
-        function scheduleSpontaneousAppearance() {
-            setTimeout(() => {
-                if (!isRunning && !isDragging && Math.random() < (isDecember() ? 0.15 : 0.05)) triggerSeasonalEvent();
-                if (!isUfoRunning && isNightTime() && Math.random() < Math.min(0.0167, (0.0015 + ufoHoverBoost) / 3)) flyUfo();
-                scheduleSpontaneousAppearance();
-            }, 5000 + Math.random() * 10000);
-        }
-
-        window.onload = () => {
-            renderApps(); generateStars(); generateClouds(); loadTheme(); loadNotes();
-            updatePatovSettingsVisibility();
-            hasUnsavedChanges = false;
-            scheduleSpontaneousAppearance();
-            if (isPatovInstalled()) startPatovLoop();
-            else schedulePatovPrompt();
-
-            setInterval(() => {
-                if (patovPromptToast.classList.contains('open') && patovPromptExpiresAt > 0 && Date.now() >= patovPromptExpiresAt) {
-                    dismissPatovPromptAfterTimeout();
-                }
-            }, 1000);
-
-            document.querySelectorAll('.action-btn, .apps-drawer-btn').forEach(btn => btn.addEventListener('mouseenter', registerUfoButtonHover));
+            if (isPitchDarkMode()) return;
             if (isDecember()) {
-                setTimeout(flySanta, 2000);
-                setTimeout(spawnSnowFlurry, 1000);
-                scheduleSnowfall();
+                if (Math.random() < 0.85) {
+                    startSantaRun();
+                }
+                return;
             }
-        };
-
-        function startDrag(e, element) {
-            if (!isOctober()) return;
-            isDragging = true; dragTarget = element;
-            if (currentAnim) currentAnim.cancel();
-            const rect = element.getBoundingClientRect();
-            offset = { x: rect.width / 2, y: rect.height / 2 };
-            updatePosition(e.clientX || e.touches?.[0].clientX, e.clientY || e.touches?.[0].clientY);
+            if (isOctober()) {
+                if (Math.random() < 0.85) {
+                    const target = Math.random() < 0.5 ? spider : gecko;
+                    startCritterRun(target);
+                }
+                return;
+            }
+            // Nos demais meses (exceto outubro e dezembro), o disco voador é o evento sazonal raro
+            if (isUfoAllowedMonth() && !isUfoRunning && Math.random() < 0.28) {
+                startUfoRun();
+            }
         }
 
-        function updatePosition(clientX, clientY) {
-            if (!dragTarget) return;
-            const x = clientX - offset.x, y = clientY - offset.y;
-            dragTarget.style.left = `${x}px`; dragTarget.style.top = `${y}px`;
-            dragTarget.style.transform = `rotate(${currentRotation}deg)`;
+        function registerUfoButtonHover() {
+            if (!isUfoAllowedMonth()) return;
+            ufoHoverBoost += 1;
+            const threshold = 12;
+            const chance = 0.35;
+            if (!isUfoRunning && ufoHoverBoost >= threshold && Math.random() < chance) {
+                ufoHoverBoost = 0;
+                startUfoRun();
+            }
+        }
+
+        function startUfoRun(duration = 5200) {
+            if (!ufo || isUfoRunning || !isUfoAllowedMonth()) return;
+            isUfoRunning = true;
+            const fromLeft = Math.random() < 0.5;
+            const startX = fromLeft ? -140 : window.innerWidth + 140;
+            const endX = fromLeft ? window.innerWidth + 140 : -140;
+            const y = 70 + Math.random() * 180;
+            const start = performance.now();
+            ufo.style.display = 'block';
+            ufo.style.left = '0px';
+            ufo.style.top = '0px';
+
+            const step = (now) => {
+                const t = Math.min(1, (now - start) / duration);
+                const x = startX + (endX - startX) * t;
+                const hover = Math.sin(t * Math.PI * 6) * 18;
+                ufo.style.transform = `translate3d(${x}px, ${y + hover}px, 0)`;
+                if (t < 1) {
+                    currentUfoAnim = requestAnimationFrame(step);
+                } else {
+                    ufo.style.display = 'none';
+                    isUfoRunning = false;
+                    currentUfoAnim = null;
+                }
+            };
+            if (currentUfoAnim) cancelAnimationFrame(currentUfoAnim);
+            currentUfoAnim = requestAnimationFrame(step);
+        }
+
+        function setupCritterDrag(el) {
+            if (!el) return;
+            el.addEventListener('mousedown', (e) => {
+                if (isPitchDarkMode() || !isOctober()) return;
+                isDragging = true;
+                dragTarget = el;
+                isRunning = false;
+                if (currentAnim) {
+                    cancelAnimationFrame(currentAnim);
+                    currentAnim = null;
+                }
+                const rect = el.getBoundingClientRect();
+                offset.x = e.clientX - rect.left;
+                offset.y = e.clientY - rect.top;
+                e.preventDefault();
+            });
+        }
+
+        setupCritterDrag(spider);
+        setupCritterDrag(gecko);
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || !dragTarget) return;
+            const x = e.clientX - offset.x;
+            const y = e.clientY - offset.y;
             lastKnownPos = { x, y };
-        }
-
-        [spider, gecko].forEach(critter => {
-            critter.addEventListener('mousedown', (e) => startDrag(e, critter));
-            critter.addEventListener('touchstart', (e) => { e.preventDefault(); startDrag(e, critter); }, { passive: false });
+            dragTarget.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         });
 
-        window.addEventListener('mousemove', (e) => { if (isDragging) updatePosition(e.clientX, e.clientY); });
-        window.addEventListener('touchmove', (e) => { if (isDragging) { e.preventDefault(); updatePosition(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-        window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
-        window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; runCritter({ x: lastKnownPos.x, y: lastKnownPos.y }); } });
+        window.addEventListener('mouseup', () => {
+            if (!isDragging || !dragTarget) return;
+            const target = dragTarget;
+            isDragging = false;
+            dragTarget = null;
+            setTimeout(() => {
+                if (!isDragging) {
+                    target.dataset.forceRun = '1';
+                    startCritterRun(target, 2200);
+                }
+            }, 400);
+        });
 
-        function getRandomEdgePoint(w, h, m) {
-            const side = Math.floor(Math.random() * 4);
-            if (side === 0) return { x: -m, y: Math.random() * h };
-            if (side === 1) return { x: w + m, y: Math.random() * h };
-            if (side === 2) return { x: Math.random() * w, y: -m };
-            return { x: Math.random() * w, y: h + m };
+        function startSnowfall() {
+            if (!isDecember()) return;
+
+            let flakeTimer = null;
+            let phaseTimer = null;
+            let isSnowing = false;
+
+            const clearSnowTimers = () => {
+                if (flakeTimer) {
+                    clearTimeout(flakeTimer);
+                    flakeTimer = null;
+                }
+                if (phaseTimer) {
+                    clearTimeout(phaseTimer);
+                    phaseTimer = null;
+                }
+            };
+
+            const spawnFlake = () => {
+                if (!isSnowing || isPitchDarkMode()) return;
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                const left = Math.random() * window.innerWidth;
+                const duration = 5000 + Math.random() * 5000;
+                const size = 12 + Math.random() * 14;
+                flake.style.left = `${left}px`;
+                flake.style.fontSize = `${size}px`;
+                document.body.appendChild(flake);
+                const start = performance.now();
+                const fall = (now) => {
+                    const t = (now - start) / duration;
+                    if (t >= 1 || isPitchDarkMode()) {
+                        flake.remove();
+                        return;
+                    }
+                    const y = t * (window.innerHeight + 60);
+                    const sway = Math.sin(t * Math.PI * 4) * 28;
+                    flake.style.transform = `translate3d(${sway}px, ${y}px, 0) rotate(${t * 360}deg)`;
+                    requestAnimationFrame(fall);
+                };
+                requestAnimationFrame(fall);
+            };
+
+            const scheduleFlakes = () => {
+                if (!isSnowing) return;
+                spawnFlake();
+                flakeTimer = setTimeout(scheduleFlakes, 350 + Math.random() * 750);
+            };
+
+            const startSnowBurst = () => {
+                clearSnowTimers();
+                isSnowing = true;
+                scheduleFlakes();
+                // Duração aleatória da nevasca (ex.: 8s a 28s)
+                const burstDuration = 8000 + Math.random() * 20000;
+                phaseTimer = setTimeout(stopSnowBurst, burstDuration);
+            };
+
+            const stopSnowBurst = () => {
+                clearSnowTimers();
+                isSnowing = false;
+                // Pausa aleatória antes de nevar novamente (ex.: 15s a 55s)
+                const pauseDuration = 15000 + Math.random() * 40000;
+                phaseTimer = setTimeout(startSnowBurst, pauseDuration);
+            };
+
+            // Começa com uma pausa aleatória ou já nevando de vez em quando
+            if (Math.random() < 0.5) {
+                startSnowBurst();
+            } else {
+                const initialDelay = 4000 + Math.random() * 22000;
+                phaseTimer = setTimeout(startSnowBurst, initialDelay);
+            }
+        }
+
+        // --- Inicialização ---
+        createStars();
+        createClouds();
+        applyPitchDarkColor(getPitchDarkColor());
+        applyTheme(getCurrentTheme());
+        renderApps();
+        loadPostIts();
+        updatePatovSettingsVisibility();
+        startSnowfall();
+
+        if (isDecember() && !isPitchDarkMode()) {
+            setTimeout(() => startSantaRun(), 2500);
+        }
+
+        if (isPatovInstalled()) {
+            startPatovLoop();
+        } else {
+            schedulePatovPrompt();
         }
     </script>
 </body>
